@@ -32,7 +32,7 @@
 \begin{center}
 {\fontsize{19bp}{23bp}\selectfont\bfseries Two generators for the Hausdorff spectrum\\of weakly regular branch groups\par}
 \vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
-13 December 2026 \quad Version 1.0
+13 December 2026 \quad Version 2.0
 \end{center}
 \noindent\textbf{Abstract.}
 Every real number in the unit interval is the strong Hausdorff dimension, for the level filtration, of a closed two-generated subgroup of any weakly regular branch profinite group. This answers Question~4 of Fariña-Asategui, Garaialde Ocaña and Uria-Albizuri. Neither finite generation of the ambient group nor normality of a branching subgroup is needed. More generally, we treat closed level-transitive tree groups containing a nontrivial subgroup that contains all its own rigid copies. We obtain an exponentially small relative error on levels and an additive estimate in every quotient of a level group, with the same bounds for the closed derived subgroup. The proof uses long cycles to store generators of many different finite groups in a single tree automorphism. Distinct differences separate the scales and a mixed radix calculation separates the cycles.
@@ -339,7 +339,9 @@ Let $G$ be a topologically finitely generated regular branch profinite group. Fo
 in every finite continuous quotient $Q$ of $G$, with constants independent of $\alpha$. Thus they realize $\alpha$ for every normal filtration.
 \end{corollary}
 \begin{proof}
-For a kernel $N$ take the largest $k$ such that $N\le\St_G(k)$. The level estimate in \cite[Lemma 2.2]{regular} gives $\St_G(k+C_3)\le N$ for a constant $C_3$ depending only on the branch action. To recall its mechanism, take an open normal branching subgroup $K_0$ whose closed derived group $K_0'$ is open. An element of $N$ moving a vertex $u$ on level $k+1$, commuted successively with two elements of $\iota_u(K_0)$, gives the generating commutators of $\iota_u(K_0')$. Transitivity, self-similarity and normality give the other copies. If $\St_G(t)\le K_0'$, these copies contain $\St_G(k+1+t)$ in their product.
+For completeness, start with a finite-index branching subgroup $K$. Its closure has finite index, hence is open. The core $K_0=\bigcap_{x\in G} x\overline K x^{-1}$ is still open and admits the child copies. Indeed, conjugating a copy of $a\in K_0$ at a child moves its support to another child and conjugates $a$ by a section of the conjugator. By self-similarity this section lies in $G$. Thus every such conjugate of the copy lies in $\overline K$, proving the claim. The Schreier rewriting process gives a finite topological generating set of $K_0$ from one of $G$. Its closed derived subgroup is open by \cite[Lemma 2.1]{regular}.
+
+For a kernel $N$ take the largest $k$ such that $N\le\St_G(k)$. The level estimate in \cite[Lemma 2.2]{regular} gives $\St_G(k+C_3)\le N$ for a constant $C_3$ depending only on the branch action. An element of $N$ moving a vertex $u$ on level $k+1$, commuted successively with two elements of $\iota_u(K_0)$, gives the generating commutators of $\iota_u(K_0')$. Transitivity, self-similarity and normality give the other copies. If $\St_G(t)\le K_0'$, these copies contain $\St_G(k+1+t)$ in their product.
 
 Apply \eqref{eq:quot} with $m=k+C_3$. For large $k$ the bound $\log|Q|\gg_G d^k$ gives the stated saving. Bounded $k$ gives bounded $|Q|$ and the trivial quotient gives zero throughout.
 \end{proof}
@@ -359,14 +361,66 @@ The accompanying \href{https://github.com/GhoulRabbit/two-generators-weakly-bran
 
 A separate check enumerates all 91 normal subgroups of $D_8\times D_8$, where $D_8$ has order eight. For 55 of the kernels the images of the two factors intersect nontrivially. The program checks the centralizer estimates before and after passage to each quotient.
 
+\section{An integer choice of levels and the Lean proof}\label{sec:lean}
+
+The \href{https://github.com/GhoulRabbit/two-generators-weakly-branch/tree/main/lean}{formalization} proves Theorem~\ref{th:main}, the one-generator bound and Corollary~\ref{cor:regular}, with dimension expressed as convergence of logarithmic index ratios. We give the parameter choices here because the proof in Lean uses only integer arithmetic for the levels. It also counts the possible sections directly. In particular, all the estimates below concern one pair of automorphisms of the infinite tree.
+
+\subsection{Level spacing and available positions}
+
+Take the moved word of length $l$ in Lemma~\ref{lem:mover}. Write $\rho=1-d^{-l}$ and choose an integer $c>0$ with $\rho^c d\le1$. The construction there gives at most $d^s\rho^{\lfloor s/l\rfloor}$ cycles at depth $s$. Consequently, if $lcj\le s$, a set meeting every cycle can be chosen with size at most $d^{s-j}$.
+
+Set
+\[
+ r=7lc+1,\qquad F=4r(r+1),\qquad h=2F(r\,d!+1).
+\]
+Starting from a sufficiently large integer $q_0\ge F$, put
+\[
+ q_{i+1}=q_i+\lfloor q_i/F\rfloor,\qquad
+ n_i=rq_i,\qquad D_i=d^{q_i},\qquad T_i=d^{6q_i}.
+\]
+In this section $q_i$ is a depth parameter. The two phases in class $a$ are still $2^{2a}$ and $2^{2a+1}$. Take $U=2^{2h+2}$ and use
+\[
+ P_i=(dU)!\,(d!)^{\lfloor q_i/(d!)\rfloor},\qquad
+ M_i=(d!\,d^{n_{i+2}-n_i})^{r+1}.
+\]
+The list length inside the parentheses suffices since $\log_2 |W_s|\le d!\,d^s$. For the separation of steps, $q_{i+h}\ge q_i+h\lfloor q_i/F\rfloor\ge r(d!)q_i$, using $q_i\le2F\lfloor q_i/F\rfloor$. Thus $(d!)^{n_i}$ divides every later $P_j$ of the same class. Also $F(q_{i+2}-q_i)\le3q_i$, since $q_{i+1}\le2q_i$. It follows that
+\[
+ P_i\le(dU)!\,d^{q_i},\qquad M_i\le(d!)^{r+1}d^{q_i}.
+\]
+Here $(d!)\le d^{d!}$ suffices for the first estimate. The largest position is $O(d^{4q_i})$, so twice the strict upper bound on positions is at most $T_i$ for large $q_0$. This suffices for the no-wrap argument in Lemma~\ref{lem:read}. As $q_i\ge q_0+i$, we can require $dU(r+1)M_i/T_i\le2^{-i-1}$ at every step. Each finite partial sum is strictly below one. This is precisely what the choice of the next origin needs.
+
+Select the cylinders through depth $q_i$. At least $n_i-q_i=7lcq_i$ letters remain in each suffix. The cycle estimate with $j=7q_i$ bounds the fraction of vertices on short cycles by $d^{-q_i}$. The two proportions in \eqref{eq:dens} are therefore bounded below by $\alpha-2d^{-q_i}$ and above by $\alpha+2d^{-q_i}$, respectively.
+
+\subsection{Counting sections at a single cut}
+
+Let $n_{i+1}\le m<n_{i+2}$, write $q=q_i$, $n=rq$ and take
+\[
+ j=\left\lfloor\frac{q}{F(lc+1)}\right\rfloor,\quad
+ s=lcj,\quad t=m-n-s .
+\]
+Then $t\ge j$, since $m-n\ge\lfloor q/F\rfloor$. Also $m\le(r+1)q<(r+1)F(lc+1)(j+1)$. To specify an element of $C_{W_{s+t}}(b_{s+t})$ we can give its action through level $s$ and one depth-$t$ section on each cycle at level $s$. The commuting equation determines the rest. Thus we may take the following logarithmic loss in the argument of Lemma~\ref{lem:factor},
+\[
+ Z=\log|W_s|+d^{s-j}\log|W_t|\le 2\log(d!)d^{s+t-j}.
+\]
+The formal proof applies this section count to the fibers of the commutator map. It keeps separate the rigid elements killed by the quotient and the rigid sections arising as projections of its kernel. The latter can be larger, as the direct product test in the previous section illustrates.
+
+In detail, write $u=\log|\im_Q F_v|$, independent of $v$. An upper count on a support of size $a$ gives $a(u+Z)+\log|W_n|$. For the lower count, project the kernel intersected with the level-$n$ stabilizer to each coordinate and intersect the projection with $F_v$. This contains the kernel on $F_v$. Modulo that kernel the extra elements are central in $\im_Q F_v$, since the other factors of a kernel element commute with $F_v$. The projection therefore costs at most $Z$, and passage to $\gamma_{r+1}(F_v)$ costs at most $rZ$. The coordinate cosets modulo these projections are independent choices in a lower count. Distinct tuples give distinct quotient images. This yields $a(u+Z)-a(r+2)Z$ when the lower central factors on all $a$ coordinates are available. Applying both counts also to the full level gives an error in \eqref{eq:quot} of at most
+\[
+ 2d^{-q}\log|Q|+\log|W_n|+2d^n(r+2)Z=O(d^{m-j}).
+\]
+The bound on $m$ gives the claimed power saving. This is the argument of \texttt{control} and \texttt{all\_images}.
+
+The final declarations are \texttt{two\_generators}, \texttt{optimal} and \texttt{regular\_branch} in the namespace \texttt{PatternCharacters.RegularTree.Branch.Weak}. The last proof includes passage to the normal core and finite-index rewriting of the generating tuple. The metric interpretation uses the cited theorem of Barnea and Shalev separately. The historical comparisons, the ternary example and the finite computations are outside the formal statements.
+
+\clearpage
 \section*{Acknowledgment}
-Zirun Nie proposed pursuing published open problems and asked for explicit proofs and reproducible checks. Astra, the OpenAI Codex assistant, identified Question~4, developed the placement and commutator construction and the estimates for finite quotients, wrote this manuscript and implemented the finite tests.
+Zirun Nie proposed pursuing published open problems and asked for explicit proofs and reproducible checks. Astra, the OpenAI Codex assistant, identified Question~4, developed the placement and commutator construction and the estimates for finite quotients, wrote this manuscript, implemented the finite tests and formalized the results described in Section~\ref{sec:lean} in Lean 4. The proof library includes the tree and finite quotient developments from \cite{regular}.
 
 \begin{thebibliography}{9}
 \bibitem{av} M. Abért and B. Virág, Dimension and randomness in groups acting on rooted trees, \emph{J. Amer. Math. Soc.} 18 (2005), 157--192. \href{https://doi.org/10.1090/S0894-0347-04-00467-9}{doi:10.1090/S0894-0347-04-00467-9}. Numbering as in \href{https://arxiv.org/abs/math/0212191}{arXiv:math/0212191}.
 \bibitem{bs} Y. Barnea and A. Shalev, Hausdorff dimension, pro-$p$ groups, and Kac--Moody algebras, \emph{Trans. Amer. Math. Soc.} 349 (1997), 5073--5091. \href{https://doi.org/10.1090/S0002-9947-97-01918-1}{doi:10.1090/S0002-9947-97-01918-1}.
 \bibitem{fa} J. Fariña-Asategui, On a question of Abért and Virág, \emph{Proc. Amer. Math. Soc.} 154 (2026), 3239--3250. \href{https://doi.org/10.1090/proc/17651}{doi:10.1090/proc/17651}. See Theorem C of \href{https://arxiv.org/abs/2505.23142}{arXiv:2505.23142}.
 \bibitem{fgu} J. Fariña-Asategui, O. Garaialde Ocaña and J. Uria-Albizuri, On finitely generated Hausdorff spectra of groups acting on rooted trees, \emph{Trans. Amer. Math. Soc.}, \href{https://doi.org/10.1090/tran/9848}{doi:10.1090/tran/9848}. We use the numbering of \href{https://arxiv.org/pdf/2504.11948v1\#page=4}{arXiv:2504.11948v1}, in particular Question 4 on p.~4.
-\bibitem{regular} Z. Nie, Uniform dimension in finite quotients of regular branch groups, \href{https://ghoulrabbit.github.io/branch-groups-filtrations/}{preprint, version 2}, 2026. See Lemmas 2.2 and 3.1.
+\bibitem{regular} Z. Nie, Uniform dimension in finite quotients of regular branch groups, \href{https://ghoulrabbit.github.io/branch-groups-filtrations/}{preprint, version 2}, 2026. See Lemmas 2.1, 2.2 and 3.1.
 \end{thebibliography}
 \end{document}
