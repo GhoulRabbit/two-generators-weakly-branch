@@ -1,0 +1,13 @@
+Phase comparisons 7040
+Marked sites, including two later steps 1152
+Origins moved to avoid an earlier site 32
+Unequal-depth comparisons 94709760
+Rows isolated by the two shifts 256
+Leaf comparisons for full commutator words 9920
+Nontrivial outputs 450
+Tests involving a nonzero carry 226
+Normal subgroups of the two rigid factors 91
+Kernels with overlapping factor images 55
+Kernels invariant under swapping the factors 17
+Center and fixed coset checks 1456
+Lower central index comparisons 4368

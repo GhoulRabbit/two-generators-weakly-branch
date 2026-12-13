@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite this preprint."
+type: generic
+title: "Two generators for the Hausdorff spectrum of weakly regular branch groups"
+authors:
+  - family-names: Nie
+    given-names: Zirun
+version: "1.0"
+date-released: "2026-12-13"
+url: "https://ghoulrabbit.github.io/two-generators-weakly-branch/"
+repository-code: "https://github.com/GhoulRabbit/two-generators-weakly-branch"

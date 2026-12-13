@@ -1,0 +1,372 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fontspec,unicode-math}
+\usepackage{microtype}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\St}{\operatorname{St}}
+\newcommand{\Rist}{\operatorname{Rist}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\llog}{\mathcal L}
+\newcommand{\Zp}{\mathbb Z_p}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\supp}{\operatorname{supp}}
+\hypersetup{pdftitle={Two generators for the Hausdorff spectrum of weakly regular branch groups},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Two generators for the Hausdorff spectrum\\of weakly regular branch groups\par}
+\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
+13 December 2026 \quad Version 1.0
+\end{center}
+\noindent\textbf{Abstract.}
+Every real number in the unit interval is the strong Hausdorff dimension, for the level filtration, of a closed two-generated subgroup of any weakly regular branch profinite group. This answers Question~4 of Fariña-Asategui, Garaialde Ocaña and Uria-Albizuri. Neither finite generation of the ambient group nor normality of a branching subgroup is needed. More generally, we treat closed level-transitive tree groups containing a nontrivial subgroup that contains all its own rigid copies. We obtain an exponentially small relative error on levels and an additive estimate in every quotient of a level group, with the same bounds for the closed derived subgroup. The proof uses long cycles to store generators of many different finite groups in a single tree automorphism. Distinct differences separate the scales and a mixed radix calculation separates the cycles.
+
+\section{Dimensions without finite generation}
+
+Let $T$ be the regular rooted tree on an alphabet of size $d\ge2$. Write $\mathcal V_m$ for its $m$th level, $\St_G(m)$ for the pointwise level stabilizer and $G_m=G/\St_G(m)$ for the induced group. For a closed subgroup $H\le G$ write $H_m$ for its image. For $v$ a word, let $[v]$ be the set of infinite words beginning with $v$, called its cylinder. The uniform boundary measure assigns $[v]$ mass $d^{-|v|}$. The level filtration gives a coset of $\St_G(m)$ scale $|G_m|^{-1}$. The Hausdorff dimension of $H$ in this metric is
+\[
+ \liminf_{m\to\infty}\frac{\log |H_m|}{\log |G_m|}
+\]
+by Barnea and Shalev \cite[Theorem 2.4]{bs}. When the limit exists we call the dimension strong. We use natural logarithms and write $H'$ for the closure of the commutator subgroup.
+
+If $v$ is a vertex, $\iota_v(b)$ acts as $b$ in the subtree below $v$ and fixes the rest of the tree pointwise. An automorphism supported below $v$ is called rigid at $v$. Our hypothesis on the closed subgroup $G\le\Aut T$ is
+\begin{equation}\label{eq:ass}
+ \begin{aligned}
+ &G\ \text{is transitive on every level, and there exists }1\ne K\le G\\
+ &\text{such that }\iota_v(K)\le K\ \text{for every vertex }v.
+ \end{aligned}
+\end{equation}
+It suffices to check the inclusions at the children of the root. We can replace $K$ by its closure. A self-similar group satisfying \eqref{eq:ass} is weakly regular branch in the sense of \cite[Definition 2.2]{fgu}. Self-similarity means that every section belongs to $G$.
+
+\begin{theorem}\label{th:main}
+Suppose \eqref{eq:ass} holds. There exist $C>0$ and $0<\varepsilon<1$ with the following property. For every $\alpha\in[0,1]$ there exist $g,B\in G$ such that $H=\overline{\langle g,B\rangle}$ satisfies, for every $m\ge1$ and every quotient $Q$ of $G_m$,
+\begin{equation}\label{eq:quot}
+ \begin{aligned}
+ \alpha\log|Q|-C d^{(1-\varepsilon)m}
+ &\le \log|\im_Q H'|\le\log|\im_Q H|\\
+ &\le\alpha\log|Q|+C d^{(1-\varepsilon)m}.
+ \end{aligned}
+\end{equation}
+In particular, $H$ and $H'$ both have strong level dimension $\alpha$.
+\end{theorem}
+
+The additive error is useful for quotients with large logarithmic order relative to their depth. At the level itself, $\log|G_m|\asymp d^m$. For the lower bound take $b\in K$ moving a vertex of length $l$, and use the $d^{m-l}$ independent copies at depth $m-l$. The upper bound follows by counting the permutations of children. Hence the relative error on levels decreases exponentially. Two generators are optimal for any positive dimension. Indeed the exponent of the automorphism group of the finite tree of depth $m$ divides $(d!)^m$, by induction on $m$.
+
+\subsection{The question and the additional conclusions}
+
+Abért and Virág \cite[Theorem 2]{av} obtained the whole interval with three generators in the iterated wreath product of cyclic groups of prime order. Fariña-Asategui, Garaialde Ocaña and Uria-Albizuri \cite[Theorem D and Corollary E]{fgu} treated iterated wreath products of transitive permutation groups and obtained two generators in the prime cyclic case. Their Theorem B treats finitely generated regular branch groups. Their Corollary C allows weak regular branching when a finitely generated normal branching subgroup of full dimension is available. Question~4 asks for the full finitely generated spectrum for arbitrary finitely generated weakly regular branch profinite groups. Theorem~\ref{th:main} gives the stronger two-generator assertion throughout this class. Its construction is deterministic. The question about a Haar random pair in \cite[Conjecture 7.3]{av} is separate.
+
+Fariña-Asategui \cite[Theorem C]{fa} proved completeness of the unrestricted spectrum in the positive-dimensional self-similar setting. Our proof needs estimates for rigid stabilizers that are uniform even when the level of the stabilizer grows proportionally to the depth of observation. We obtain them from centralizers. This also avoids having to lift an element supported on a single subtree of a truncated tree to an element with the same support on the infinite tree.
+
+For comparison, \cite{regular} treats all finite continuous quotients of finitely generated regular branch groups using a diagonal copy of a finitely generated branching subgroup and one further generator. That argument produces actual copies of its closed derived group on whole infinite subtrees. Here we replace infinite copies by finite images that vary with the observation depth. In particular the generator count is independent of the rank of the branching subgroup, which may be infinite.
+
+\subsection{How the two generators are used}
+
+The first generator $g$ has exponentially long cycles on most of the chosen part of a level. Each long cycle gives a place to store a list of elements of a finite rigid stabilizer. The second generator $B$ must store many lists simultaneously. They can be extremely long, but we shall specify them only to a depth that is a small fraction of the length of the words on the level.
+
+There are two difficulties. The number of cycles can far exceed the length of a single cycle, so a single shift need not distinguish the list we want. We use several shifts in a nested commutator. The shifts read successive digits of the cycle number. Also, a shift used to read one list might move a much older list onto another occupied position. We separate the levels into finitely many classes. Different classes use different differences of positions. Within a class, every shift needed at a late level acts in a prescribed way on all the earlier levels of that class.
+
+\section{The size of a rigid factor}\label{sec:rigid}
+
+Use left actions and write $a|_v$ for the section defined by $a(vw)=a(v)a|_v(w)$. Our commutator convention is $[a,b]=aba^{-1}b^{-1}$, with longer commutators associated to the left. Let $W_L$ be the automorphism group of the tree of depth $L$.
+
+\begin{lemma}\label{lem:mover}
+There are $b\in K$, $C_0>0$ and $0<\delta<1$ such that for every $L\ge0$,
+\[
+ \#\{\text{cycles of }b\text{ on }\mathcal V_L\}\le C_0 d^{(1-\delta)L},
+ \qquad
+ \log|C_{W_L}(b_L)|\le C_0 d^{(1-\delta)L},
+\]
+where $b_L$ denotes restriction to depth $L$.
+\end{lemma}
+\begin{proof}
+We recall the cycle construction of \cite[Lemma 3.1]{regular}, keeping the successive choices compatible. Choose $a\in K$ and $u\in\mathcal V_l$ with $a(u)\ne u$. Given $f\in K$, choose one vertex $v$ on each of its cycles on level $n$. Multiply $f$ on the right by $\prod_v\iota_v(a_v)$ with $a_v\in\{1,a\}$. The action through level $n$ is preserved. For a cycle of length $t$, the section of the new $t$th power at its representative is $(f^t)|_v a_v$. Only the initial step uses a new section. One choice moves $u$, because $(f^t)|_v$ separates $u$ and $a(u)$.
+
+Make this choice on every cycle. Each cycle has at most $d^l-1$ cycles above it at level $n+l$, as these correspond to cycles of the return on the fiber of the representative. Start at the root and iterate at levels $0,l,2l,\ldots$. The elements converge in the closed group $K$. The resulting $b$ has at most $(d^l-1)^j$ cycles at level $jl$. Intermediate levels cost a factor of at most $d^l$. This proves the first estimate with any sufficiently small $\delta>0$.
+
+For $x\in W_L$ commuting with $b_L$, let $\pi_v(x)$ be its permutation of the children at $v$. The equation $xb=bx$ gives
+\[
+ \pi_{b(v)}(x)=\pi_{x(v)}(b)\,\pi_v(x)\,\pi_v(b)^{-1}.
+\]
+Given the action of $x$ through a level, one child permutation per cycle on that level therefore determines the next level. Summing the cycle bounds over depths $0$ through $L-1$ and multiplying by $\log(d!)$ proves the second assertion after increasing $C_0$.
+\end{proof}
+
+For $n+L=m$ and $v\in \mathcal V_n$ let $F_v$ be the image in $G_m$ of the group of elements of $G$ rigid at $v$. It is a subgroup of $W_L$ under restriction to its subtree. Let $R=\prod_{v\in \mathcal V_n}F_v\le G_m$ and write $Z_L=C_0d^{(1-\delta)L}$. The lower central series is $\gamma_1(F)=F$ and $\gamma_{j+1}(F)=[\gamma_j(F),F]$.
+
+\begin{lemma}\label{lem:factor}
+There is a constant $C_1$ such that
+\begin{equation}\label{eq:rig}
+ \log[G_m:R]\le C_1d^n+d^n Z_L,\qquad
+ \log[F_v:\gamma_{r+1}(F_v)]\le rZ_L\quad(r\ge1).
+\end{equation}
+In every quotient $Q$ of $G_m$ the image of $F_v$ has center of logarithmic order at most $Z_L$.
+\end{lemma}
+\begin{proof}
+Let $P_v\le W_L$ be the projection of the image of $\St_G(n)$ to the subtree at $v$. These groups have equal orders by level transitivity. Since the joint projection is injective on the image,
+\[
+ d^n\log|P_v|\ge\log|G_m|-\log|G_n|.
+\]
+The group $F_v$ is normal in $P_v$, since conjugation by a lift fixing $v$ preserves rigid support there. It contains $b_L$ in these coordinates. The map $x\mapsto[x,b_L]$ sends $P_v$ into $F_v$, and any nonempty fiber is a coset of the centralizer. Its size is at most $\exp Z_L$. This gives the first bound since $\log|G_n|\le C_1 d^n$. Applying the same map successively to the lower central series gives the second bound.
+
+For the last assertion let $D$ be the kernel on $F_v$. A central coset has $|D|$ representatives and each has commutator with $b_L$ in $D$. There are at most $|D|\exp Z_L$ such representatives by the same fiber count.
+\end{proof}
+
+For $S\subseteq \mathcal V_n$ put $R(S)=\prod_{v\in S}F_v$ and $R_r(S)=\prod_{v\in S}\gamma_{r+1}(F_v)$. For a subgroup $A$ of $G_m$ set $\llog_Q(A)=\log|\im_Q A|$.
+
+\begin{corollary}\label{cor:count}
+For every $r\ge1$ and every quotient $Q$ of $G_m$,
+\begin{equation}\label{eq:pieces}
+ \left|\llog_Q(R(S))-\frac{|S|}{d^n}\log|Q|\right|
+  \le C_1 d^n+2d^n Z_L .
+\end{equation}
+Replacing $R(S)$ by $R_r(S)$ costs at most a further $r d^n Z_L$.
+\end{corollary}
+\begin{proof}
+The groups $\im_Q F_v$ have a common logarithmic size $u$ and commute pairwise. If a product of elements from distinct factors is trivial, every entry lies in the center of its own factor. Thus
+\[
+ |S|(u-Z_L)\le\llog_Q(R(S))\le|S|u .
+\]
+Taking the whole level, Lemma~\ref{lem:factor} gives
+\[
+ \log|Q|-C_1d^n-d^n Z_L\le d^n u\le\log|Q|+d^n Z_L .
+\]
+Substitution gives \eqref{eq:pieces}, and \eqref{eq:rig} gives the last assertion.
+\end{proof}
+
+\section{Reading one list on one cycle}\label{sec:offset}
+
+Fix $r\ge1$. Suppose a permutation has a family of cycles, each of length at least $T$, and that there are at most $D^r$ cycles in the family. Give each cycle $C$ a distinct word $(c_1,\ldots,c_r)$ with digits in $\{0,\ldots,D-1\}$. Put
+\[
+ a_s(C)=1+(s-1)D+c_s,\qquad 1\le s\le r .
+\]
+Each cycle is to carry $M$ rows indexed by $0\le j<M$. A row consists of one initial entry and $r$ further entries. We number positions from a chosen origin in each cycle. For positive integers $P,\Delta$ the initial entry goes at $Pj$ and entry $s$ goes at
+\[
+ \Delta+P\big(a_s(C)M^2+Mj\big).
+\]
+All positions will be smaller than $T/3$. The shift from the initial entry to entry $s$ of this row is
+\begin{equation}\label{eq:shift}
+ e_s(C,j)=\Delta+P\big(a_s(C)M^2+Mj-j\big).
+\end{equation}
+
+\begin{lemma}\label{lem:read}
+Suppose that starting at the initial position of row $j'$ on a cycle $C'$, each of the $r$ shifts in \eqref{eq:shift} lands at a further entry on $C'$. Then $C'=C$, $j'=j$ and shift $s$ lands at entry $s$ of row $j$.
+\end{lemma}
+\begin{proof}
+There is no wrap around even on the shortest cycle. If shift $s$ reaches entry $t$ of row $k$, cancellation gives
+\[
+ j'+a_s(C)M^2+Mj-j=a_t(C')M^2+Mk .
+\]
+Reduction modulo $M$ gives $j'=j$, and division by $M$ followed by another reduction gives $k=j$. Finally $a_s(C)=a_t(C')$ forces $s=t$ and equality of the $s$th digits. Reading all digits identifies the cycle.
+\end{proof}
+
+For example, take $r=2$, $D=3$, $M=4$ and cycle digits $(1,0)$. The row $j=2$ starts at $2P$ and its two further entries are at $\Delta+40P$ and $\Delta+72P$. The shifts are $\Delta+38P$ and $\Delta+70P$. A cycle with digits $(1,2)$ passes the first test at the same row but fails the second. This is why a single commutator is replaced by an iterated one.
+
+\section{Placing the lists at infinitely many depths}\label{sec:lists}
+
+Fix a closed group $G$ satisfying \eqref{eq:ass} and $g\in G$. In this section $g$ may be arbitrary. We construct $B\in G$ so that $\overline{\langle g,B\rangle}'$ recovers large subgroups on all sufficiently long cycles of $g$ at a suitable sequence of levels. We will also be able to restrict the construction to any chosen subfamily of the long cycles.
+
+\subsection{Parameters and available space}
+
+Choose $0<\beta<1$ and call a cycle at level $n$ long if its length is at least $T_n=d^{\beta n}$. The following choices depend only on $\beta$ and $d$.
+\begin{enumerate}
+\item Fix an integer $r$ with $1/r<\beta/6$.
+\item Fix $\lambda>1$ sufficiently close to one that $2(r+1)(\lambda^2-1)<\beta/6$.
+\item Fix $h\ge2$ sufficiently large that $\lambda^{-h}\log_d(d!)<\beta/6$.
+\end{enumerate}
+Take $n_i=\lfloor\lambda^i\rfloor$ and use all $i\ge i_0$ for a sufficiently large $i_0$. Level $n_i$ is assigned the class $c=i\bmod h$. Write
+\[
+ L_i^*=n_{i+2}-n_i,\qquad D_i=\lceil d^{n_i/r}\rceil.
+\]
+There are at most $D_i^r$ cycles on $\mathcal V_{n_i}$. At a vertex $v$ there, take $F_v$ at depth $n_{i+2}$. It has a generating list of length at most
+\[
+ A_i=\lceil C_2 d^{L_i^*}\rceil,
+\]
+where $C_2\ge1$ bounds $\log_2|W_L|/d^L$. Indeed adjoining a new generator to a proper generated subgroup at least doubles its order. Pad lists by identities. We will use $M_i=A_i^{r+1}$ rows per cycle, one for every ordered tuple of $r+1$ indices into its generating list. Repetitions are allowed.
+
+Associate to each class $c\in\{0,\ldots,h-1\}$ two numbers
+\[
+ p_c=2^{2c},\qquad q_c=2^{2c+1},\qquad \Delta_c=q_c-p_c .
+\]
+Take $U=2^{2h+2}$ and
+\[
+ P_i=(dU)!\,(d!)^{n_{i-h}} .
+\]
+At step $i$ we use the notation of Section~\ref{sec:offset} with $D_i,M_i,P_i,\Delta_c$. The maximum occupied position is less than
+\[
+ U+P_i(rD_i+1)M_i^2 .
+\]
+The upper limit of its base-$d$ logarithm divided by $n_i$ is at most
+\[
+ \lambda^{-h}\log_d(d!)+1/r+2(r+1)(\lambda^2-1)<\beta/2 .
+\]
+Hence all positions are below $T_{n_i}/3$ for large $i$. We also have
+\begin{equation}\label{eq:budget}
+ \sum_{i\ge i_0}\frac{(r+1)M_i}{T_{n_i}}<\frac1{2dU}
+\end{equation}
+on increasing $i_0$, by the same strict inequalities and geometric growth of $n_i$.
+
+\subsection{Separating the classes}
+
+Whenever a vertex has $g$-period at least $U$, follow its prefixes from the root and stop at the first one with period at least $U$. Denote the period there by $t$. A child's period is the parent's period times a cycle length of a permutation on $d$ letters. Thus $U\le t\le dU$. The stopped prefixes form an antichain invariant under $g$. Number each of their cycles cyclically, so $g$ adds one modulo $t$. A descendant inherits the number of its stopped prefix, called its \emph{phase}. Comparable vertices with defined phases have the same stopped prefix. Applying $g^e$ adds $e$ to a phase modulo its own $t$.
+
+For a cycle chosen at step $i$, choose the origin at phase $p_c$. All initial entries then have phase $p_c$ and all further entries have phase $q_c$, since $t$ divides $P_i$. Among all ordered pairs from $\{p_a,q_a:0\le a<h\}$, only one yields difference $\Delta_c$ modulo any such $t$, namely
+\[
+ q_c-p_c .
+\]
+Indeed all phase differences have absolute value below $U/2$. Among positive differences of distinct powers of two the smaller exponent is read off from the power of two dividing the difference, and the larger is then determined as well.
+
+\subsection{Separating different steps of one class}
+
+For each chosen cycle at step $i$ call the following vertices its \emph{base positions}. Take the initial positions as they stand and move every further position back by $\Delta_c$. Their numbers in the cycle are
+\begin{equation}\label{eq:base}
+ P_i j,\qquad P_i\big(a_s(C)M_i^2+M_i j\big).
+\end{equation}
+These are all distinct by division with remainder and the size bound. We claim that origins can be chosen so that the base positions over all steps of the same class are incomparable.
+
+Indeed a cycle at level $n_i$ projects uniformly onto one cycle at each earlier level. The proportion of the current cycle excluded by the descendants of earlier base positions is at most the sum in \eqref{eq:budget}. At an earlier chosen cycle the denominator there bounds its period from below, and at an unchosen one the exclusion is zero. The required phase occupies a fraction $1/t\ge1/(dU)$ of the current cycle. Choose an origin at this phase outside the excluded set. Every power $g^{P_i z}$ fixes level $n_{i-h}$, which includes all earlier depths of this class in the sense that it also fixes every shallower vertex. All base positions in \eqref{eq:base} are therefore available.
+
+In particular, all actual positions across all steps form an antichain. Within one class this follows separately for initial and further positions, since the latter are moved by the same $g^{\Delta_c}$, and the two phases differ. Different classes have disjoint phase sets. This permits the simultaneous placement of arbitrary rigid elements at all the indicated positions.
+
+\section{Recovering the rigid groups}\label{sec:retrieve}
+
+\begin{proposition}\label{prop:decode}
+Use the parameters of Section~\ref{sec:lists}. At every step $i\ge i_0$ select any family of long cycles at level $n_i$, and write $S_i$ for the union of their vertices. There is a single $B\in G$, supported on the chosen cylinders, such that for $H=\overline{\langle g,B\rangle}$ and $n_i\le m\le n_{i+2}$,
+\[
+ R_r(S_i)\le (H')_m ,
+\]
+where $R_r$ is computed using $n=n_i$ and $L=m-n_i$.
+\end{proposition}
+\begin{proof}
+We make the placements for every $i$, choosing the entries at step $i$ for the terminal depth $m=n_{i+2}$. For each selected cycle $C$ choose its origin $v$ as above. Lift the generating list of $F_v$ to actual elements of $G$ rigid at $v$. Such lifts exist by the definition of $F_v$. In row $j$ take the corresponding tuple $(f_0,\ldots,f_r)$ of lifts. At its initial position $w=g^{P_i j}v$ place the element
+\[
+ g^{P_i j} f_0 g^{-P_i j}.
+\]
+At position $g^{e_s(C,j)}w$ place
+\[
+ g^{P_i j+e_s(C,j)} f_s g^{-(P_i j+e_s(C,j))}\qquad(1\le s\le r).
+\]
+Take the product of all these elements over all steps and cycles to form $B$. They have disjoint supporting cylinders. Only finitely many matter at each finite level, and $G$ is closed.
+
+Fix one step, one selected cycle and one row. Write $e_s=e_s(C,j)$ and $B_s=g^{-e_s}Bg^{e_s}$. We compute
+\begin{equation}\label{eq:decode}
+ [B,B_1,\ldots,B_r]
+ =g^{P_i j}[f_0,f_1,\ldots,f_r]g^{-P_i j}
+ \quad\text{in }G_{n_{i+2}} .
+\end{equation}
+
+\emph{The first commutator.}
+For a position of $B$ and a position of $B_1$ to have intersecting cylinders, their vertices must be comparable. By the phase difference property, the first must be an initial position of class $c$, and the second must come from a further position of that same class. Future steps of this class start at depth at least $n_{i+h}\ge n_{i+2}$. They act trivially at the observation depth.
+
+After removing the phase shift, the further position moves from its base position by $g^{-(e_1-\Delta_c)}$. This fixes every earlier base position of the class. Two earlier base positions, one initial and one further, are incomparable. A current and an earlier base position remain incomparable after the move as well, since the earlier vertex is fixed. Thus only current positions of equal depth can meet, and then only by equality.
+
+Consequently $[B,B_1]$ is a product of rigid elements at current initial positions whose first shift reaches a further position. To see this directly, cancel the factors of each entry disjoint from the other entry. The remaining pairs are at equal vertices and distinct pairs have disjoint supports.
+
+\emph{The remaining commutators.}
+At every surviving initial position, $B_s$ for $s>1$ either acts rigidly there or has no support there. Indeed the same phase check and the same exclusion of earlier positions apply to $e_s$. In particular it fixes each such vertex, so a commutator with $B_s$ can only remove positions from the surviving set. After all $r$ shifts the only possible position is $w$ by Lemma~\ref{lem:read}. At $w$ the shifted entries have exactly the same conjugating element $g^{P_i j}$ as the initial one. Using full conjugates in the placement, including the sections of $g$, proves \eqref{eq:decode}.
+
+\emph{Normal generation.}
+Conjugating back gives the indicated simple commutator at $v$ alone. Every member of the list occurs as an initial entry somewhere on $C$. Conjugating $B$ back from that position gives an element fixing $v$ and acting there by that member. We can therefore take the normal closure of the recovered commutators under $F_v$ while preserving their single supporting subtree.
+
+For any group $F$ generated by a set $Y$, the normal closure of the left-associated commutators of length $r+1$ in $Y$ is $\gamma_{r+1}(F)$. Indeed, after factoring out these commutators the commutators of length $r$ in $Y$ commute with every generator. By induction their normal closure is the image of $\gamma_r(F)$, now central. The induction starts with the generators themselves. Thus the recovered subgroup contains $\gamma_{r+1}(F_v)$. Conjugating by $g$ moves it around $C$, since $g$ transports the whole rigid subgroup to the rigid subgroup at the image vertex. Taking products over the disjoint vertices gives the assertion at depth $n_{i+2}$. Projection to a shallower depth preserves the lower central terms under the resulting surjections, as required.
+\end{proof}
+
+\section{Choosing the dimension}\label{sec:finish}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Identify the letters with $0,\ldots,d-1$ and take digits $a_j\in\{0,\ldots,d-1\}$ with $\alpha=\sum_{j\ge1}a_jd^{-j}$, allowing the constant expansion with digits $d-1$ for one. Let
+\[
+ X=\{0^{j-1}k:j\ge1,\ 1\le k\le a_j\},\qquad
+ g=\prod_{x\in X}\iota_x(b),
+\]
+where $b$ is as in Lemma~\ref{lem:mover}. The cylinders of $X$ are disjoint and $g\in K$. At any depth $q$, the union of the cylinders already selected has proportion between $\alpha-d^{-q}$ and $\alpha$. The remaining choices are below $0^q$.
+
+Use $\beta=\delta/4$ and apply Proposition~\ref{prop:decode} to $g$. At step $i$, write $n=n_i$ and $q=\lfloor n/2\rfloor$. Select every long cycle lying under a member of $X$ of length at most $q$. Under such an $x$, the short cycles account for a fraction at most
+\[
+ T_n C_0 d^{(1-\delta)(n-|x|)}d^{-(n-|x|)}
+ \le C_0 d^{-\delta n/4}
+\]
+by Lemma~\ref{lem:mover}. Let $S_+$ be all level-$n$ vertices below the already selected cylinders of $X$ or below $0^q$. Then
+\begin{equation}\label{eq:dens}
+ \frac{|S_i|}{d^n}\ge\alpha-d^{-q}-C_0d^{-\delta n/4},
+ \qquad \frac{|S_+|}{d^n}\le\alpha+d^{-q}.
+\end{equation}
+The whole group $H$ is supported in the union of the cylinders of $X$. Indeed all the positions used to form $B$, even at other steps, lie in those cylinders.
+
+For every sufficiently large $m$ take $i$ with $n_{i+1}\le m<n_{i+2}$. Both $n$ and $L=m-n$ are bounded below by positive constant multiples of $m$. In $G_m$ we have
+\[
+ R_r(S_i)\le(H')_m\le H_m,\qquad
+ H_m\cap R\le R(S_+).
+\]
+For the last inclusion a member of $R$ fixes level $n$ and its action outside the indicated subtrees must be trivial. The intersection with $R$ costs at most $\log[G_m:R]$ in the logarithmic size of any quotient image.
+
+Apply Corollary~\ref{cor:count}, Lemma~\ref{lem:factor} and \eqref{eq:dens}. The total error in either direction is
+\[
+ O\left((d^{-q}+d^{-\delta n/4})\log|Q|+d^n+d^n d^{(1-\delta)L}\right).
+\]
+Since $\log|Q|\le C_1d^m$, each term is $O(d^{(1-\varepsilon)m})$ for a fixed $\varepsilon>0$. All choices of numerical constants preceded $\alpha$. The bounded initial depths are covered by increasing $C$. This proves \eqref{eq:quot} and hence both strong dimension statements.
+\end{proof}
+
+\subsection{Consequences for other filtrations}
+
+If $Q$ has $\log|Q|\ge a d^{(1-\varepsilon/2)m}$ for fixed $a>0$, the error in \eqref{eq:quot} is $O_a((\log|Q|)^{1-\eta})$ with $\eta=\varepsilon/(2-\varepsilon)$. This applies, for example, to any sequence of open normal kernels $N$ with
+\[
+ \St_G(m)\le N\le\St_G(k),\qquad k\to\infty,\qquad m-k=o(k).
+\]
+The same pair works simultaneously for all such sequences. In the regular branch case one obtains the following strengthening of the generator bound of \cite{regular}.
+
+\begin{corollary}\label{cor:regular}
+Let $G$ be a topologically finitely generated regular branch profinite group. For every $\alpha\in[0,1]$ the two generators in Theorem~\ref{th:main} give
+\[
+ \log|\im_Q A|=\alpha\log|Q|+O_G\big((\log|Q|)^{1-\varepsilon}\big)
+ \qquad (A=H,H')
+\]
+in every finite continuous quotient $Q$ of $G$, with constants independent of $\alpha$. Thus they realize $\alpha$ for every normal filtration.
+\end{corollary}
+\begin{proof}
+For a kernel $N$ take the largest $k$ such that $N\le\St_G(k)$. The level estimate in \cite[Lemma 2.2]{regular} gives $\St_G(k+C_3)\le N$ for a constant $C_3$ depending only on the branch action. To recall its mechanism, take an open normal branching subgroup $K_0$ whose closed derived group $K_0'$ is open. An element of $N$ moving a vertex $u$ on level $k+1$, commuted successively with two elements of $\iota_u(K_0)$, gives the generating commutators of $\iota_u(K_0')$. Transitivity, self-similarity and normality give the other copies. If $\St_G(t)\le K_0'$, these copies contain $\St_G(k+1+t)$ in their product.
+
+Apply \eqref{eq:quot} with $m=k+C_3$. For large $k$ the bound $\log|Q|\gg_G d^k$ gives the stated saving. Bounded $k$ gives bounded $|Q|$ and the trivial quotient gives zero throughout.
+\end{proof}
+
+\subsection{An action outside the self-similar case}
+
+On the ternary tree allow independent local permutations from the cyclic group $C_3$ at even depths and from $\Sym(3)$ at odd depths. The resulting closed group is level-transitive. A transposition at a vertex of depth one shows that the group fails self-similarity. Its products of signs at the individual odd levels are independent homomorphisms onto $C_2$, so it is not topologically finitely generated. It contains the group with independent local permutations from $C_3$ at every vertex, which satisfies the copying requirement in \eqref{eq:ass}. Thus one pair realizes any prescribed proportion of
+\[
+ \log|G_m|=\sum_{0\le j<m}3^j\log |P_j|,
+ \qquad P_{2j}=C_3,\quad P_{2j+1}=\Sym(3),
+\]
+up to an exponentially small relative error. Here $3^{-m}\log|G_m|$ itself has two distinct subsequential limits. Normalizing by the actual order of the ambient level group matters.
+
+\subsection{Finite checks}
+
+The accompanying \href{https://github.com/GhoulRabbit/two-generators-weakly-branch/blob/main/verify.py}{program} checks the placement on a binary tree represented by integers modulo powers of two, with the low bits read first. On the four subtrees at depth two, $g$ translates the suffix by $5,-7,6,12$, respectively. Thus there are eight cycles of three different lengths at sufficiently deep levels. With two classes and two shifts, the program places all triples from the two local maps $y\mapsto y+1$ and $y\mapsto 3y$. It verifies \eqref{eq:decode} on test leaves, including nonzero carries from the conjugating powers. The large depths are handled by sparse arithmetic.
+
+A separate check enumerates all 91 normal subgroups of $D_8\times D_8$, where $D_8$ has order eight. For 55 of the kernels the images of the two factors intersect nontrivially. The program checks the centralizer estimates before and after passage to each quotient.
+
+\section*{Acknowledgment}
+Zirun Nie proposed pursuing published open problems and asked for explicit proofs and reproducible checks. Astra, the OpenAI Codex assistant, identified Question~4, developed the placement and commutator construction and the estimates for finite quotients, wrote this manuscript and implemented the finite tests.
+
+\begin{thebibliography}{9}
+\bibitem{av} M. Abért and B. Virág, Dimension and randomness in groups acting on rooted trees, \emph{J. Amer. Math. Soc.} 18 (2005), 157--192. \href{https://doi.org/10.1090/S0894-0347-04-00467-9}{doi:10.1090/S0894-0347-04-00467-9}. Numbering as in \href{https://arxiv.org/abs/math/0212191}{arXiv:math/0212191}.
+\bibitem{bs} Y. Barnea and A. Shalev, Hausdorff dimension, pro-$p$ groups, and Kac--Moody algebras, \emph{Trans. Amer. Math. Soc.} 349 (1997), 5073--5091. \href{https://doi.org/10.1090/S0002-9947-97-01918-1}{doi:10.1090/S0002-9947-97-01918-1}.
+\bibitem{fa} J. Fariña-Asategui, On a question of Abért and Virág, \emph{Proc. Amer. Math. Soc.} 154 (2026), 3239--3250. \href{https://doi.org/10.1090/proc/17651}{doi:10.1090/proc/17651}. See Theorem C of \href{https://arxiv.org/abs/2505.23142}{arXiv:2505.23142}.
+\bibitem{fgu} J. Fariña-Asategui, O. Garaialde Ocaña and J. Uria-Albizuri, On finitely generated Hausdorff spectra of groups acting on rooted trees, \emph{Trans. Amer. Math. Soc.}, \href{https://doi.org/10.1090/tran/9848}{doi:10.1090/tran/9848}. We use the numbering of \href{https://arxiv.org/pdf/2504.11948v1\#page=4}{arXiv:2504.11948v1}, in particular Question 4 on p.~4.
+\bibitem{regular} Z. Nie, Uniform dimension in finite quotients of regular branch groups, \href{https://ghoulrabbit.github.io/branch-groups-filtrations/}{preprint, version 2}, 2026. See Lemmas 2.2 and 3.1.
+\end{thebibliography}
+\end{document}
