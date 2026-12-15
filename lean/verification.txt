@@ -337,6 +337,14 @@ BqWord.lean  SHA-256 93fb24f31317ffe365bdbe66a3db5c2a5d7a38ffa2827243ec9218063bf
   PatternCharacters.RegularTree.Branch.extension [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.level_iff_row [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.level_add [Classical.choice, Quot.sound, propext]
+ClusterConnected.lean  SHA-256 e1c2b4905f5d56caa5e51cb9ac9f98a7957f89bd05301dba30bf97f3dae86803
+  ClusterHits.repeated_exit [Classical.choice, Quot.sound, propext]
+  ClusterHits.connected [Classical.choice, Quot.sound, propext]
+ClusterHits.lean  SHA-256 5218f92dc770518a9f0b2642c5ff63641ec83d69e81d6c103cd8d09ecc3b1fa1
+  ClusterHits.test [Classical.choice, Quot.sound, propext]
+  ClusterHits.hit [Classical.choice, Quot.sound, propext]
+  ClusterHits.sampled_hit [Classical.choice, Quot.sound, propext]
+  ClusterHits.inclusion [Classical.choice, Quot.sound, propext]
 ExactSupport.lean  SHA-256 db1ad7912add80e7ba859557d8d8f45683c017a8229dbb40594b3845d4f451fc
   ExactSupport.normal [propext]
   ExactSupport.first [propext]
@@ -344,18 +352,35 @@ ExactSupport.lean  SHA-256 db1ad7912add80e7ba859557d8d8f45683c017a8229dbb40594b3
   ExactSupport.recovered [Classical.choice, Quot.sound, propext]
   ExactSupport.injective [Classical.choice, Quot.sound, propext]
   ExactSupport.disjoint_commute [Classical.choice, Quot.sound, propext]
+LiftFiltration.lean  SHA-256 02513815bc1b456adee3638f7b3dea2dbc0b91ab5d6cd224441b1a4b64e5bcd1
+  LiftFiltration.relative [Classical.choice, Quot.sound, propext]
+  LiftFiltration.lift_step [Classical.choice, Quot.sound, propext]
+  LiftFiltration.refine [Classical.choice, Quot.sound, propext]
+  LiftFiltration.common_scale [Classical.choice, Quot.sound, propext]
 OrbitRecovery.lean  SHA-256 287c23f9896ce71567a990b535799065df79ce9c68958512a10b478333b62008
   OpenBranch.conj_single [Quot.sound, propext]
   OpenBranch.same_action [Quot.sound, propext]
   OpenBranch.silent_tail [propext]
   OpenBranch.read_word [Quot.sound, propext]
   OpenBranch.triangular_count [Classical.choice, Quot.sound, propext]
+PackedTags.lean  SHA-256 7410bf6ec6a3fc2e041d5d27a097ecba679fea491808fbbc2470bf7ae507a3e5
+  PackedTags.first_digit [Classical.choice, Quot.sound, propext]
+  PackedTags.distinct [Classical.choice, Quot.sound, propext]
+  PackedTags.low [Classical.choice, Quot.sound, propext]
+  PackedTags.address [Classical.choice, Quot.sound, propext]
+  PackedTags.outer [Classical.choice, Quot.sound, propext]
+  PackedTags.low_pair [Classical.choice, Quot.sound, propext]
+  PackedTags.inner [Classical.choice, Quot.sound, propext]
 PhaseSeparation.lean  SHA-256 306514261573b91b2602b3022431848451e2131866f39ce13e484e84f4223a36
   BranchPhase.remove_unit [Quot.sound, propext]
   BranchPhase.exclude [Classical.choice, Quot.sound, propext]
   BranchPhase.separate [Classical.choice, Quot.sound, propext]
   BranchPhase.signed_digit [Quot.sound, propext]
   BranchPhase.no_overlap [Classical.choice, Quot.sound, propext]
+QuotientTransfer.lean  SHA-256 809a4563544ea1292ff37b73346d154a0a7f9b0542199ac17a2585a6c7e2019a
+  QuotientTransfer.product_bound [Classical.choice, Quot.sound, propext]
+  QuotientTransfer.index_loss [Classical.choice, Quot.sound, propext]
+  QuotientTransfer.complementary [Classical.choice, Quot.sound, propext]
 RadArrows.lean  SHA-256 499a99bd570bf66aeb17698a2b11a06194bbc02c06f3bbf0283467e54d03a992
   PatternCharacters.Tower.base_const [Classical.choice, Quot.sound, propext]
   PatternCharacters.Tower.bridge [Classical.choice, Quot.sound, propext]
@@ -438,6 +463,30 @@ RadTree.lean  SHA-256 05d846872e9b3599bf9e1218c0cad30aedf9bebc59dbe6743ef7a0c35d
   PatternCharacters.RegularTree.section_one [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.section_mul [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.unique [Classical.choice, Quot.sound, propext]
+SamplingArcs.lean  SHA-256 f21c5d3f3aeb87d5fb2c2588a1b1f6c0d27c3a6ff956ba8b6e7b007b9ad8f1d3
+  SamplingArcs.endpoints [Classical.choice, Quot.sound, propext]
+  SamplingArcs.holes [Classical.choice, Quot.sound, propext]
+  SamplingArcs.extremes [Classical.choice, Quot.sound, propext]
+  SamplingArcs.low_valid [Classical.choice, Quot.sound, propext]
+  SamplingArcs.high_valid [Classical.choice, Quot.sound, propext]
+  SamplingArcs.attain [Classical.choice, Quot.sound, propext]
+TaggedRead.lean  SHA-256 891a46414635fbe43bc406a6ec85cbfcf22ec240574452f7250846710ba6b7a7
+  BranchPhase.pair_read [Classical.choice, Quot.sound, propext]
+TrackCounts.lean  SHA-256 21f761747324c87600d63404b3df4d536c3e89d5c3db32f989bf710241f28758
+  TrackCounts.stable [Classical.choice, Quot.sound, propext]
+  TrackCounts.round [Classical.choice, Quot.sound, propext]
+  TrackCounts.all_prefixes [Classical.choice, Quot.sound, propext]
+  TrackCounts.transfer [Classical.choice, Quot.sound, propext]
+  TrackCounts.refine_between [Classical.choice, Quot.sound, propext]
+  TrackCounts.lift_error [Classical.choice, Quot.sound, propext]
+  TrackCounts.ratio_change [Classical.choice, Quot.sound, propext]
+  TrackCounts.bounded_sampling [Classical.choice, Quot.sound, propext]
+TwinProducts.lean  SHA-256 3bc75d04ef1652bad1d2a61fd5e2ef781cd35f412ead0b7234997b4a9aab8809
+  TwinProducts.two_blocks [propext]
+  TwinProducts.matched [Quot.sound, propext]
+  TwinProducts.span_commutes [Classical.choice, Quot.sound, propext]
+  TwinProducts.normal_generator [Classical.choice, Quot.sound, propext]
+  TwinProducts.interchange []
 WeakConstruction.lean  SHA-256 7c4dcbe9f128e5358f5a512879c960e7199f90974457c893c85a0111f5842ccf
   PatternCharacters.RegularTree.Branch.Weak.Selection.origin_len [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.Weak.Selection.anchor_len [Classical.choice, Quot.sound, propext]
@@ -743,5 +792,5 @@ WeakUniform.lean  SHA-256 52cf80f2b2560131e6f5a5e7dc9556e88221e8b4531cb9e44d9915
   PatternCharacters.RegularTree.Branch.Weak.bounded_depth [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.Weak.all_images [Classical.choice, Quot.sound, propext]
 
-57 local modules passed.
+66 local modules passed.
 Exit status 0.

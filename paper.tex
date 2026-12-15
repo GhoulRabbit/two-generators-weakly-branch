@@ -32,10 +32,10 @@
 \begin{center}
 {\fontsize{19bp}{23bp}\selectfont\bfseries Two generators for the Hausdorff spectrum\\of weakly regular branch groups\par}
 \vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
-{\small 16 December 2026 \quad Version 3.0}\par
+{\small 16 December 2026 \quad Version 4.0}\par
 \end{center}
 \noindent\textbf{Abstract.}
-In every weakly regular branch profinite group, two elements generate a closed subgroup of any prescribed strong level dimension in $[0,1]$. This answers Question~4 of Fariña-Asategui, Garaialde Ocaña and Uria-Albizuri without assuming finite generation. We also construct a single two-generated group of full dimension whose closed normal subgroups have every strong dimension in that interval for the induced filtration. The construction uses long cycles to store finite generating lists. A congruence condition confines each recovered commutator to one prescribed subtree at all depths. We obtain exponentially small relative errors on levels. In groups topologically commensurable with a finitely generated regular branch profinite group, a fixed pair realizes a prescribed dimension simultaneously for every normal filtration.
+Every weakly regular branch profinite group contains a closed two-generated subgroup of any prescribed strong level dimension. This answers Question~4 of Fariña-Asategui, Garaialde Ocaña and Uria-Albizuri without assuming finite generation. We then fix one two-generated subgroup $\Gamma$ of full dimension and a normal filtration of $\Gamma$. On a logarithmic scale, the order of a subgroup image can increase by at most the increase in the order of the quotient. We realize every growth function subject to this constraint up to a power saving, simultaneously by a pair, its derived group and the normal closure of its commutator. A fixed chain of index-$p$ steps in the free pro-$p$ group of rank two suffices as well. For continuous families we characterize which joint limits can be seen along a prescribed subsequence and which can occur only between samples. The proof uses long cycles to write commutators and the letters of each vertex to recover them on a single subtree.
 \par\medskip\noindent\textit{2020 Mathematics Subject Classification.} Primary 20E08. Secondary 20E18, 28A78.\par
 \noindent\textit{Keywords.} Groups acting on rooted trees, profinite groups, Hausdorff dimension, branch groups.\par
 
@@ -81,6 +81,10 @@ For comparison, \cite{regular} treats all finite continuous quotients of finitel
 Section~\ref{sec:virtual} extends the normal-filtration conclusion to every profinite group having an open subgroup topologically isomorphic to an open subgroup of a topologically finitely generated regular branch profinite group. Passing to an open subgroup can split a transitive action into several orbits. We permit a different proportion in each orbit and a different observation depth for each orbit in each finite quotient. When there are at least two orbits, two fixed filtrations can give the same two-generated subgroup dimensions zero and one, respectively, even though another pair realizes any prescribed common dimension for all filtrations.
 
 Section~\ref{sec:normal} changes the order of choice. We first fix one two-generated group of full dimension. Then for every dimension we choose a closed normal subgroup of that same group. This requires recovering words that act trivially outside prescribed subtrees all the way to the boundary. We also obtain a common first generator for the pairs of Theorem~\ref{th:main}, with all the second generators commuting.
+
+Sections~\ref{sec:track}--\ref{sec:lift} concern filtrations of the two-generated group itself. For a first example consider a chain of index-$p$ steps. At any one step the order of the image of a subgroup either stays fixed or is multiplied by $p$. Given any binary sequence, we find two elements such that the number of increases up to every time $n$ differs from the number of ones up to that time by $O(n^{1-\eta})$ for some fixed $\eta>0$. Their commutator normally generates a subgroup with the same estimate. The chain and the first element are chosen before the sequence. See Theorem~\ref{th:track} and Corollary~\ref{cor:free}.
+
+We also answer a sampling question. Suppose the observed ratio tends to zero at times $i_1<i_2<\cdots$. Can it still come arbitrarily close to one? For the chains we construct this happens for some pair exactly when the ratios $i_{m+1}/i_m$ are unbounded. Theorem~\ref{th:universal} gives a simultaneous version with arbitrary compact sets of sampled limits. For bounded ratios, Theorem~\ref{th:finitegaps} gives an exact path criterion. For example, with index-$p$ steps, convergence to $1/2$ at the powers of two allows the unsampled ratios to accumulate throughout $[1/3,2/3]$ and nowhere outside it. It is important here that we work with normal filtrations of the smaller group. They may focus on a single part of the tree, whereas normal quotients in the transitive ambient group see all parts of a given level equally in the estimates above.
 
 \subsection{How the two generators are used}
 
@@ -538,133 +542,609 @@ For optimality let $L_n$ correspond in $U_*$ to the kernel of its action through
 \paragraph{Verification scope.}
 In \texttt{OrbitRecovery.lean}, \texttt{OpenBranch.triangular\_count} proves the product bound with factorwise injectivity and distinct conjugations as hypotheses. The tree and filtration arguments remain on paper. The script \texttt{orbit\_examples.py} tests $D_8^3$ with all six central kernels preserving the factors, all six orders and eight choices of later entries. All 64 products are distinct in each test. Repeating a diagonal lift instead gives just 32 distinct products.
 
-\section{A fixed two-generated group with a full normal spectrum}\label{sec:normal}
+\section{A fixed pair and its supported subgroups}\label{sec:normal}\label{sec:tags}
 
-On the binary tree one can try to assign the cylinders $[1],[01],[001],\ldots$ the weights $1/2,1/4,1/8,\ldots$ and read off a dimension by keeping some of them. There is a difficulty even for the first cylinder. For each observation depth Proposition~\ref{prop:decode} supplies elements acting trivially on the observed part of the other cylinders. Such a word can still move vertices farther down those cylinders. Taking a kernel on the infinite complement requires exact support.
+On the binary tree, assign the cylinders $[1],[01],[001],\ldots$ the weights $1/2,1/4,1/8,\ldots$. If we could isolate a large subgroup on each of them, keeping the cylinders in a binary expansion would prescribe a dimension. There are two difficulties. A word from Proposition~\ref{prop:decode} can be trivial on the observed part of a cylinder and still move vertices farther down. Also the operation of restricting a group element to one cylinder and setting it equal to the identity elsewhere may take us outside the group. We address the first problem with a choice of shifts and the second by writing the desired restrictions as commutators.
 
-We arrange that the first commutator of a word for one cylinder vanishes on every other cylinder at every depth. The remaining commutators can then be computed to finite depth as before.
-
-\begin{theorem}\label{th:normal}
-Under \eqref{eq:ass} there is a fixed closed two-generated group $\Gamma\le G$ with a family of nontrivial closed normal subgroups $N_x$ of $\Gamma$, contained in $\Gamma'$, indexed by
+A prefix code is a set of words no one of which is a proper prefix of another. We call it complete if the cylinder measures sum to one. Our basic example is
 \[
- \mathcal X=\{0^{l-1}k:l\ge 1,\ 1\le k<d\}.
+ \mathcal X=\{0^{l-1}k:l\ge1,\ 1\le k<d\}.
 \]
-Each $N_x$ is supported on $[x]$. Multiplication embeds $\prod_{x\in\mathcal X}N_x$ as a closed subgroup of $\Gamma'$. Write
-\[
- N(E)=\prod_{x\in E}N_x,\qquad \mu(E)=\sum_{x\in E}d^{-|x|}
- \qquad(E\subseteq\mathcal X).
-\]
-There are $C<\infty$ and $\sigma>0$ such that, for all $E$, all $m\ge1$ and all quotients $Q$ of $G_m$,
-\begin{equation}\label{eq:boolean}
-  \left|\log|\im_Q N(E)|-\mu(E)\log|Q|\right|\le C d^{(1-\sigma)m}.
+For Section~\ref{sec:track} we need codes with many more words at certain depths. Write $\Rist_G(x)$ for the subgroup of elements rigid at $x$.
+
+\begin{theorem}\label{th:pair}\label{th:normal}
+Assume \eqref{eq:ass}. Let $\mathcal Y$ be a complete prefix code of nonempty words with
+\begin{equation}\label{eq:code}
+ \sum_{\substack{x\in\mathcal Y\\ |x|>l}}d^{-|x|}=O(d^{-\xi l})\qquad(l\to\infty)
 \end{equation}
-There is also a fixed $g\in\Gamma$ and a pairwise commuting family $(B_E)_{E\subseteq\mathcal X}$ in $G$ such that \eqref{eq:boolean} holds with $N(E)$ replaced by $\overline{\langle g,B_E\rangle}$ or its closed derived subgroup.
+for some $\xi>0$. There is a closed $\Gamma=\overline{\langle g,B_*\rangle}\le G$ preserving each cylinder of the code, together with elements $c_x\in\Gamma'$ supported in $[x]$. For every $E\subseteq\mathcal Y$ put
+\[
+ c_E=\prod_{x\in E}c_x,\quad H(E)=\overline{\langle g,c_E\rangle},\quad
+ P(E)=\overline{\langle [g,c_E]^\Gamma\rangle}.
+\]
+Here $P(E)$ is the closed normal closure in $\Gamma$ of the single commutator $[g,c_E]$. Write $N_x=\Gamma'\cap\Rist_G(x)$ and $N(E)=\prod_{x\in E}N_x$. There are nontrivial closed $W_x\le N_x$ such that
+\begin{equation}\label{eq:chain}
+ W(E):=\prod_{x\in E}W_x\ \le\ H(E)'\ \le\ P(E)\ \le\ N(E).
+\end{equation}
+There are constants $C<\infty$ and $0<\sigma<1$ such that for every $E$, every $m\ge1$ and every quotient $Q$ of $G_m$,
+\begin{equation}\label{eq:boolean}
+ \left|\log|\im_Q A|-\mu(E)\log|Q|\right|\le C d^{(1-\sigma)m},
+ \qquad \mu(E)=\sum_{x\in E}d^{-|x|},
+\end{equation}
+for each group $A$ in \eqref{eq:chain} and for $H(E)$. In particular $\Gamma$ and $\Gamma'$ have full strong level dimension.
 \end{theorem}
 
-For $E=\mathcal X$ the estimate gives full strong level dimension to $\Gamma'$ and $\Gamma$. For any $\alpha\in[0,1]$ select $a_l$ of the $d-1$ words of length $l$, using the digits in Section~\ref{sec:finish}. Dividing \eqref{eq:boolean} by $\log|\Gamma_m|$ gives strong dimension $\alpha$ in $\Gamma$ for the filtration $\Gamma\cap\St_G(m)$. Intersections of the $N(E)$ correspond to intersections of the index sets, and closed joins to unions. The largest member of this family is $N(\mathcal X)$.
+Each $N_x$ is normal in $\Gamma$. Multiplication embeds their product as a closed subgroup of $\Gamma'$ by disjoint support and compactness. Indeed, only finitely many factors can act through any finite depth. Intersections of the $N(E)$ correspond to intersections of the index sets, and closed joins to unions.
 
-For comparison, de las Heras and Klopsch \cite{dk} and de las Heras and Thillaisundaram \cite{dt} constructed two-generated pro-$p$ groups with full normal spectra for standard intrinsic filtrations. Here the ambient tree action is prescribed. Normality is in $\Gamma$, and the results concern filtrations inherited from the ambient group.
+For $\mathcal Y=\mathcal X$, select $a_l$ words of length $l$ using the digits of Section~\ref{sec:finish}. Every strong dimension in $[0,1]$ is attained by a pair and by the normal closure of its commutator in $\Gamma$, also for the filtration $\Gamma\cap\St_G(m)$ since $\log|\Gamma_m|/\log|G_m|\to1$. All pairs have the same first member. The second members commute with one another, as do the commutators, being subproducts on disjoint cylinders. De las Heras and Klopsch \cite{dk} and de las Heras and Thillaisundaram \cite{dt} constructed two-generated pro-$p$ groups with full normal spectra for standard series. Here the ambient tree action is prescribed.
 
-\subsection{Separating countably many cylinders}
+\subsection{Addresses for disjoint cylinders}
 
-Use $b$ from Lemma~\ref{lem:mover} and put $g=\prod_{x\in\mathcal X}\iota_x(b)$. Give $x=0^{l-1}k$ the number $a=(d-1)(l-1)+k$. Keep $\beta=\delta/4$, $r,\lambda,h$ and the levels $n_i$ of Section~\ref{sec:lists}. Choose an integer $J\ge\max(d,2^{2h+2})$ and put
-\[
- b_* = J!,\qquad R=b_*^2,\qquad U_a=R^{a+1}.
-\]
-In cylinder $a$ stop prefixes at the first period at least $U_a$ and number the phases as before. For class $c$ take
-\[
- p_{a,c}=R^a 2^{2c},\qquad q_{a,c}=1+R^a 2^{2c+1},\qquad
- \Delta_{a,c}=1+R^a 2^{2c}.
-\]
-These phases lie below $U_a/2$. Within the cylinder the difference $\Delta_{a,c}$ identifies the ordered pair. Reduction modulo $R^a$ forces a further phase minus an initial phase, and the difference of powers of two identifies both exponents.
+The period of a vertex divides a power of $d!$. This gives a way of distinguishing two addresses by their first differing digit, even when the periods are different. Choose an integer $J\ge d$ and put $b_*=J!$, $R=b_*^2$.
 
 \begin{lemma}\label{lem:foreign}
-If $e\equiv\Delta_{a,c}\pmod{R^{a+1}}$, translation by $e$ carries no occupied phase onto an occupied phase in any other cylinder $a'\ne a$. Here the modulus in that other cylinder is any stopped period $t$ there.
+If $t>0$ divides a power of $b_*$ and divides $R^j(u+Rv)$, with $j\ge0$, $u,v\in\mathbb Z$ and $0<|u|\le J$, then $t<R^{j+1}$.
 \end{lemma}
 \begin{proof}
-A period on the tree divides a power of $d!$, hence a power of $b_*$. If $t$ divides a power of $b_*$ and divides an integer
-\[
- z=R^j(u+Rv),\qquad 0<|u|\le J,
-\]
-then $t\mid R^j u$. Indeed $u\mid b_*$ and $1+(R/u)v$ is coprime to $b_*$. Thus $t<R^{j+1}$.
-
-A difference of occupied phases in cylinder $a'$ has the form $\epsilon+R^{a'}w$ with $\epsilon\in\{-1,0,1\}$ and $|w|\le J$. If $\epsilon=1$, then $w\ne0$ since the powers of two have exponents of opposite parity. Subtract this difference from $e$. For $\epsilon\ne1$ the result has the displayed form with $j=0$, $u=1-\epsilon$. For $\epsilon=1$ use $j=\min(a,a')$, with $u=2^{2c}$ if $a<a'$ and $u=-w$ otherwise. In each case divisibility by $t$ would give $t<R^{j+1}\le U_{a'}$, which contradicts the stopping rule.
+We have $u\mid b_*$. The factor $1+(R/u)v$ is coprime to $b_*$, so $t\mid R^ju$ and $t\le R^j|u|<R^{j+1}$.
 \end{proof}
 
-The large moduli must still fit on the cycles. Put
+\begin{proof}[Proof of Theorem~\ref{th:pair}]
+Take $b$ from Lemma~\ref{lem:mover}, put $g=\prod_{x\in\mathcal Y}\iota_x(b)\in K$, and take $\beta=\delta/4$ and $r,\lambda,h,n_i$ as in Section~\ref{sec:lists}. We first construct an element $C$ playing the role of $B$ there. We shall construct $B_*$ from $C$ only at the end.
+
+\emph{Separating the shifts.}
+Numbering the words consecutively and using a digit at the position given by the number would make the period threshold exponential in that number. Instead we use the letters of the word itself. This gives a threshold exponential in its length.
+
+Relabel the $h$ classes by $1,\ldots,h$. Put $M=h+1$, choose $J\ge\max(d,8M^2)$, and retain $b_*=J!$, $R=b_*^2$. For a codeword $x=x_1\cdots x_l$ put
 \[
- k_a=\lceil\log_2(dU_a)\rceil,\qquad
- P_{i,a}=R^{a+1}(d!)^{k_a+n_{i-h}}.
+ S(x)=\sum_{j=1}^l x_jR^j,\qquad U_x=R^{l+1}.
 \]
-A stopped period $t\le dU_a$ divides $(d!)^{k_a}$. Along the path it is a product of integers at most $d$, with at most $k_a$ nonunit factors. In particular $t$ divides $P_{i,a}$, and the shifts in \eqref{eq:shift} using $\Delta_{a,c}$ and $P_{i,a}$ satisfy Lemma~\ref{lem:foreign}.
+Stop at the first period at least $U_x$. At a stopped prefix of period $t$ in cylinder $y$, two addresses $S(x),S(y)$ cannot agree modulo $t$ if $x\ne y$, even after adding an arbitrary multiple of $U_x$ to $S(x)$. Indeed there is a first differing letter $j\le\min(|x|,|y|)$ since the words are incomparable. The difference, with the multiple added, has the form $R^j(x_j-y_j+Rz)$ for an integer $z$. Divisibility by $t$ would imply $t<R^{j+1}\le U_y$ by Lemma~\ref{lem:foreign}.
 
-Fix a sufficiently small $\tau>0$. At step $i$ admit only cylinders $a\le\tau n_i$. In each such cylinder select all long cycles at level $n_i$. Use the row placement of Section~\ref{sec:lists} inside each cylinder with $P_{i,a}$ in place of $P_i$. Labels need only distinguish cycles within a cylinder at this step. We spell out both space constraints.
+In class $k$ use the two phases and their difference
+\begin{equation}\label{eq:packed}
+ p_{x,k}=k,\qquad q_{x,k}=M(k+1)+S(x),\qquad
+ \Delta_{x,k}=q_{x,k}-p_{x,k}.
+\end{equation}
+All phases are less than $U_x/2$, by the geometric series and $R=(J!)^2$. Suppose a shift congruent to $\Delta_{x,k}$ modulo $U_x$ takes one occupied phase in cylinder $y$ to another, modulo a stopped period there. The difference of the constant terms must agree exactly with $M(k+1)-k$. Indeed a nonzero discrepancy has absolute value at most $J$ and the same argument with $j=0$ excludes it. This positive difference exceeds $M$ and is nonzero modulo $M$. It can therefore only go from an initial to a further phase. Reduction modulo $M$ identifies the initial class $k$, and equality then identifies the further class. The address argument gives $x=y$.
 
-The base-$d$ logarithm of $R^{a+1}(d!)^{k_a}$ is bounded by $C_4(a+1)$, with $C_4$ independent of $i,a$. The maximum position is less than
+At step $i$ admit precisely the words of length at most $q=\lfloor\tau n_i\rfloor$, choosing every long cycle under them. Use spacing
 \[
- U_a + P_{i,a}(rD_i+1)M_i^2 .
+ P_{i,x}=U_x(d!)^{\lceil\log_2(dU_x)\rceil+n_{i-h}}
 \]
-The strict inequalities of Section~\ref{sec:lists} bound the upper limiting logarithm of the second term divided by $n_i$ by $\beta/2+C_4\tau$. Choose $\tau<1/2$ so small that $C_4\tau<\beta/4$. On increasing $i_0$ all positions are below $T_{n_i}/3$, and $U_a\le T_{n_i}$ whenever $a$ is admitted.
-
-For the origins, the excluded fraction in cylinder $a$ is bounded by
+in cylinder $x$. A stopped period is at most $dU_x$. It is the product of at most $\lceil\log_2(dU_x)\rceil$ factors in $\{2,\ldots,d\}$ by the path argument in Section~\ref{sec:lists}, hence divides $P_{i,x}$. At a chosen cycle in cylinder $x$ start at phase $p_{x,k}$ and use \eqref{eq:shift} with $P=P_{i,x}$ and $\Delta=\Delta_{x,k}$. The initial and further positions have exactly the two indicated phases. Both $\log_d U_x$ and $\log_d(P_{i,x}/(d!)^{n_{i-h}})$ are at most $C_4(|x|+1)$ for a fixed $C_4$. Taking $\tau<1/2$ with $C_4\tau<\beta/4$ bounds all occupied positions by $T_{n_i}/3$ for sufficiently large $i_0$. Indeed in the upper limiting estimate of Section~\ref{sec:lists} the exponent increases by at most $C_4\tau$ from a value below $\beta/2$. The same choices give $T_{n_i}\ge U_x$ and $(r+1)M_i/T_{n_i}\le d^{-\beta n_i/2}$. In an admitted cylinder the fraction excluded when choosing the origin is therefore at most
 \[
- \sum_{\substack{p\ge i_0\\n_p\ge a/\tau}}
-       (r+1)M_p/T_{n_p}.
+ \sum_{\substack{j\ge i_0\\ n_j\ge |x|/\tau}}d^{-\beta n_j/2}
+ \ll d^{-\beta\max(n_{i_0},|x|/\tau)/2}<1/(2dU_x)
 \]
-For large $i_0$ the summands are at most $d^{-\beta n_p/2}$ by the choice of $\lambda$. Since $n_p$ increases strictly, the sum is at most $C_5 d^{-\beta\max(n_{i_0},a/\tau)/2}$. Our choice of $\tau$ and $U_a\le d^{C_4(a+1)}$ make this less than $1/(2dU_a)$ uniformly in $a$ on increasing $i_0$. The phase required for the origin still has proportion at least $1/(dU_a)$. The argument with base positions now applies verbatim inside each cylinder, since $P_{i,a}$ is divisible by $(d!)^{n_{i-h}}$.
+for sufficiently large $i_0$, uniformly in $x$. The required phase occupies at least $1/(dU_x)$ of the cycle. The same base position argument applies, since $P_{i,x}$ is divisible by $(d!)^{n_{i-h}}$. These are separate choices in disjoint cylinders. Thus the number of words of a given length does not enter either bound.
 
-\subsection{Exact support and the dimension estimate}
+\emph{Recovery inside the cylinders.}
+We make one change to the lists of Section~\ref{sec:lists}. At a vertex $v$ use a generating list of the derived group $F_v'$ consisting of commutators of two elements of $F_v$. These commutators generate $F_v'$ by definition. Successively adding one outside the subgroup obtained so far still at least doubles its order, so the old list bound holds. Lift each entry as a commutator of two actual rigid elements. The inner construction now gives an element $C$ whose entries, after transport to their assigned positions, are all commutators.
 
-\begin{proof}[Proof of Theorem~\ref{th:normal}]
-Form $B$ from the resulting lists and put $\Gamma=\overline{\langle g,B\rangle}$. Each generator preserves every cylinder $[x]$ for $x\in\mathcal X$. Take
+Here is the cost of this change. The branching group $K$ may be taken closed. Its closed derived group $K'$ is nontrivial, since an element moving $v$ fails to commute with a nontrivial rigid copy at $v$. Also $\iota_v(K')\le K'$. Lemma~\ref{lem:mover} applied to $K'$ gives an element whose centralizer in $W_L$ has logarithmic size at most $Z'_L=O(d^{(1-\delta')L})$ for some $\delta'>0$. Its rigid image belongs to $F_v'$, since the finite image of a closed derived group is the derived group of the image. Hence Lemma~\ref{lem:factor} and its commutator argument give
 \[
- N_x=\Gamma'\cap\Rist_G(x)
+ \log [F_v:\gamma_{r+1}(F_v')]\le Z_L+rZ'_L.
 \]
-where $\Rist_G(x)$ consists of the elements of $G$ rigid at $x$. Hence $N_x$ is closed and normal in $\Gamma$. Products in the statement converge, since only finitely many factors are visible to any given depth. The resulting map from the compact product is continuous and injective by disjoint support.
+The recovery proof uses the generating list of $F_v'$ throughout the normal generation step, and conjugation around a cycle transports these derived groups. All lower bounds therefore retain an exponential saving.
 
-Consider a row in cylinder $a$ corresponding to $x$. In a different cylinder the supports of $B$ and $g^{-e_1}Bg^{e_1}$ are disjoint. Indeed intersecting supporting cylinders would require comparable vertices. Comparable vertices have the same stopped prefix, so their phases would contradict Lemma~\ref{lem:foreign}. This applies even to entries at steps beyond the depth used to read the row. The first commutator therefore belongs to $N_x$. Every subsequent commutator and every conjugation in the recovery proof stays in $N_x$ by normality. Within $[x]$ the proof of \eqref{eq:decode} applies to the requested depth. Thus the lower central terms on the chosen cycles inside $[x]$ are recovered in the image of $N_x$.
 
-Take $n_{i+1}\le m<n_{i+2}$ and write $n=n_i$. Let $S$ be the union of the selected cycles for admitted words in $E$. Put $q=\lfloor\tau n/(d-1)\rfloor$. All words of length at most $q$ are admitted, and all admitted words have length at most $n/2$. Let $S^+$ contain all level-$n$ vertices under the words of $E$ of length at most $q$ and under $0^q$, and no others. The cycle calculation in \eqref{eq:dens} gives
+Put $H_*=\overline{\langle g,C\rangle}$ and $W_x=H_*'\cap\Rist_G(x)$. For a row in cylinder $x$ the first commutator in \eqref{eq:decode}, with $C$ in place of $B$, belongs to $W_x$. In every other cylinder the supports of $C$ and its indicated translate are disjoint at \emph{all} depths. Indeed intersecting supporting cylinders would require comparable vertices and hence a common stopped prefix, contrary to the displacement test above. The group $W_x$ is normal in $H_*$, so all subsequent operations in the recovery stay inside it. Within the cylinder the same displacement test forces the correct initial and further phases. With the base positions already chosen, the proof of Proposition~\ref{prop:decode} now gives the lower central terms of the $F_v'$ in the image of $W_x$.
+
+For $n_{i+1}\le m<n_{i+2}$ take $n=n_i$ and $q=\lfloor\tau n\rfloor$. Let $S$ consist of all the chosen cycles in admitted words of $E$. Take $S^+$ to contain the vertices at depth $n$ below admitted words of $E$ and all vertices outside the admitted cylinders. By completeness and \eqref{eq:code} the latter have total proportion $O(d^{-\xi q})$. Every admitted word leaves at least $n/2$ levels for the long-cycle calculation in \eqref{eq:dens}. Hence
 \[
- |S|/d^n\ge\mu(E)-d^{-q}-C_0d^{-\delta n/4},
- \qquad |S^+|/d^n\le\mu(E)+d^{-q}.
+ |S|/d^n\ge\mu(E)-O(d^{-\xi q}+d^{-\delta n/4}),
+ \qquad |S^+|/d^n\le\mu(E)+O(d^{-\xi q}).
 \]
-We have $R_r(S)\le N(E)_m$ and $N(E)_m\cap R_{\rm rig}\le R(S^+)$, where $R_{\rm rig}$ denotes the full rigid product of Lemma~\ref{lem:factor}. Applying Corollary~\ref{cor:count} as in Section~\ref{sec:finish} proves \eqref{eq:boolean}, with a possibly smaller exponent since $q$ is still bounded below by a positive multiple of $m$ for all large $m$. In particular every $N_x$ is nontrivial, by taking $E=\{x\}$ and $Q=G_m$.
+The image of $W(E)$ contains $\prod_{v\in S}\gamma_{r+1}(F_v')$. For an upper bound, any product of actions supported in the cylinders of $E$, intersected at depth $m$ with the full rigid product of Lemma~\ref{lem:factor}, lies in $R(S^+)$. Apply Corollary~\ref{cor:count} as in Section~\ref{sec:finish}, using $Z_L+rZ'_L$ for the extra index cost per selected vertex. This proves the lower bound of \eqref{eq:boolean} for $W(E)$ and the upper bound for any such supported subgroup. Taking $E=\{x\}$ and $Q=G_m$ shows $W_x\ne1$.
 
-Finally take $B_E$ to be the product of the entries of $B$ on the cylinders indexed by $E$. These products commute because the supporting positions form an antichain. Each factor is an actual rigid element of $G$, so $B_E\in G$. Write $H_E=\overline{\langle g,B_E\rangle}$. Projecting the action of $\Gamma$ onto the cylinders in $E$ and extending it by the identity gives a continuous homomorphism. Its image lies in $G$, as seen on the two generators by their product descriptions. On these cylinders $\Gamma$ and $H_E$ have identical marked generators, and on every other cylinder the action of $H_E$ is cyclic up to closure. Hence $H_E'$ equals the indicated projection of $\Gamma'$: the commutators of words agree on $E$ and are trivial elsewhere. In particular $N(E)\le H_E'$, and $H_E'$ is supported in the union of the chosen cylinders. The same upper estimate applies to $H_E'$. At depth $m$ its index in $(H_E)_m$, after taking images, is at most $(d!)^{2m}$, by the exponent bound on a two-generated abelian quotient. This costs only $O(m)$ in the logarithm.
+\emph{A second use of the addresses.}
+We still have to produce the individual restrictions of $C$ inside one two-generated group. Put $e_x=3M^2+S(x)$. For each entry $[f,f']$ of $C$ at a vertex $w$ in cylinder $x$, place $f$ at $w$ and $g^{e_x}f'g^{-e_x}$ at $g^{e_x}w$. We claim that the new positions form an antichain and that their product $B_*$ satisfies
+\begin{equation}\label{eq:outer}
+ [B_*,g^{-e_x}B_*g^{e_x}]=c_x,
+ \qquad c_x=C\text{ on }[x]\text{ and }1\text{ elsewhere}.
+\end{equation}
+
+In cylinder $y$ each new phase has the form
+\[
+ f_0+3M^2s+(a+s)S(y),
+ \qquad
+ (f_0,a)=(k,0)\ \text{or}\ (M(k+1),1),\quad s\in\{0,1\}.
+\]
+The value $s=1$ designates a translated position. Each of the two sets of positions is an antichain, since translation is by a fixed tree automorphism in that cylinder. A comparison between them would require agreement of constant terms modulo the stopped period after adding a multiple of $R$. The first-digit argument forbids this, since $1\le f_0\le M^2$.
+
+Now suppose adding $e_x$ takes one of these phases to another modulo a stopped period. The constant terms give
+\[
+ f_0+3M^2s+3M^2=f'_0+3M^2s'.
+\]
+Indeed the absolute discrepancy is less than $8M^2\le J$. Thus $s=0$, $s'=1$, $f_0=f'_0$ and $a=a'$. The residual congruence gives $x=y$. Conversely every original position in cylinder $x$ has its translated position at the designated shift. After shifting back the only possible intersections are between the original antichain there and itself. Equal vertices are paired and distinct vertices are incomparable. Computing on these vertices proves \eqref{eq:outer} through every finite depth, hence in $G$.
+
+Take $\Gamma=\overline{\langle g,B_*\rangle}$. By \eqref{eq:outer} the elements $c_x$ lie in $\Gamma'$, and so do their subproducts. Project the action of $H_*$ onto the cylinders of $E$ and extend by the identity. This is a continuous homomorphism into $G$ since the projected generators are subproducts of actual rigid elements of $G$. Its image on $H_*'$ equals $H(E)'$. Indeed, the two marked generators agree on the selected cylinders and the action of $H(E)$ elsewhere is cyclic up to closure. Every commutator of words thus restricts to the same action in the selected cylinders and to the identity outside, and taking closures gives the equality. In particular $W(E)\le H(E)'$. Since $H_*\le\Gamma$ by \eqref{eq:outer} with the product over all $x$, also $W_x\le N_x$.
+
+The inclusion $H(E)'\le P(E)$ holds because the two generators of $H(E)$ commute modulo $P(E)$. Finally $c_x\in N_x$ and $N(E)$ is closed and normal in $\Gamma$, so $P(E)\le N(E)$. The bounds just proved apply to \eqref{eq:chain}. Passing from $H(E)'$ to $H(E)$ costs at most $2m\log(d!)$ in the logarithm in a quotient of $G_m$, by the exponent bound on a two-generated abelian quotient.
 \end{proof}
 
-\subsection{Normal subgroups for all induced filtrations}
+\section{One normal generator for all open-subgroup quotients}\label{sec:transfer}
 
-\begin{corollary}\label{cor:normalopen}
-For $U$ as in Section~\ref{sec:virtual}, a single closed two-generated $\Gamma\le D$ of full dimension for every normal filtration of $U$ has the following property. Given any profile $(\alpha_j)_{1\le j\le s}$ there is a closed $N\trianglelefteq\Gamma$, contained in $\Gamma'$, satisfying \eqref{eq:profile} with $A=N$ for every quotient of $U$. The family of all such choices can be taken inside one product of commuting normal subgroups as in Theorem~\ref{th:normal}. Thus for the $s$ fixed filtrations induced on $\Gamma$ by Corollary~\ref{cor:cube}, the joint strong spectrum of closed normal subgroups is $[0,1]^s$.
+The products in Theorem~\ref{th:pair} remove a difficulty from Section~\ref{sec:virtual}. We can now restrict a large subgroup to a single orbit while remaining in the group. This gives a short way to transfer information from the levels to all quotients, without ordering lifts by their depths.
+
+Use $G,K_0,U,t,O_j,D_j,D$ and $b_j$ as in Section~\ref{sec:virtual}. Let $\mathcal Y$ be a complete prefix code satisfying \eqref{eq:code}, each word having length greater than $t$. Define the relative masses
+\[
+ \mu_j(E)=\frac{d^t}{|O_j|}
+ \sum_{\substack{x\in E\\ x|t\in O_j}}d^{-|x|},
+\]
+where $x|t$ is the prefix of length $t$. The total mass is $\sum_j d^{-t}|O_j|\mu_j(E)$.
+
+\begin{theorem}\label{cor:normalopen}
+The group $\Gamma$ in Theorem~\ref{th:pair} may be chosen inside $D$ so that for every $E\subseteq\mathcal Y$ and every finite continuous quotient $\pi:U\twoheadrightarrow Q$,
+\begin{equation}\label{eq:whole}
+ \left|\log|\pi(A)|-\sum_j\mu_j(E)b_j\right|
+ \le C_U(1+\log|Q|)^{1-\eta}
+\end{equation}
+for every $A$ in \eqref{eq:chain} and for $H(E)$, with $0<\eta<1$ and $C_U$ independent of $E,\pi$. In particular $\Gamma$ has full strong dimension for every normal filtration of $U$.
+\end{theorem}
+
+\begin{proof}
+Use $K=K_0$. Then $g\in D$. Start the placements so deep that every rigid element used to form $B_*$ lies in $D$, possible since $D$ is open. Write $\mathrm{pr}_j$ for projection from $D$ to $D_j$, and $m=m_j$ for the depth in \eqref{eq:localdepth}.
+
+First, every subgroup $A\le D$ consisting of products of actions supported in the cylinders of $E$ satisfies
+\begin{equation}\label{eq:oneupper}
+ \log|\pi(\mathrm{pr}_j A)|\le \mu_j(E)b_j+O_U\big((1+b_j)^{1-\eta}\big).
+\end{equation}
+For large $m$ take $n=\lfloor m/2\rfloor$. In $V_j(n)$ keep the vertices under the words of $E$ of length at most $n$ and those outside all code cylinders of length at most $n$. Their set $S$ has relative size at most $\mu_j(E)+O_U(d^{-\xi n})$ by \eqref{eq:code}. With $P$ the level product of the $K_w$ in this orbit, $\mathrm{pr}_j A\cap P\le P(S)$. Intersecting with $P$ costs $O(d^n)$ in the logarithm. Now \eqref{eq:localestimate} bounds the error by
+\[
+ O_U\big(d^{-\xi n}b_j+d^n+d^n Z_{m-n}\big).
+\]
+By \eqref{eq:localdepth} this has the required form for some $\eta>0$. Increase the constant for bounded depths.
+
+Next let $W=W(\mathcal Y)$. By \eqref{eq:localdepth} the image $Q_j$ factors through the level-$m$ image of $D_j$. The projection onto this factor also passes to level $m$. Hence
+\[
+ \log[Q_j:\pi(\mathrm{pr}_j W)]
+ \le \log[D_m:W_m]\le\log[G_m:W_m]
+ \ll d^{(1-\sigma)m}\ll_U(1+b_j)^{1-\sigma},
+\]
+by \eqref{eq:boolean} with all cylinders selected. Now $W=W(E)W(\mathcal Y\setminus E)$. Applying \eqref{eq:oneupper} to the second factor gives the lower estimate
+\[
+ \log|\pi(\mathrm{pr}_j W(E))|
+ \ge \mu_j(E)b_j-O_U\big((1+b_j)^{1-\eta}\big)
+\]
+after decreasing $\eta$ if necessary.
+
+Projection to any one orbit simply drops factors from $W(E)$, so all these projected subgroups lie in $W(E)$. Multiplying their images loses at most $\sum_j\log|Z(Q_j)|$ in the logarithm, covered by \eqref{eq:ccorbit}. The upper estimate follows by summing \eqref{eq:oneupper} for $N(E)$. This proves \eqref{eq:whole} throughout \eqref{eq:chain}.
+
+To include $H(E)$, let $m_*=\max_j m_j$. The image of $D$ factors through depth $m_*$, so the abelian image modulo $\pi(H(E)')$ of the pair costs at most $2m_*\log(d!)$. This is within the error by \eqref{eq:localdepth}. Finally take $E=\mathcal Y$ and use the estimate for $\sum_j b_j$ in Theorem~\ref{th:profile}.
+\end{proof}
+
+For example, take one copy of $\mathcal X$ below each vertex at depth $t$. Use the digits of $\alpha_j$ in every copy below $O_j$. The vector of strong dimensions for the $s$ filtrations in Corollary~\ref{cor:cube}, restricted to $\Gamma$, is $(\alpha_j)_j$ simultaneously for $H(E),H(E)'$ and $P(E)$. The latter is normally generated in $\Gamma$ by one element. All choices use the same $g$ and commuting second generators. By the constant-profile argument of Corollary~\ref{cor:virtual}, any prescribed open subgroup of $V$ likewise contains a single such $\Gamma$ of full dimension realizing every constant value for all filtrations induced from $V$.
+
+\paragraph{Verification scope.}
+The Lean files \texttt{PhaseSeparation} and \texttt{PackedTags} check the small-divisor argument, the first differing digit at unequal word lengths, and the two displacement tests. The file \texttt{ExactSupport} proves the kernel argument under the given projection, commutation and faithfulness hypotheses. The file \texttt{TwinProducts} treats finite products of paired commutators and the containment in one normal closure. In \texttt{QuotientTransfer}, the theorem \texttt{complementary} gives the finite product bound for a selection and its complement under a surjective homomorphism. The tree construction and the estimates for arbitrary quotients in this section use the proofs in the text.
+
+\section{Prescribing growth at all indices}\label{sec:track}
+
+A dimension records only the lower limit of a sequence. Even specifying all its limit points leaves out the rate at which it can pass from one value to another. We first solve a problem about the whole sequence.
+
+For an open normal subgroup $F$ of $\Gamma$ and a closed subgroup $A$ write
+\[
+ b(F)=\log[\Gamma:F],\qquad a(A,F)=\log[AF:F],\qquad
+ r(A,F)=a(A,F)/b(F)\quad(F\ne\Gamma).
+\]
+An observation of $A$ in $\Gamma/F$ gives its logarithmic order $a(A,F)$. If $F'\le F$, the kernel on the image of $A$ has order at most $[F:F']$. Thus
+\begin{equation}\label{eq:jump}
+ \begin{aligned}
+ 0&\le a(A,F')-a(A,F)\le b(F')-b(F),\\
+ |r(A,F')-r(A,F)|&\le 1-b(F)/b(F')\qquad(F\ne\Gamma).
+ \end{aligned}
+\end{equation}
+Call a function $f:[0,\infty)\to[0,\infty)$ admissible if $f(0)=0$ and
+\[
+ 0\le f(v)-f(u)\le v-u\qquad(0\le u\le v).
+\]
+The first inequality in \eqref{eq:jump} says that the observed logarithms, interpolated linearly as a function of $b$, always give such a function. A normal filtration here is a strictly decreasing sequence $\Gamma=F_0>F_1>\cdots$ of open normal subgroups with trivial intersection.
+
+\begin{theorem}\label{th:track}
+Under \eqref{eq:ass} there exist a subgroup $\Gamma=\overline{\langle g,B_*\rangle}\le G$ of full strong level dimension, a normal filtration $(F_i)$ of $\Gamma$, and constants $C<\infty$ and $0<\eta<1$ with the following property. Write $b_i=b(F_i)$. Then
+\begin{equation}\label{eq:smallstep}
+ b_i-b_{i-1}\le C b_i^{1-\eta}.
+\end{equation}
+For every admissible $f$ there is a $c\in\Gamma'$ such that, for all $i\ge1$,
+\begin{equation}\label{eq:tracking}
+ |a(A,F_i)-f(b_i)|\le C b_i^{1-\eta}
+ \quad\left(A=H,\ H',\ P\right),
+\end{equation}
+where $H=\overline{\langle g,c\rangle}$ and $P=\overline{\langle [g,c]^\Gamma\rangle}$. All choices of $c$ may be made in one closed abelian subgroup. All three groups may simultaneously have any prescribed strong level dimension $\alpha\in(0,1)$, with $C$ then allowed to depend on $\alpha$.
+
+If $G$ is pro-$p$ the filtration may be taken with $[\Gamma:F_i]=p^i$ for every $i$.
+\end{theorem}
+
+In the last case we can give a simpler description. Write a zero when the order of the image stays the same, and a one when it increases by a factor $p$. These are the only possibilities. Given \emph{any} infinite binary string, the three strings for our pair, its derived group and the indicated normal closure have, in their first $i$ places, the prescribed number of ones up to $O(i^{1-\eta})$. Apply \eqref{eq:tracking} to the linear interpolation of the prescribed counts times $\log p$ at $i\log p$. The error concerns cumulative counts. For example, alternating zeros and ones in opposite phases gives bounded count discrepancy and disagreement at every place.
+
+Klopsch, Thillaisundaram and Zugadi-Reizabal \cite[Theorem 1.3]{ktz} obtained an interval in the spectrum of a countably based pro-$p$ group, for odd $p$, if some open subgroup maps continuously onto $\Zp^2$. They chose a filtration depending on the group. De las Heras, Klopsch and Thillaisundaram \cite[Theorem 1.3]{dkt} prescribed the entire spectrum as any finite subset of $[0,1]$ containing both endpoints under this quotient hypothesis, including for $p=2$. Theorem~1 of \cite{integer} already gives all lower and upper dimension pairs with a common first generator in a soluble seven-generated pro-$p$ group. There the filtrations are two standard series and the construction also treats computable generators. Here we choose a filtration on a two-generated group before prescribing $f$. We control all prefix counts for the same three related subgroups in \eqref{eq:tracking}. The groups in \eqref{eq:tracking} are measured in quotients of $\Gamma$. No extension of $F_i$ to a normal filtration of $G$ is required.
+
+\subsection{A family of filtrations}
+
+We give the construction for a family indexed by $t$ in Cantor space $T_0=\{0,1\}^{\mathbb N}$ with the product topology. Only a single member is needed for Theorem~\ref{th:track}. Write $t|n$ for the first $n$ bits. We shall obtain a continuous family in the sense that $F_i(t)$ is locally constant for each $i$.
+
+Below each of the $d^2$ grandchildren of the root start with the code $\mathcal X$ of Theorem~\ref{th:normal}. Choose two copies, called the first and second. In both copies, for each $n\ge1$ replace the word of relative length $2n$ ending in $1$ by all its descendants $3n$ levels farther down. Pair the two modified copies by the suffix below the grandchild. The resulting complete code satisfies \eqref{eq:code}, since every word of original relative length $l$ has final length at most $2+5l/2$ and the original tail decreases geometrically. Fix the group and elements of Theorem~\ref{th:pair} for this code.
+
+In the first copy, among the $d^{3n}$ new words at depth $D_n=2+5n$, reserve $2^n d^n$ disjoint blocks, each of $k_n=d^n$ words. This is possible since $2^n d^{2n}\le d^{3n}$. Label the blocks $B(s,j)$ for binary strings $s$ of length $n$ and $1\le j\le d^n$. Write $\ell_m=\log|G_m|$.
+
+Let $\pi_{w,m}$ be restriction in $\Gamma$ to the subtree of a codeword $w$, down to absolute depth $m\ge |w|$. It is a homomorphism because $\Gamma$ fixes $w$. For one constant $C_*$ and $0<\sigma<1$,
+\begin{equation}\label{eq:restriction}
+ \left|\log|\pi_{w,m} A|-{\bf1}_{w\in E}\,d^{-|w|}\ell_m\right|
+       \le C_* d^{(1-\sigma)m}
+\end{equation}
+for $A=H(E),H(E)',P(E),W(E),N(E)$. For $A=\Gamma$ take $E=\mathcal Y$. Indeed the lower estimate comes from $W_w$ when $w\in E$. For the upper bound observe that
+\[
+ \log [\Gamma_m:W(\mathcal Y)_m]\le C d^{(1-\sigma)m}
+\]
+by Theorem~\ref{th:pair}. Projection can only decrease this index and projects $W(\mathcal Y)$ onto the image of $W_w$. If $w\notin E$, only $H(E)$ needs attention. Its projection is cyclic of logarithmic order at most $m\log(d!)$.
+
+Observe finitely many distinct codewords $w$ to depths $m_w$, and also the whole tree to depth $a$. For any of these $A$ the logarithmic order of the joint image differs from
+\begin{equation}\label{eq:jointsum}
+ \sum_{w\ \mathrm{observed}}{\bf1}_{w\in E}\,d^{-|w|}\ell_{m_w}
+\end{equation}
+by at most $\ell_a+C_*\sum_w d^{(1-\sigma)m_w}$. For the upper bound multiply the separate orders. For the lower bound retain the independent images of the $W_w$ for selected words. This is the reason for the leftmost product in \eqref{eq:chain}. The individual projection estimates alone would allow a diagonal subgroup.
+
+
+Choose an integer $c_0\ge8$ so large that $\sigma c_0>8$. At stage $n$ observe the $d^n$ blocks $B(t|n,j)$, one at a time in order of $j$, each to absolute depth $c_0n$. Then observe the whole tree to depth $n$. Keep all earlier observations. Their successive joint kernels in $\Gamma$ form a descending chain of open normal subgroups separating points. Define
+\[
+ V_n=k_n d^{-D_n}\ell_{c_0n},\qquad
+ S_0=0,\qquad S_n=\sum_{q=1}^n d^qV_q.
+\]
+Thus $V_n$ is the weight of a block. Since $\ell_m\asymp d^m$,
+\begin{equation}\label{eq:grid}
+ S_n\asymp d^{(c_0-3)n},\qquad V_n\asymp d^{-n}S_n,\qquad
+ S_{n-1}\asymp S_n\quad(n\ge2).
+\end{equation}
+
+For each block fix a number $u(s,j)\in[0,1]$. In the block select the first $\lfloor k_n u(s,j)\rfloor$ words in a fixed order. This gives part of a set $E$, and we may complete it arbitrarily off these blocks. Define $f_t(0)=0$ and let $f_t$ be piecewise linear of slope $u(t|n,j)$ on
+\[
+ I_{n,j}=[S_{n-1}+(j-1)V_n,S_{n-1}+jV_n].
+\]
+The intervals are consecutive, so this defines an admissible function. An observation including $j$ new blocks at stage $n$ has nominal size $s_*=S_{n-1}+jV_n$. For its kernel $F$, uniformly in the selections, the parameter and the completion,
+\begin{equation}\label{eq:raw}
+ |b(F)-s_*|+|a(A,F)-f_t(s_*)|\ll d^{-n} S_n
+ \quad(A=H(E),H(E)',P(E)).
+\end{equation}
+Indeed the error in \eqref{eq:jointsum} is at most
+\[
+ \ell_n+C_*\sum_{q=1}^n d^{2q}d^{(1-\sigma)c_0q}
+ \ll d^{-n}S_n,
+\]
+since $2+(1-\sigma)c_0<c_0-4$. For the floor errors add at most $\sum_{q=1}^n d^q V_q/k_q=\sum_{q=1}^n V_q\ll d^{-n}S_n$. Taking $E=\mathcal Y$ and using the estimate for $\Gamma$ gives the denominator. The global observation costs at most $\ell_n$, whether made before or after the estimate.
+
+By the Lipschitz bound we may replace $s_*$ by $b(F)$ in the argument of $f_t$. Each raw step costs $O(d^{-n}S_n)$ in logarithmic order, since its nominal increment is zero or $V_n$. After the initial stage $b(F)\asymp S_n$ for all sufficiently large $n$. Thus for $\rho=1/(c_0-3)$ both the cost of a step and the approximation error are $O(b(F)^{1-\rho})$. All constants are independent of the table $u$.
+
+\subsection{Making the inclusions strict}\label{sec:strict}
+
+Choose an integer $k>1/\rho$. For every sufficiently large integer $j$ retain the first kernel with logarithmic index at least $j^k$. The overshoot is $O(j^{k(1-\rho)})=o(j^{k-1})$, since the ratio across each step tends uniformly to one. Thus the retained inclusions are strict, and successive increments are $O(j^{k-1})$. Start with $\Gamma$ and take a common first threshold $(1+J_0)^k$ large enough for all parameters. Each retained kernel depends on finitely many bits of $t$, as the stage sizes tend uniformly to infinity. With $B_i=(i+J_0)^k$ this gives
+\begin{equation}\label{eq:common}
+ b(F_i(t))=B_i+O(B_i^{1-\rho})\quad(i\ge1).
+\end{equation}
+The constants and all the choices of kernels are independent of $u$.
+
+If $G$ is pro-$p$, instead omit repetitions in the original chain and refine by normal steps of index $p$. In the finite quotient by the smaller kernel a nontrivial normal subgroup contains a central subgroup of order $p$ by the class equation. Repeat in the quotient by this subgroup and fix one refinement for each pair of kernels. Every inserted kernel lies between consecutive original kernels. By \eqref{eq:jump}, both the order of the observed image on a logarithmic scale and the target function change by at most the cost of that step. The same error estimate holds. Again the $i$th kernel depends on finitely many bits. Here \eqref{eq:common} holds exactly with $B_i=i\log p$.
+
+We have thus proved, uniformly for both constructions and some fixed $0<\eta\le\rho$, \eqref{eq:smallstep} and
+\begin{equation}\label{eq:table}
+ a(A,F_i(t))=f_t\big(b(F_i(t))\big)+O\big(b(F_i(t))^{1-\eta}\big).
+\end{equation}
+The assertion still holds if we ignore the selections through any fixed stage $n_0$ and decide those memberships separately. This increases the error by at most $S_{n_0}$. For a single admissible $f$, take $u(s,j)$ to be the secant slope of $f$ on $I_{n,j}$, independent of $s$. The interpolation agrees with $f$ at the endpoints and is within $V_n$ throughout $I_{n,j}$. By \eqref{eq:grid} this costs another $O(b^{1-\rho})$ at argument $b$ for large $b$, proving \eqref{eq:tracking}.
+
+\subsection{Independent choice of the level dimension}\label{sec:mass}
+
+For later use, let the selections $u(s,j)$ also depend locally constantly on $x\in T_0$, and prescribe a continuous $\alpha:T_0\to(0,1)$. We explain how to arrange $\mu(E(x))=\alpha(x)$ without affecting \eqref{eq:table} beyond the omission of finitely many initial stages. We also arrange that $x\mapsto E(x)$ is continuous and injective for the product topology on subsets of $\mathcal Y$.
+
+Put $q=d^2$. Choose $l$ so large that $\delta=d^{-l}/q$ satisfies $\delta<\alpha(x)<1-\delta$ everywhere, by compactness. Use the selection rule above only for $2n>l$. In the first and second copies pair all words descending from original words of relative lengths greater than $l$, including unmodified words. The two corresponding tails each have mass $\delta$. Include precisely one word from each pair, respecting all selections and exclusions already made in the first copy. On infinitely many unused pairs use the successive bits of $x$ to make the choices. There are infinitely many such pairs even for $d=2$, by the unmodified lengths. All other unused pairs may be settled in a fixed way. This contributes exactly $\delta$.
+
+Take both initial portions or neither, cutting off the original code at relative length $l$, at costs $2/q-2\delta$ and $0$ respectively. The remaining target lies in $(0,(q-2)/q)$ for at least one choice, since the intervals
+\[
+ (\delta,1-2/q+\delta),\qquad(2/q-\delta,1-\delta)
+\]
+overlap for $q\ge4$. Choose locally constantly between them by refining the open cover of $T_0$ to a finite clopen partition. Such a refinement follows from compactness and the cylinder basis.
+
+Multiply the residual target by $q$ to obtain a continuous $z$ with $0<z<q-2$. In the unmodified copies choose a total of $e$ words at relative depth one with $0\le e\le(d-1)(q-2)$ and $0<dz-e<q-2$. The open intervals of possible $z$ cover $(0,q-2)$ since $q-2\ge2$, so again $e$ can be chosen locally constantly. Repeat with $dz-e$ at the next depth, selecting in a fixed order within each depth. The bounded residual divided by $d^m$ tends uniformly to zero. This gives $\mu(E(x))=\alpha(x)$ with every membership decision locally constant.
+
+Only finitely many cylinders affect any finite level. Thus $c(x)=c_{E(x)}$ and the indicated groups vary continuously, by taking images in finite quotients. If two sets differ at $w$, the derived group of one pair contains $W_w\ne1$ while the derived group of the other has trivial projection there. The normal closures are also distinguished by this projection, as are the generated subgroups by their derived groups. The reserved bits give injectivity. Taking a constant target gives the remaining assertion of Theorem~\ref{th:track}.
+
+\section{Simultaneous observations and the spacing of samples}\label{sec:universal}
+
+Suppose we want one pair of strong level dimension $1/2$ to have dimension zero for one new filtration, dimension one for another, and no limiting ratio for a third. What can a continuous family of filtrations see? We characterize the possible joint cluster sets for countably many subgroups. We also prescribe what is seen at a sequence of sampling times chosen \emph{after} fixing all the filtrations.
+
+For a single parameter without sampling, the appearance of connected compact sets has a classical analogue in dynamics. Sigmund \cite[Theorem~4]{sigmund} realized every nonempty closed connected set of invariant measures as the cluster set of empirical measures for a system with specification. Here we also prescribe which limits remain visible at selected times. Moreover the parameter choosing the subgroups is independent of the parameter choosing the filtration.
+
+Continue to use $T_0=\{0,1\}^{\mathbb N}$. Give $Y=[0,1]^{\mathbb N}$ the metric $\sum_{j\ge1}2^{-j}|y_j-z_j|$. A family of closed subgroups is continuous if its images in every finite continuous quotient are locally constant. For a sequence of continuous families $A_j(x)$ consider
+\[
+ v_i(x,t)=\big(r(A_j(x),F_i(t))\big)_{j\ge1}\in Y,\qquad x,t\in T_0.
+\]
+A cluster set consists of all subsequential limits, using the \emph{same} subsequence in all coordinates. For a map $M$ taking nonempty compact values in $Y$, use the following condition.
+\begin{equation}\label{eq:hit}
+ \{(x,t)\in T_0^2:M(x,t)\cap C\ne\varnothing\}
+ \text{ is a }G_\delta\text{ for each closed }C\subseteq Y.
+\end{equation}
+A $G_\delta$ is a countable intersection of open sets.
+
+\begin{theorem}\label{th:universal}
+Fix $\Gamma,g,(F_i(t))$ constructed in Section~\ref{sec:track}. Let $i_m$ be strictly increasing positive integers with
+\begin{equation}\label{eq:gaps}
+ \sup_m i_{m+1}/i_m=\infty .
+\end{equation}
+Let $K,L$ assign nonempty compact subsets of $Y$ to points of $T_0^2$. The following conditions are necessary and sufficient for continuous families $A_j(x)$ to exist with cluster sets $K(x,t)$ along $i_m$ and $L(x,t)$ along the full sequence.
+\begin{enumerate}
+\item Both $K$ and $L$ satisfy \eqref{eq:hit}.
+\item $K(x,t)\subseteq L(x,t)$ and $L(x,t)$ is connected at every point.
+\end{enumerate}
+In the sufficiency assertion prescribe also arbitrary continuous functions $\alpha_j:T_0\to(0,1)$. There are continuous choices $c_j(x)\in\Gamma'$ commuting for all $j,x$ for which the assertion holds simultaneously with
+\[
+ A_j(x)=\overline{\langle g,c_j(x)\rangle}
+ \quad\text{or}\quad
+ A_j(x)=\overline{\langle [g,c_j(x)]^\Gamma\rangle}.
+\]
+One may also use the closed derived group of the pair. Each choice has strong dimension $\alpha_j(x)$ for the induced level filtration. Each of the three subgroup maps may be required to be injective for each $j$.
+
+Condition \eqref{eq:gaps} is sharp for this universality. If the ratios of successive sampling times are bounded, even the constant one-coordinate prescription $K=\{0\}$ and $L=[0,1]$ is impossible.
+\end{theorem}
+
+\begin{example}
+Use one coordinate and omit $x$. Let $K(t)=\{0,1\}$ if $t$ contains infinitely many ones, and $K(t)=\{0\}$ otherwise. Take $L(t)$ to be the interval spanned by $K(t)$. The only hit set other than the whole or empty space is the set of strings containing infinitely many ones, a $G_\delta$. Thus one fixed pair of level dimension $1/2$ can converge to zero on one dense set of parameters and have the full interval of cluster values on its dense complement. On the latter set the samples see just the endpoints. For example, we can use $i_m=m!$.
+\end{example}
+
+\subsection{Necessary conditions and continuous labels}
+
+To see necessity, each $v_i$ is continuous, since its coordinates are locally constant. For a nonempty closed set $C$ the cluster set meets $C$ exactly when
+\[
+ \bigcap_{h\ge1}\bigcap_{N\ge1}
+     \bigcup_{i\ge N}\{(x,t):\operatorname{dist}(v_i(x,t),C)<1/h\}
+\]
+contains the parameter point. The reverse implication uses compactness. The same argument applies to a subsequence. By \eqref{eq:jump} and \eqref{eq:smallstep} the successive distances tend to zero. A disconnected compact cluster set would split into two nonempty compact parts a positive distance apart. The sequence is eventually in the union of disjoint small neighborhoods of these parts, yet visits each infinitely often, a contradiction.
+
+
+If $i_{m+1}/i_m$ stays bounded, so does $b(F_{i_{m+1}}(t))/b(F_{i_m}(t))$ by \eqref{eq:common}. For $i_m\le i\le i_{m+1}$ monotonicity gives
+\[
+ 0\le r(A,F_i(t))\le
+ \frac{b(F_{i_{m+1}}(t))}{b(F_{i_m}(t))}
+ r(A,F_{i_{m+1}}(t)).
+\]
+Thus convergence to zero along the samples forces convergence to zero everywhere. This proves sharpness.
+
+Here is the converse at the level of labels. All schedules in the lemma are independent of the prescribed sets.
+
+\begin{lemma}\label{lem:labels}
+For $K,L$ satisfying the two conditions of Theorem~\ref{th:universal}, there are labels $y_n(x,t)\in Y$ depending only on the first $n$ bits of $x,t$, with
+\[
+ \operatorname{dist}(y_{n+1}(x,t),y_n(x,t))\to0
+ \quad\text{at every }(x,t).
+\]
+Their full cluster set is $L(x,t)$, and along fixed indices $n_m$ it is $K(x,t)$.
+\end{lemma}
+\begin{proof}
+First realize any $M$ satisfying \eqref{eq:hit}, without the condition on successive distances. Starting at $Y$, cover each compact cell by finitely many nonempty compact subsets of it, with diameters at depth $h$ at most $2^{-h}$. These covers are fixed and may overlap. Mark a point in each cell. For each cell $C$ write the set in \eqref{eq:hit} as $\bigcap_{h\ge1}O_{C,h}$ with $O_{C,h}$ open and decreasing in $h$.
+
+For a parameter $z=(x,t)$ let $[z]_q$ specify its first $q$ bits in both coordinates. At stage $q$ inspect each cell $C$ of depth $1\le h\le q$. Announce it once, at the first stage for which
+\[
+ [z]_q\subseteq O_{D,h}\qquad\text{for every ancestor }D\text{ of }C,
+ \text{ including }C.
+\]
+Every cell containing a point of $M(z)$ is eventually announced. Conversely suppose marked points from distinct announced cells converge to $y$. Their depths tend to infinity. At any fixed depth $k$ some ancestor $D$ of that depth occurs infinitely often. It contains $y$ by closedness. Since $z\in O_{D,h}$ for arbitrarily large $h$, this $D$ meets $M(z)$. Letting $k$ grow gives $y\in M(z)$.
+
+Reserve at stage $q$ one output position for each inspected cell, in a fixed order. At the position for a newly announced cell output its marked point. In every unused position repeat the mark of a deepest cell announced up to this stage, using the root initially and fixed tie breaking. The depths used in the unused positions tend to infinity, since the cells through any point of $M(z)$ are announced. This gives exactly $M(z)$ as cluster set. The output in position $i$ requires at most $i$ bits, since stage $q$ begins no earlier than position $q$.
+
+Interleave two such sequences, putting the one for $K$ in the odd positions and that for $L$ in the even positions. Denote the result by $w_i$. Its full cluster set is $L(z)$. To smooth the transitions, start with $w_1$. For each $i\ge2$ choose the largest $r<i$ for which $w_{i-1}$ can be joined to $w_i$ by a chain of steps of length at most $1/r$ using only $w_r,\ldots,w_i$. At least $r=1$ works. Use a shortest such chain, resolving ties by index. Append its successive points and repeat the endpoint to fill exactly $i$ positions. The final position after this operation is $i(i+1)/2$, and the first position in the block is at least $i$.
+
+For each fixed $r$ a finite collection of terms with indices at least $r$ approximates a finite $1/(8r)$-net of $L(z)$ within $1/(8r)$. These terms are available by all sufficiently late stages. Both endpoints then lie within $1/(8r)$ of $L(z)$. Any two points of a connected metric space can be joined by a $1/(4r)$-chain in it, since each chain component is relatively open and closed. Replacing the chain points by the available terms gives a $1/r$-chain between the endpoints. Thus the chosen $r$ tends to infinity. The inserted terms come from tails of the original sequence, so they add no cluster points. The indices $n_m=(2m-1)(2m)/2$ preserve the odd endpoints.
+\end{proof}
+
+
+\subsection{Fitting the labels to the samples}
+
+\begin{proof}[Sufficiency in Theorem~\ref{th:universal}]
+Use the deterministic scales $B_i$ in \eqref{eq:common}. Associate to $i$ the stage
+\[
+ \nu(i)=\min\{n:S_n\ge B_i\}.
+\]
+This nondecreasing sequence eventually visits every stage. Indeed $B_{i+1}/B_i\to1$, whereas $S_{n+1}/S_n$ is bounded away from one by \eqref{eq:grid} and $S_{n+1}-S_n=d^{n+1}V_{n+1}$. Also
+\[
+ \nu(i)=\frac{\log B_i}{(c_0-3)\log d}+O(1).
+\]
+Consequently $\nu(i_{m+1})-\nu(i_m)$ is unbounded by \eqref{eq:gaps}. The construction works no matter how rarely large gaps occur.
+
+Let $y_l$ be the sequence from Lemma~\ref{lem:labels}, and $n_r$ its designated indices. We stretch this sequence by repetitions to labels $z_n$ for the stages, so that the samples visit precisely the designated labels, up to repetitions. To pass from $y_{n_r}$ to $y_{n_{r+1}}$, choose a fresh gap
+\[
+ \nu(i_{m+1})-\nu(i_m)\ge n_{r+1}-n_r,
+\]
+later than all previously used gaps. Repeat $y_{n_r}$ through stage $\nu(i_m)$, run through the intervening labels one per stage, and hold $y_{n_{r+1}}$ from the moment it is reached through stage $\nu(i_{m+1})$. Start with $y_1$. Every designated label is sampled, each is repeated only finitely many times, and no intermediate label is sampled. The stretching is independent of $x,t$. The label $z_n$ uses at most the first $n$ bits of each, and its distance from $z_{n+1}$ tends to zero pointwise.
+
+For coordinate $j$ use the $j$th component of $z_n(x,t)$ as the slope of every block of stage $n$ for the prefix $t|n$. This is a well-defined table, for every prefix at once. Complete its selections as in Section~\ref{sec:mass} with the target $\alpha_j$. The resulting group depends on $x$ alone.
+
+For each fixed $x,t,j$, \eqref{eq:table}, \eqref{eq:common} and the Lipschitz bound give
+\[
+ r(A_j(x),F_i(t))=f_t(B_i)/B_i+o(1),
+\]
+where $f_t$ is the interpolant for this $x,j$. When $n=\nu(i)$, the right side before the error is an average of the slopes through stage $n$, with weights given by the interval lengths within $[0,B_i]$. The total weight fraction through stage $n-h$ is at most $S_{n-h}/S_{n-1}\ll d^{-(c_0-3)(h-1)}$ for $1\le h<n$. For fixed $h$, all of the last $h$ labels approach the current label in distance as $n$ grows. First taking the upper limit in $n$ and then letting $h$ grow shows convergence of the difference from $z_{n,j}(x,t)$ to zero. Truncating the summable tail in the metric of $Y$ gives
+\[
+ \operatorname{dist}\big(v_i(x,t),z_{\nu(i)}(x,t)\big)\longrightarrow0.
+\]
+This proves both cluster assertions, since the entire stage sequence is visited eventually and the samples visit the designated labels. Section~\ref{sec:mass} supplies continuity, injectivity and the level dimensions. Commutation follows from the common family of elements $c_E$ in Theorem~\ref{th:pair}.
+\end{proof}
+
+\begin{corollary}\label{cor:scalar}
+In one coordinate, functions $\ell,u:T_0^2\to[0,1]$ occur as lower and upper limits of the full sequence exactly when $\ell\le u$ and, for every rational $q$, both $\{\ell>q\}$ and $\{u<q\}$ are countable unions of closed sets. In particular a strong dimension function occurs precisely when it is a pointwise limit of continuous $[0,1]$-valued functions.
+
+The set of parameters on which the strong dimension exists can be any countable intersection of countable unions of closed sets, and these are all possibilities.
 \end{corollary}
 
 \begin{proof}
-Use $b\in K_0$ and repeat the cylinder decomposition below every vertex $v$ of level $t$. We explain how to distinguish the $d^t$ copies without changing the exponential rate. Assign distinct integers $r_v\in\{1,\ldots,d^t\}$, put $L_0=2d^t+1$ and $\Omega=(dL_0)!$. In cylinder $[vx]$ with $x$ numbered $a$ replace
-\[
- (p_{a,c},q_{a,c},U_a)
- \quad\text{by}\quad
- (\Omega p_{a,c},\ r_v+\Omega q_{a,c},\ \Omega U_a).
-\]
-In the definition of $k_a$ use the enlarged threshold, and multiply the resulting $P_{i,a}$ by $\Omega$.
+Connected compact subsets of the line are closed intervals. Hitting a closed half-line gives necessity of the two conditions. Conversely an interval $[\ell,u]$ misses a closed set precisely when it lies in one of the countably many relatively open rational intervals disjoint from that set, allowing endpoints outside $[0,1]$. The condition of lying in any one of these is a countable union of closed sets. Thus \eqref{eq:hit} holds, and we can take $K=L=[\ell,u]$ in the theorem. For the assertion on strong dimensions use necessity directly from $v_i$ and sufficiency by taking $K=L$ to be the singleton pointwise limit, which satisfies \eqref{eq:hit} by the distance test.
 
-For a putative collision let $T$ be the stopped period in the cylinder being tested. The period where the same path first reaches $L_0$ is between $L_0$ and $dL_0$ and divides both $T$ and $\Omega$. Modulo that period a shift for $v$ has residue $r_v$. A phase difference over $v'$ has residue $0$ or $\pm r_{v'}$. Thus $v'=v$ and the difference is a further phase minus an initial phase. Cancel $r_v$ and divide by $\Omega$, reducing the modulus to $T/\gcd(T,\Omega)$. This is still a divisor of a power of $b_*$, and at least $U_{a'}$ in a cylinder numbered $a'$. Lemma~\ref{lem:foreign} and the within-cylinder argument now apply.
-
-The extra cost in the base-$d$ logarithm of the spacing is $O_t(1)$. The excluded fractions need only be smaller by the constant factor $\Omega$. We can keep $\tau$ by increasing $i_0$, also ensuring $n_{i_0}>2(t+c)$ and $t+\tau n_i\le n_i/2$. Both generators lie in $D$. For $v\in O_j$ select the digits of $\alpha_j$ in the cylinders below $v$, and take $N$ to be the product of the corresponding supported normal subgroups of $\Gamma$.
-
-For each orbit apply the proof of Theorem~\ref{th:profile} at its depth $m_j$. The proportion missed by the relative word cutoff is at most $d^{-\lfloor\tau n/(d-1)\rfloor}$. The new support assertion puts the recovering words for $P_r(S_j)$ in $N$, with agreement through depth $m_j$ on the entire tree. The upper bound uses the same support cutoff. The argument with ordered lifts therefore gives \eqref{eq:profile}, with a common positive exponent after decreasing it if necessary. Taking all digits gives full dimension to $\Gamma$ in every normal filtration of $U$. Dividing by the logarithmic sizes of the images of $\Gamma$ now gives the assertion for the induced filtrations.
+For the last assertion the Cauchy condition gives necessity. Write the complement of the desired set as $\bigcup_{j\ge1}D_j$ with $D_j$ a $G_\delta$. Take $\ell=0$ and $u=\sup_{j\ge1}2^{-j}\mathbf 1_{D_j}$. For $q>0$ the set $\{u\ge q\}$ is a finite union of $G_\delta$ sets. Thus the first assertion applies, and the limits agree exactly off the indicated union.
 \end{proof}
 
-The constant-profile argument of Corollary~\ref{cor:virtual} also applies here. In any prescribed open subgroup of $V$ there is a fixed closed two-generated group of full dimension whose closed normal subgroups attain each common strong dimension in $[0,1]$ for all filtrations induced by normal filtrations of $V$.
+\section{Which limits can be hidden between samples?}\label{sec:finitegaps}
 
-\paragraph{Verification scope.}
-The Lean theorem \texttt{BranchPhase.no\_overlap} proves the arithmetic exclusion in Lemma~\ref{lem:foreign}, including the passage to periods dividing a power of the factorial. In \texttt{ExactSupport}, the theorems \texttt{recovered}, \texttt{injective} and \texttt{disjoint\_commute} prove the group arguments for the block kernels given the restriction maps, commutation off the designated block and, for the last two results, joint faithfulness. The construction of those maps, the countably many placements, the limit arguments and the dimension conclusions of this section are proved in the text.
+Consider a chain of index-$p$ steps. If we sample at $2,4,8,\ldots$ and always see a ratio close to $1/2$, how far can the intermediate ratios deviate? Starting with four increases in eight steps, we need four more by step sixteen. Putting the new increases first gives $8/12$ at step twelve, and putting them last gives $4/12$. We will see that $[1/3,2/3]$ is the largest possible interval of limits in this example, including for the commutator normal closures of Section~\ref{sec:normal}.
+
+We give the criterion for joint cluster sets first. The criterion on the line will involve only inequalities between endpoints. Use the same fixed family as in Theorem~\ref{th:universal}. For a strictly increasing sample $i_m$ put
+\[
+ \lambda_*=\limsup_{m\to\infty} B_{i_{m+1}}/B_{i_m},
+\]
+using \eqref{eq:common}. In the pro-$p$ case these ratios are $i_{m+1}/i_m$. The case $\lambda_*=\infty$ is precisely Theorem~\ref{th:universal}. In this section write $R=\lambda_*<\infty$.
+
+Let $\mathcal P_R$ consist of paths $\gamma:[1,R]\to Y$ such that in every coordinate $j$,
+\begin{equation}\label{eq:path}
+ 0\le v\gamma_j(v)-u\gamma_j(u)\le v-u
+ \qquad(1\le u\le v\le R).
+\end{equation}
+The paths have Lipschitz constant at most one by the ratio calculation in \eqref{eq:jump}. The space $\mathcal P_R$ is compact for the uniform metric by Arzelà--Ascoli and closedness. For nonempty compact sets $K\subseteq L\subseteq Y$ denote by $\mathcal P_R(K,L)$ the paths in this space with both endpoints in $K$ and entire image in $L$. A constant path at any point of $K$ qualifies.
+
+\begin{theorem}\label{th:finitegaps}
+For the same realization as in Theorem~\ref{th:universal}, at the finite value $R$ above, the necessary and sufficient conditions are \eqref{eq:hit} for $K,L$, inclusion $K\subseteq L$ and the following two conditions at each parameter.
+\begin{enumerate}
+\item The union of the images of $\mathcal P_R(K,L)$ equals $L$.
+\item For each $a,b\in K$ and $\epsilon>0$ there is a finite nonempty list of paths in $\mathcal P_R(K,L)$ starting within $\epsilon$ of $a$ and ending within $\epsilon$ of $b$, in which the end of each path is within $\epsilon$ of the start of the next.
+\end{enumerate}
+The commutation, injectivity and prescribed dimensions in Theorem~\ref{th:universal} can all be retained. When $R=1$ the two conditions reduce to $K=L$ connected.
+\end{theorem}
+
+\begin{proof}
+\emph{Necessity.}
+Fix a parameter. In each coordinate interpolate the logarithmic orders linearly on the actual scales $b(F_i(t))$, starting from zero. Denote the vector of ratios of those interpolants to their argument by $v(s)$ for $s>0$. Set $b_m^*=b(F_{i_m}(t))$ and $q_m=b_{m+1}^*/b_m^*$. Then $\limsup q_m=R$ by \eqref{eq:common}. The path
+\[
+ \gamma_m(u)=v\big(b_m^*\min(u,q_m)\big),\qquad 1\le u\le R,
+\]
+lies in $\mathcal P_R$. Indeed, extension by a constant ratio has slope equal to that ratio for the corresponding logarithmic order. When $q_m>R$ the discarded part differs from the last retained point by at most $1-R/q_m=o(1)$.
+
+The distance from $\gamma_m$ to $\mathcal P_R(K,L)$ tends to zero. Every uniformly convergent subsequence has endpoints limiting into $K$. Every path value along that subsequence has limit in $L$ because the relative mesh of the actual scales tends to zero by \eqref{eq:smallstep}. Compactness now gives the assertion. Conversely, every full limit is seen on a limiting path, by passing to a convergent subsequence of paths and of the relative times in $[1,R]$, truncating at $R$ if needed. Finally choose late sample visits near $a$ and then $b$. Approximate the intervening paths by members of $\mathcal P_R(K,L)$. Their consecutive endpoint errors tend to zero, giving the second condition. The hit conditions were already proved.
+
+For $R=1$ the paths consist of single points. Coverage gives $K=L$ and the chain condition gives connectedness by compactness. Conversely Theorem~\ref{th:universal} with an auxiliary sample such as $m!$ realizes any such full set. Sampling along the required indices loses no limit points, since $\lim q_m=1$ and \eqref{eq:jump} bounds the entire gap. We take $R>1$ from now on.
+
+\emph{Choosing paths by finite prefixes.}
+Put
+\[
+ \mathcal P(z)=\mathcal P_R(K(z),L(z)),\qquad z=(x,t).
+\]
+This compact-valued map satisfies \eqref{eq:hit} in the path space. To verify it, fix a nonempty closed $C\subseteq\mathcal P_R$. For each $h\ge1$ choose a finite $1/h$-net in $C$ and a finite time mesh of size at most $1/h$ including the endpoints. Require some path in this net to have its endpoint values within $1/h$ of $K(z)$ and all its mesh values within $1/h$ of $L(z)$, allowing equality. Each such requirement is a finite union of finite intersections of hit conditions for closed balls, hence a $G_\delta$. Requiring them for every $h$ is equivalent to meeting $C$. For the reverse direction take a convergent subsequence of the witnessing paths and use their common Lipschitz bound.
+
+The first part of Lemma~\ref{lem:labels} applies to any compact metric target, so gives paths $w_i(z)\in\mathcal P_R$ with cluster set $\mathcal P(z)$, using at most $i$ bits of each parameter. These paths need not belong to $\mathcal P(z)$ at finite indices. We now arrange that consecutive endpoints approach one another.
+
+Between $w_{i-1}$ and $w_i$ choose a list of intervening paths from $w_r,\ldots,w_i$ with each endpoint gap at most $1/r$, using the largest possible $r<i$. The choice $r=1$ always works since $\operatorname{diam}Y=1$. Choose a shortest such list and break ties by index. Each intervening index is used at most once. After $w_{i-1}$ insert the chosen list and then $w_i$, padding to exactly $i+1$ new positions if necessary. For padding insert constant paths at $w_i(1)$ just before $w_i$. These constant paths are essential since repeating $w_i$ itself could cause a large jump between its own endpoints.
+
+For fixed $r$ a finite initial portion of the tail starting at $r$ eventually provides a $1/(8r)$-net for $\mathcal P(z)$ in the uniform metric. Both required endpoints are eventually within $1/(8r)$ of $K(z)$. Use the chain condition with tolerance $1/(4r)$, then replace its paths by available approximations. This proves that the chosen $r$ tends to infinity. The intervening paths add no new limits, and every limit of padding paths is constant at a point of $K(z)$. We have thus obtained a sequence $\gamma_l(z)$ with cluster set exactly $\mathcal P(z)$,
+\[
+ \operatorname{dist}\big(\gamma_l(z)(R),\gamma_{l+1}(z)(1)\big)\to0,
+\]
+and with position $l$ using at most the first $l$ bits of each parameter.
+
+\emph{Realizing the paths.}
+Independently of $z$, choose successive sample gaps $[s_l,s_l q_l]$ on the deterministic scale, with
+\[
+ s_l=B_{i_{m_l}}\ge S_l,\qquad q_l=B_{i_{m_l+1}}/s_l\to R,
+ \qquad m_{l+1}>m_l.
+\]
+Extend each path constantly beyond $R$. For each coordinate form an admissible $f_j$ starting at zero and initially constant. On the chosen gaps prescribe its increments by
+\begin{equation}\label{eq:pathgrowth}
+ f_j(s_l u)-f_j(s_l)=
+ s_l\big(u\gamma_{l,j}(u)-\gamma_{l,j}(1)\big),\quad 1\le u\le q_l.
+\end{equation}
+From the end of that gap until the next chosen one take constant slope $\gamma_{l,j}(q_l)$. Admissibility follows from \eqref{eq:path}.
+
+Write $d_l$ for the distance in $Y$ between $(f_j(s_l)/s_l)_j$ and $\gamma_l(1)$. At relative time $u$ in the gap the distance from the path is exactly $d_l/u$. The subsequent constant slope can only decrease the distance from the terminal value. Therefore
+\[
+ d_{l+1}\le d_l/q_l+|q_l-R|+
+ \operatorname{dist}\big(\gamma_l(R),\gamma_{l+1}(1)\big).
+\]
+As $q_l\to R>1$, taking upper limits gives $d_l\to0$.
+
+The sampled ratios thus have all their limits in $K(z)$. They attain every point of $K(z)$ because the path list accumulates on every constant path there. The full limits give exactly $L(z)$ by coverage. Indeed the relative mesh of the $B_i$ tends to zero, so every point on every limiting path is approached, including its right endpoint even if $q_l<R$.
+
+It remains to realize these functions by a single sequence of subgroups depending on $x$ alone. On each interval $I_{n,j'}$ of Section~\ref{sec:track} use the secant slope of $f_j$ as the selection fraction for coordinate $j$. This is a valid table. Up to scale $S_n$ the prescription uses only paths with $s_l\le S_n$, hence $l\le n$ and at most $n$ bits of each parameter. Encode the dependence on $t$ by the block prefix and complete the selections for $x$ as in Section~\ref{sec:mass}. By \eqref{eq:table}, the interpolation estimate and \eqref{eq:common}, the actual ratios differ in every coordinate from $f_j(B_i)/B_i$ by $o(1)$. The summable metric weights give the same conclusion in $Y$. This proves sufficiency with the stated extra requirements.
+\end{proof}
+
+\subsection{An endpoint criterion on the line}
+
+\begin{corollary}\label{cor:gaps}
+In one coordinate let $a=\min K$, $b=\max K$ and $K\subseteq L=[l,u]\subseteq[0,1]$, pointwise in the parameters. For $1<R<\infty$ the two path conditions of Theorem~\ref{th:finitegaps} are equivalent to
+\begin{equation}\label{eq:bounds}
+ l\ge\frac{a}{a+R(1-a)},\qquad
+ u\le\frac{Rb}{1-b+Rb},
+\end{equation}
+and, for every component $(v,w)$ of $[a,b]\setminus K$,
+\begin{equation}\label{eq:holes}
+ w\le Rv,\qquad 1-v\le R(1-w).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+If $\gamma$ joins points of $K$, its count at time $s$ is at least $a$ and also at least $Ra-(R-s)$ because of the final target. Thus
+\[
+ \gamma(s)\ge\max\{a/s,1-R(1-a)/s\}.
+\]
+The minimum of the right side is attained where the entries are equal, at $s=a+R(1-a)$. Applying the same argument to $1-\gamma$ gives the upper bound. These bounds are attained by paths starting and ending at $a$ and $b$ respectively. The first path has count $\max\{a,s-R(1-a)\}$ and the second has count $\min\{b+s-1,Rb\}$. Interpolating each with its constant path gives excursions attaining exactly $l$ and $u$, staying in $L$. In a degenerate case take the constant path.
+
+For a hole $(v,w)$ a chain from $b$ to $a$ with endpoint jumps smaller than half the hole must use a path starting at or above $w$ and ending at or below $v$. Nondecreasing count gives $w\le Rv$. A chain in the opposite direction gives the other inequality by applying this argument to complementary counts.
+
+Conversely, a path between two values $x,y$ exists within their closed interval if $0\le Ry-x\le R-1$. Simply interpolate the count linearly from $x$ to $Ry$. Thus \eqref{eq:holes} allows each hole to be crossed in both directions. For any $\epsilon>0$ take a finite $\epsilon/4$-net in $K$ including $a,b$ and both desired chain endpoints. For two consecutive net points less than $\epsilon$ apart, use constant paths and a jump. Otherwise the middle interval obtained by removing $\epsilon/4$ at each end lies in a hole, whose endpoints are within $\epsilon/4$ of the two net points. Cross this hole by a path and use small jumps at its ends. Traversing the net in either direction gives the required chains. The crossing paths cover every hole, constant paths cover $K$, and the two excursions cover the remaining parts of $L$.
+\end{proof}
+
+For $R=2$, a sampled limit of $1/2$ gives the interval described at the start of the section. Also $K=\{1/3,2/3\}$ is possible with $L=[1/3,2/3]$, with equality twice in \eqref{eq:holes}. Moving the two sample limits even slightly farther apart violates a crossing condition. The value of $R$ suffices regardless of how rarely near-maximal gaps occur.
+
+\subsection{Independent profiles in every ambient quotient}
+
+There is a useful distinction between filtrations induced by a larger group and those normal only in $\Gamma$. For instance, we can require a pair to have dimension $1/2$ for \emph{every} normal filtration induced by a regular branch group, while its ratios inside $\Gamma$ follow an arbitrary admissible function up to the error in \eqref{eq:tracking}.
+
+\begin{corollary}\label{cor:both}
+In the setting of Section~\ref{sec:transfer}, choose a single $\Gamma\le D$, a fixed $g$ and a continuous family $(F_i(t'))$ of normal filtrations of $\Gamma$. They can be chosen so that Theorems~\ref{th:track}, \ref{th:universal} and~\ref{th:finitegaps} hold with the following additional requirements.
+For Theorem~\ref{th:track} prescribe any vector in $(0,1)^s$. For either cluster set theorem prescribe a continuous vector in $(0,1)^s$ for each coordinate as a function of $x$. In both cases the three subgroups satisfy \eqref{eq:whole} with those entries as relative masses, for every finite continuous quotient of $U$. Their strong level dimensions are the weighted averages of the entries with weights $d^{-t}|O_j|$. In the tracking estimate the constant may depend on the prescribed vector.
+\end{corollary}
+
+\begin{proof}
+Insert the entire code of Section~\ref{sec:track} below each vertex $v$ at depth $t$ and use Theorem~\ref{cor:normalopen}. Make the block observations in just one distinguished copy, retaining the global observation through level $n$ at stage $n$. In \eqref{eq:restriction}--\eqref{eq:grid} the observed words now have depths $t+D_n$, so the nominal weight $V_n$ acquires the constant factor $d^{-t}$. Increase $c_0$ so $c_0n\ge t+D_n$ throughout and $\sigma c_0>8$. All estimates, the common choice of scales and the argument fitting the labels to the samples remain valid.
+
+Use Section~\ref{sec:mass} separately below each $v\in O_j$ with the desired $j$th entry as the relative target in that copy. Only the distinguished copy has prescribed block selections. In each of the others we can use the same procedure with zero slopes. This gives the required relative masses and preserves the reserved bits for injectivity. Equation~\eqref{eq:whole} applies without alteration.
+\end{proof}
+
+\section{A fixed chain on the free pro-\texorpdfstring{$p$}{p} group}\label{sec:lift}
+
+Here the ambient group can be specified in advance. In particular we can work inside the free pro-$p$ group on two fixed generators and keep the first generator of each pair equal to one of them.
+
+\begin{corollary}\label{cor:free}
+Let $p$ be a prime, and let $U$ be a countably based pro-$p$ group with a continuous epimorphism onto the free pro-$p$ group of rank two. There exist $a\in U$, a fixed normal filtration $(L_i)$ with $[U:L_i]=p^i$, and $\eta>0$ with the following property. For every binary sequence $(e_i)$ there exists $w\in U'$ such that
+\begin{equation}\label{eq:binary}
+ \left|\log_p[A:A\cap L_i]-\sum_{j=1}^i e_j\right|
+ \le C i^{1-\eta}
+ \quad\left(A=J,\ J',\ N\right),
+\end{equation}
+where $J=\overline{\langle a,w\rangle}$ and $N=\overline{\langle [a,w]^U\rangle}$. The constant $C$ is independent of the sequence. In rank two free pro-$p$, $a$ may be the first free generator. For example, one can prescribe the complementary counts for the images of the one-relator quotient $U/N$ when $U$ is free, using the filtration induced from this same chain.
+
+There is also a continuous family of such filtrations on $U$ for which the cluster set characterizations in Theorems~\ref{th:universal} and~\ref{th:finitegaps} hold with these three types of subgroups. The level filtration in that statement is replaced by a fixed additional normal filtration of $U$. The choices of $w$ vary continuously. We impose no commutation condition on the lifts.
+\end{corollary}
+
+\begin{proof}
+Take for $G$ the group of all automorphisms of the $p$-ary tree with every local permutation in a fixed regular cyclic group of order $p$. Its level images are iterated wreath products of cyclic $p$-groups, and independent copies at every vertex give \eqref{eq:ass} with $K=G$. Map the free generators onto $g,B_*$ of Theorem~\ref{th:track}, obtaining a continuous epimorphism $\pi:U\to\Gamma$ by composition. Fix $a$ over $g$. The restriction $U'\to\Gamma'$ is onto since its compact image contains all commutators.
+
+This restriction has a continuous section as a map of spaces. To see this, choose a descending open normal base in $U'$ starting with $U'$. At each level and over each point in the range we have chosen one coset whose image contains that point. Inside the chosen coset pass to the first subcoset at the next level whose image contains the point, using fixed finite orders. The images of the subcosets are clopen, since the quotient map is open. Each finite choice is locally constant. The nested cosets determine the required continuous lift. Thus, lifting $c$ to $w$, the images of $J,J',N$ are exactly $H,H',P$, by surjectivity and compactness. Distinct images still distinguish the lifts.
+
+We give the filtration argument since inverse images alone would retain $\ker\pi$. Choose a normal filtration $(D_j)$ in $U$ with $[U:D_j]=p^j$ by refining a countable open normal base. For each $t$ put
+\[
+ M_i(t)=\pi^{-1}(F_i(t))\cap D_{\lfloor\sqrt i\rfloor}.
+\]
+These kernels separate points. Their logarithmic indices to base $p$ lie in $[i,i+\sqrt i]$, and
+\[
+ 0\le \log_p[A:A\cap M_i(t)]
+       -\log_p[\pi A:\pi A\cap F_i(t)]\le\sqrt i .
+\]
+Refine this chain to a normal filtration $L_j(t)$ of index $p^j$ as in Section~\ref{sec:strict}. For each $i$, the kernel $M_i(t)$ occurs at some index between $i$ and $i+\sqrt i$. The logarithmic order for $A$ at $L_i(t)$ differs from that at $M_i(t)$ by at most $\sqrt i$. Consequently at equal indices the logarithmic orders upstairs and downstairs differ by at most $\sqrt i$, as both are between the value at $M_i(t)$ and that value minus $\sqrt i$. This holds for all $A$ simultaneously. Each finite stage depends on finitely many bits of $t$. Taking one $t$ gives \eqref{eq:binary} by Theorem~\ref{th:track} after reducing $\eta$ to at most $1/2$. The log order in the quotient filtration of $U/N$ is $i-\log_p[N:N\cap L_i]$.
+
+For the cluster sets use the same lift for all $t$. The error after division by $i$ tends uniformly to zero, so all cluster sets are preserved, including those on the given samples. To obtain fixed reference dimensions downstairs, use the first bit of the parameter to distinguish two clopen copies of $T_0$. On the first copy prescribe the given $K,L$, and on the second prescribe both to be the singleton $(\alpha_j(x))_j$. The combined hit conditions hold by continuity on the second copy and clopenness. For finite $R$ the constant path suffices on the second copy. Apply the corresponding theorem and lift as above. Restrict the family to the first copy and use any one filtration from the second as reference. This preserves the injectivity assertion as well.
+\end{proof}
+
+\paragraph{Verification scope for Sections 11--14.}
+In Lean, \texttt{TrackCounts} proves simultaneous rounding at all prefixes of an increasing grid, the error bounds for refinement and lifting, and the ratio and bounded sampling inequalities. The files \texttt{ClusterHits} and \texttt{ClusterConnected} verify the closed-set hit condition, the inclusion for samples, and connectedness for vanishing successive distances in compact metric spaces. \texttt{LiftFiltration} bounds the change in relative index for a subgroup when lifting a chain and comparing at equal indices. The endpoint inequalities, crossing bounds and extremal arcs in the scalar criterion are checked in \texttt{SamplingArcs}. The realization by subgroups, the construction of the labels and filtrations, and the asymptotic arguments use the proofs above.
 
 \section*{Acknowledgment}
-Zirun Nie proposed pursuing published open problems and requested explicit proofs and reproducible checks. Astra, the OpenAI Codex assistant, identified Question~4, developed the constructions, the estimates and the extensions to open subgroups and normal spectra, wrote the paper and ran the finite checks. Astra also wrote and checked the Lean proofs described in Sections~\ref{sec:lean}--\ref{sec:normal}, using the tree and quotient library from \cite{regular}.
+Zirun Nie proposed pursuing published open problems and requested explicit proofs and reproducible checks. Astra, the OpenAI Codex assistant, identified Question~4, developed the tree constructions, the quotient estimates, the growth and sampling results and their proofs, wrote the paper and ran the finite checks. Astra also wrote and checked the Lean proofs described in Sections~\ref{sec:lean}--\ref{sec:transfer} and~\ref{sec:lift}, using the tree and quotient library from \cite{regular}.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{av} M. Abért and B. Virág, Dimension and randomness in groups acting on rooted trees, \emph{J. Amer. Math. Soc.} 18 (2005), 157--192. \href{https://doi.org/10.1090/S0894-0347-04-00467-9}{doi:10.1090/S0894-0347-04-00467-9}. Numbering as in \href{https://arxiv.org/abs/math/0212191}{arXiv:math/0212191}.
 \bibitem{bs} Y. Barnea and A. Shalev, Hausdorff dimension, pro-$p$ groups, and Kac--Moody algebras, \emph{Trans. Amer. Math. Soc.} 349 (1997), 5073--5091. \href{https://doi.org/10.1090/S0002-9947-97-01918-1}{doi:10.1090/S0002-9947-97-01918-1}.
 \bibitem{dk} I. de las Heras and B. Klopsch, A pro-$p$ group with full normal Hausdorff spectra, \emph{Math. Nachr.} 295 (2022), 89--102. \href{https://doi.org/10.1002/mana.202000164}{doi:10.1002/mana.202000164}.
@@ -672,6 +1152,10 @@ Zirun Nie proposed pursuing published open problems and requested explicit proof
 \bibitem{fa} J. Fariña-Asategui, On a question of Abért and Virág, \emph{Proc. Amer. Math. Soc.} 154 (2026), 3239--3250. \href{https://doi.org/10.1090/proc/17651}{doi:10.1090/proc/17651}. See Theorem C of \href{https://arxiv.org/abs/2505.23142}{arXiv:2505.23142}.
 \bibitem{fgu} J. Fariña-Asategui, O. Garaialde Ocaña and J. Uria-Albizuri, On finitely generated Hausdorff spectra of groups acting on rooted trees, \emph{Trans. Amer. Math. Soc.}, \href{https://doi.org/10.1090/tran/9848}{doi:10.1090/tran/9848}. We use the numbering of \href{https://arxiv.org/pdf/2504.11948v1\#page=4}{arXiv:2504.11948v1}, in particular Question 4 on p.~4.
 \bibitem{regular} Z. Nie, Uniform dimension in finite quotients of regular branch groups, \href{https://ghoulrabbit.github.io/branch-groups-filtrations/}{preprint, version 2}, 2026. See Lemmas 2.1, 2.2 and 3.1.
+\bibitem{ktz} B. Klopsch, A. Thillaisundaram and A. Zugadi-Reizabal, Hausdorff dimensions in $p$-adic analytic groups, \emph{Israel J. Math.} 231 (2019), 1--23. \href{https://doi.org/10.1007/s11856-019-1852-z}{doi:10.1007/s11856-019-1852-z}. See Theorem~1.3 of \href{https://arxiv.org/abs/1702.06789}{arXiv:1702.06789}.
+\bibitem{dkt} I. de las Heras, B. Klopsch and A. Thillaisundaram, On the Hausdorff spectra of free pro-$p$ groups and certain $p$-adic analytic groups, \emph{Manuscripta Math.}, published online 15 December 2026. \href{https://doi.org/10.1007/s00229-026-01768-6}{doi:10.1007/s00229-026-01768-6}. See Theorem~1.3 of \href{https://arxiv.org/abs/2505.16417}{arXiv:2505.16417}.
+\bibitem{integer} Z. Nie, The dimensions of computable copies of the profinite integers, \href{https://ghoulrabbit.github.io/profinite-integer-dimensions/}{preprint, version 2}, 2026.
+\bibitem{sigmund} K. Sigmund, On dynamical systems with the specification property, \emph{Trans. Amer. Math. Soc.} 190 (1974), 285--299. \href{https://doi.org/10.1090/S0002-9947-1974-0352411-X}{doi:10.1090/S0002-9947-1974-0352411-X}.
 \end{thebibliography}
 \par\smallskip\noindent Zirun Nie, Qiuzhen College, Tsinghua University, Haidian District, Beijing 100084, P. R. China\\
 \href{mailto:niezr24@mails.tsinghua.edu.cn}{\texttt{niezr24@mails.tsinghua.edu.cn}}\par

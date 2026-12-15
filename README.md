@@ -1,6 +1,6 @@
 # Two generators for the Hausdorff spectrum of weakly regular branch groups
 
-Zirun Nie · Qiuzhen College, Tsinghua University · Version 3.0 · 2026-12-16 · [Version 2, 2026-12-13](https://github.com/GhoulRabbit/two-generators-weakly-branch/tree/b27412ae8a41937da0e43a843b07df256d3ad6ee) · [Version 1, 2026-12-13](https://github.com/GhoulRabbit/two-generators-weakly-branch/tree/6290c281d6646666b33cf09694ec848756c6c222)
+Zirun Nie · Qiuzhen College, Tsinghua University · Version 4.0 · 2026-12-16 · [Version 3.0, 2026-12-16](https://github.com/GhoulRabbit/two-generators-weakly-branch/tree/8fbb2c30ba5734a63fe1831354fff93dac42379d) · [Version 2, 2026-12-13](https://github.com/GhoulRabbit/two-generators-weakly-branch/tree/b27412ae8a41937da0e43a843b07df256d3ad6ee) · [Version 1, 2026-12-13](https://github.com/GhoulRabbit/two-generators-weakly-branch/tree/6290c281d6646666b33cf09694ec848756c6c222)
 
 [Paper page](https://ghoulrabbit.github.io/two-generators-weakly-branch/) · [Full text (PDF)](paper.pdf) · [TeX source](paper.tex) · [Lean proofs](lean/) · [Verification record](lean/verification.txt)
 
@@ -9,14 +9,21 @@ Zirun Nie · Qiuzhen College, Tsinghua University · Version 3.0 · 2026-12-16 �
 Yes. For every α in [0,1], two tree automorphisms generate a closed subgroup H of strong level dimension α. The same holds for its closed derived subgroup. One generator always gives zero. This answers Question 4 of Fariña-Asategui, Garaialde Ocaña and Uria-Albizuri with the optimal generator bound. The group need only be closed and level-transitive on a regular d-ary rooted tree and contain a nontrivial subgroup containing its own rigid copies. In every quotient Q of the depth-m group, each of the two logarithmic image sizes differs from α log |Q| by at most C d^((1−ε)m). The constants precede the choice of α. In the finitely generated regular branch case the resulting pair works for every normal filtration.
 
 [Question 4, Corollary C](https://arxiv.org/pdf/2504.11948v1#page=4) · [Iterated wreath products](https://arxiv.org/pdf/2504.11948v1#page=5) · [Unrestricted spectrum](https://arxiv.org/abs/2505.23142) · [Regular branch comparison](https://ghoulrabbit.github.io/branch-groups-filtrations/)
-
 ## Can one fixed two-generated subgroup have full normal Hausdorff spectrum?
 
-Yes, for the induced level filtration. Inside every ambient group of Theorem 1.1 there is a fixed closed two-generated subgroup Γ of full strong dimension. Theorem 9.1 constructs a product of nontrivial closed normal subgroups of Γ, inside the closed derived subgroup. Selecting factors of weights d⁻ˡ realizes every value in [0,1]. A single first generator also suffices for all target dimensions in the original problem, with all second generators commuting.
+Yes. Fix a closed two-generated subgroup Γ of full strong level dimension. For each α in [0,1] one can choose g and c in Γ so that the closed subgroup they generate, its closed derived group and the normal closure of [g,c] in Γ all have strong level dimension α. The same g works for every α. The second generators can be chosen in one abelian subgroup of the closed derived group of Γ.
 
-For open subgroups of finitely generated regular branch profinite groups, Corollary 9.3 realizes the full cube of normal dimensions for fixed induced filtrations, one per eventual orbit. Constant profiles work simultaneously for all induced normal filtrations, including in profinite groups topologically commensurable with the original group.
+For open subgroups of topologically finitely generated regular branch profinite groups, Theorem 10.1 gives separate dimensions in the different eventual orbits. Constant profiles work simultaneously for all normal filtrations induced by the larger group.
 
-[Open subgroups, p. 15](paper.pdf#page=15) · [Normal spectrum, p. 19](paper.pdf#page=19)
+[Open subgroups, p. 15](paper.pdf#page=15) · [Normal spectrum, p. 19](paper.pdf#page=19) · [One normal generator, p. 24](paper.pdf#page=24)
+
+## How much can one prescribe beyond Hausdorff dimension?
+
+In a chain of index-p steps write 1 when the order of the image of a subgroup is multiplied by p and 0 when it stays fixed. In the free pro-p group on two generators, one fixed normal chain works for every target string. The difference in the number of ones in the first n places is O(n^(1−η)) for a fixed positive η. A pair with fixed first generator, its derived subgroup and the normal closure of its commutator satisfy this estimate simultaneously. The estimate controls prefix counts. It allows strings to disagree at individual positions.
+
+On a separate chain within Γ, Theorem 11.1 tracks every nondecreasing 1-Lipschitz function starting at zero, on a logarithmic scale. Theorems 12.1 and 13.1 characterize joint cluster sets for continuous families, both at all times and along a prescribed subsequence. At powers of two on an index-p chain, an observed limit of 1/2 is consistent with all intermediate limits from 1/3 to 2/3. These endpoints are sharp.
+
+[Growth, p. 26](paper.pdf#page=26) · [Joint limits, p. 31](paper.pdf#page=31) · [Sampling, p. 35](paper.pdf#page=35) · [Scalar criterion, p. 38](paper.pdf#page=38) · [Free pro-p groups, p. 40](paper.pdf#page=40)
 
 ## 弱正则分支预有限群的有限生成豪斯多夫谱是整个区间吗？
 
@@ -24,22 +31,26 @@ For open subgroups of finitely generated regular branch profinite groups, Coroll
 
 ## 能在树群中固定一个两生成元子群，使它的正规豪斯多夫谱充满整个区间吗？
 
-可以。第 9 节先固定一个满维的两生成元闭子群 Γ，再在 Γ 的闭交换子群内构造一族彼此独立、在 Γ 中正规的闭子群。二叉树上的权重是 1/2、1/4、1/8 等，按二进制展开选取相应因子即可得到任意指定的强维数。这里用的是由环境树群诱导的滤过。第 8、9 节还给出了开子群上按轨道分别指定维数的结果。新版 Lean 核对有序乘积、不同子树的相位分离和支撑的群论步骤，完整构造与极限论证见正文。
+可以。第 9 节固定一个满维的两生成元闭子群 Γ。任给一个维数，都能在 Γ 里找出一对元素，使它们生成的闭子群、该群的闭交换子群、两元素的交换子在 Γ 中的正规闭包，同时达到这个强维数。第一个元素可以始终固定。第 10 节把结论推广到有限生成正则分支群的开子群，并允许不同轨道有不同的目标维数。
+
+## 如果只在步数翻倍时观察，可能漏掉哪些极限？
+
+在每步指数为素数 p 的正规滤过中，记录子群的像在前 n 步里增大了几次，再除以 n。假如每次步数翻倍时看到的比例趋向一半，其他时刻的比例还能反复逼近三分之一和三分之二。第 13 节给出所有采样时刻的判据。第 14 节把实现放进秩二自由 pro-p 群，滤过在选目标之前就固定。
 
 ## Formal verification
 
-Section 8 treats arbitrary finite quotients of open subgroups. OrbitRecovery proves the finite ordered-product inequality. Section 9 constructs normal subgroups inside a fixed two-generated group. PhaseSeparation verifies the exclusion of other blocks by the phase shifts. ExactSupport verifies the normal-kernel argument under the stated projection and commutation hypotheses. The full statements of Sections 8 and 9 rely on the proofs in the text.
+Lean proves the original two-generator assertion and verifies selected arguments in Sections 8–14. The latter checks include separation of tree addresses, finite products of commutators, quotient estimates, rounding, cluster set conditions, scalar sampling bounds and the index comparison for lifts. The infinite constructions and the sufficiency proofs in those sections are given in the paper.
 
 The formalization proves the uniform bounds for all finite images of levels, convergence of the logarithmic ratios for both groups, the one-generator obstruction and the regular branch corollary for all normal filtrations. It includes the construction of the two automorphisms, the estimates and the passage to an open normal branching subgroup in the regular case. The separate metric interpretation uses Barnea and Shalev. Section 7 gives the integer parameters used in the formal proof.
 
-Lean 4.19.0 rebuilt all 57 modules in an empty object directory. The verification record reports the axiom dependencies of 682 declarations. [Main file](lean/WeakDimension.lean) · [Scope and reproduction](lean/README.md)
+Lean 4.19.0 rebuilt all 66 modules in an empty object directory. The verification record reports the axiom dependencies of 722 declarations. [Main file](lean/WeakDimension.lean) · [Scope and reproduction](lean/README.md)
 
-The independent finite checks use Python 3 and the standard library. Run `python verify.py` at the root to test commutator recovery on unequal cycles and all 91 normal subgroups of D₈ × D₈. [Finite checks](verify.py) · [Results](verification.txt). The new checks use [orbit_examples.py](orbit_examples.py) for triangular lifts and [verify_blocks.py](verify_blocks.py) for shifts and finite digit tails. [Orbit results](orbit_examples.txt) · [Block results](block_examples.txt).
+The independent finite checks use Python 3 and the standard library. Run `python verify.py` at the root to test commutator recovery on unequal cycles and all 91 normal subgroups of D₈ × D₈. [Finite checks](verify.py) · [Results](verification.txt). The new checks use [orbit_examples.py](orbit_examples.py) for triangular lifts and [verify_blocks.py](verify_blocks.py) for shifts and finite digit tails. [Orbit results](orbit_examples.txt) · [Block results](block_examples.txt) · [Growth and sampling](verify_growth.py) · [Results](growth_examples.txt).
 
-Zirun Nie set the research goal and requested explicit proofs and reproducible checks. Astra, the OpenAI Codex assistant, selected the problem, developed the proofs and both extensions, wrote the manuscript and programs and checked the formalization. This is a preprint.
+Zirun Nie set the research goal and requested explicit proofs and reproducible checks. Astra, the OpenAI Codex assistant, selected the problem, developed the proofs, including the results on normal closures, growth and sampling, wrote the manuscript and programs and checked the formalization. This is a preprint.
 
-PDF SHA-256 `a960b35ce8bdbcb56149c062b3293673c22ba27780382b81bd17557a814b0c68`.
+PDF SHA-256 `89bc2be46ece91a9f95a8ff31f303689442e708224b3a56dc3c8a0e4a0959030`.
 
 ## Citation
 
-Zirun Nie. Two generators for the Hausdorff spectrum of weakly regular branch groups. Preprint, version 3.0, 2026-12-16. https://ghoulrabbit.github.io/two-generators-weakly-branch/ [Citation file](CITATION.cff) · [First version](https://github.com/GhoulRabbit/two-generators-weakly-branch/tree/6290c281d6646666b33cf09694ec848756c6c222).
+Zirun Nie. Two generators for the Hausdorff spectrum of weakly regular branch groups. Preprint, version 4.0, 2026-12-16. https://ghoulrabbit.github.io/two-generators-weakly-branch/ [Citation file](CITATION.cff) · [First version](https://github.com/GhoulRabbit/two-generators-weakly-branch/tree/6290c281d6646666b33cf09694ec848756c6c222).

@@ -20,11 +20,22 @@ The namespace is `PatternCharacters.RegularTree.Branch.Weak`. This library works
 
 The 43 Bq and Rad modules are included from [Uniform dimension in finite quotients of regular branch groups](https://ghoulrabbit.github.io/branch-groups-filtrations/). The 11 Weak modules add the two-generator construction and estimates. All modules are rebuilt together. The metric identification of logarithmic index ratios uses Barnea and Shalev separately. The ternary example, bibliographic claims and root-level numerical checks are outside the formal statements.
 
-## Additional results in version 3
+## Results added in version 3 (original numbering)
 
 Section 8 treats arbitrary finite quotients of open subgroups. OrbitRecovery proves the finite ordered-product inequality. Section 9 constructs normal subgroups inside a fixed two-generated group. PhaseSeparation verifies the exclusion of other blocks by the phase shifts. ExactSupport verifies the normal-kernel argument under the stated projection and commutation hypotheses. The full statements of Sections 8 and 9 rely on the proofs in the text.
 
 The hypotheses and conclusions are in [OrbitRecovery](OrbitRecovery.lean), [PhaseSeparation](PhaseSeparation.lean) and [ExactSupport](ExactSupport.lean). Each is independently importable. The other 54 modules are unchanged from version 2.
+
+## Additional results in version 4
+
+The first 57 modules remain byte-for-byte unchanged. Section and theorem numbers in this list refer to version 4. The additions establish individual steps. The full constructions of Sections 8–14 use the proofs in the paper.
+
+* [PackedTags](PackedTags.lean) checks the first unequal digit and both displacement tests for variable-length addresses in Section 9. [TaggedRead](TaggedRead.lean) is an auxiliary variant for numerical tags.
+* [TwinProducts](TwinProducts.lean) proves the commutator identity for two finite products with commuting off-diagonal entries and the normal-closure containment. [QuotientTransfer](QuotientTransfer.lean) gives the complementary image bound used in Theorem 10.1.
+* [TrackCounts](TrackCounts.lean) bounds cumulative rounding on grids, insertion between two indices and the change of ratios between observations.
+* [ClusterHits](ClusterHits.lean) and [ClusterConnected](ClusterConnected.lean) give the closed-set hit test, the inclusion for sampled limits and the connectedness argument under the compactness and small-step hypotheses in Section 12.
+* [SamplingArcs](SamplingArcs.lean) verifies the scalar bounds for endpoint crossings and extremal paths in Corollary 13.2.
+* [LiftFiltration](LiftFiltration.lean) bounds relative indices on lifting and refinement and compares observations at equal indices in Section 14.
 
 ## Reproduction
 
@@ -37,5 +48,5 @@ lake build
 lake env python verify.py
 ```
 
-The final command rebuilds every local module in a fresh object directory with warnings as errors, records SHA-256 hashes and checks the axioms reported for 682 declarations. The [record](verification.txt) allows only propositional extensionality, classical choice and quotient soundness. Neither a prebuilt project object nor an additional mathematical axiom is needed.
+The final command rebuilds every local module in a fresh object directory with warnings as errors, records SHA-256 hashes and checks the axioms reported for 722 declarations. The [record](verification.txt) allows only propositional extensionality, classical choice and quotient soundness. Neither a prebuilt project object nor an additional mathematical axiom is needed.
 
