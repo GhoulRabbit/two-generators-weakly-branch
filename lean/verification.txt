@@ -337,6 +337,25 @@ BqWord.lean  SHA-256 93fb24f31317ffe365bdbe66a3db5c2a5d7a38ffa2827243ec9218063bf
   PatternCharacters.RegularTree.Branch.extension [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.level_iff_row [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.level_add [Classical.choice, Quot.sound, propext]
+ExactSupport.lean  SHA-256 db1ad7912add80e7ba859557d8d8f45683c017a8229dbb40594b3845d4f451fc
+  ExactSupport.normal [propext]
+  ExactSupport.first [propext]
+  ExactSupport.keep [Classical.choice, Quot.sound, propext]
+  ExactSupport.recovered [Classical.choice, Quot.sound, propext]
+  ExactSupport.injective [Classical.choice, Quot.sound, propext]
+  ExactSupport.disjoint_commute [Classical.choice, Quot.sound, propext]
+OrbitRecovery.lean  SHA-256 287c23f9896ce71567a990b535799065df79ce9c68958512a10b478333b62008
+  OpenBranch.conj_single [Quot.sound, propext]
+  OpenBranch.same_action [Quot.sound, propext]
+  OpenBranch.silent_tail [propext]
+  OpenBranch.read_word [Quot.sound, propext]
+  OpenBranch.triangular_count [Classical.choice, Quot.sound, propext]
+PhaseSeparation.lean  SHA-256 306514261573b91b2602b3022431848451e2131866f39ce13e484e84f4223a36
+  BranchPhase.remove_unit [Quot.sound, propext]
+  BranchPhase.exclude [Classical.choice, Quot.sound, propext]
+  BranchPhase.separate [Classical.choice, Quot.sound, propext]
+  BranchPhase.signed_digit [Quot.sound, propext]
+  BranchPhase.no_overlap [Classical.choice, Quot.sound, propext]
 RadArrows.lean  SHA-256 499a99bd570bf66aeb17698a2b11a06194bbc02c06f3bbf0283467e54d03a992
   PatternCharacters.Tower.base_const [Classical.choice, Quot.sound, propext]
   PatternCharacters.Tower.bridge [Classical.choice, Quot.sound, propext]
@@ -724,5 +743,5 @@ WeakUniform.lean  SHA-256 52cf80f2b2560131e6f5a5e7dc9556e88221e8b4531cb9e44d9915
   PatternCharacters.RegularTree.Branch.Weak.bounded_depth [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.Weak.all_images [Classical.choice, Quot.sound, propext]
 
-54 local modules passed.
+57 local modules passed.
 Exit status 0.

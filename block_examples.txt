@@ -1,0 +1,6 @@
+Distinct stopped periods: 60
+Translation tests: 21000
+Intended ordered pairs: 2520
+Forbidden translations with no hits: 18480
+Of these, different level prefixes: 8400
+Finite expansions and tail estimates verified for d=2..8, lengths 1..4.

@@ -1,0 +1,6 @@
+Central kernels preserving factor embeddings: 6
+Orders, kernels and spill patterns tested: 288
+Lifted words in the positive tests: 18432
+Distinct outputs per triangular test: 64 of 64
+Without triangularity: 32 of 64
+Without separation modulo the center: 128 of 512

@@ -20,6 +20,12 @@ The namespace is `PatternCharacters.RegularTree.Branch.Weak`. This library works
 
 The 43 Bq and Rad modules are included from [Uniform dimension in finite quotients of regular branch groups](https://ghoulrabbit.github.io/branch-groups-filtrations/). The 11 Weak modules add the two-generator construction and estimates. All modules are rebuilt together. The metric identification of logarithmic index ratios uses Barnea and Shalev separately. The ternary example, bibliographic claims and root-level numerical checks are outside the formal statements.
 
+## Additional results in version 3
+
+Section 8 treats arbitrary finite quotients of open subgroups. OrbitRecovery proves the finite ordered-product inequality. Section 9 constructs normal subgroups inside a fixed two-generated group. PhaseSeparation verifies the exclusion of other blocks by the phase shifts. ExactSupport verifies the normal-kernel argument under the stated projection and commutation hypotheses. The full statements of Sections 8 and 9 rely on the proofs in the text.
+
+The hypotheses and conclusions are in [OrbitRecovery](OrbitRecovery.lean), [PhaseSeparation](PhaseSeparation.lean) and [ExactSupport](ExactSupport.lean). Each is independently importable. The other 54 modules are unchanged from version 2.
+
 ## Reproduction
 
 The toolchain is Lean 4.19.0. The Lake configuration pins mathlib to the commit for v4.19.0. From this directory, with Lean installed through elan and Python 3.10 or later, run
@@ -31,5 +37,5 @@ lake build
 lake env python verify.py
 ```
 
-The final command rebuilds every local module in a fresh object directory with warnings as errors, records SHA-256 hashes and checks the axioms reported for 666 declarations. The [record](verification.txt) allows only propositional extensionality, classical choice and quotient soundness. Neither a prebuilt project object nor an additional mathematical axiom is needed.
+The final command rebuilds every local module in a fresh object directory with warnings as errors, records SHA-256 hashes and checks the axioms reported for 682 declarations. The [record](verification.txt) allows only propositional extensionality, classical choice and quotient soundness. Neither a prebuilt project object nor an additional mathematical axiom is needed.
 

@@ -32,10 +32,12 @@
 \begin{center}
 {\fontsize{19bp}{23bp}\selectfont\bfseries Two generators for the Hausdorff spectrum\\of weakly regular branch groups\par}
 \vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
-13 December 2026 \quad Version 2.0
+{\small 16 December 2026 \quad Version 3.0}\par
 \end{center}
 \noindent\textbf{Abstract.}
-Every real number in the unit interval is the strong Hausdorff dimension, for the level filtration, of a closed two-generated subgroup of any weakly regular branch profinite group. This answers Question~4 of Fariña-Asategui, Garaialde Ocaña and Uria-Albizuri. Neither finite generation of the ambient group nor normality of a branching subgroup is needed. More generally, we treat closed level-transitive tree groups containing a nontrivial subgroup that contains all its own rigid copies. We obtain an exponentially small relative error on levels and an additive estimate in every quotient of a level group, with the same bounds for the closed derived subgroup. The proof uses long cycles to store generators of many different finite groups in a single tree automorphism. Distinct differences separate the scales and a mixed radix calculation separates the cycles.
+In every weakly regular branch profinite group, two elements generate a closed subgroup of any prescribed strong level dimension in $[0,1]$. This answers Question~4 of Fariña-Asategui, Garaialde Ocaña and Uria-Albizuri without assuming finite generation. We also construct a single two-generated group of full dimension whose closed normal subgroups have every strong dimension in that interval for the induced filtration. The construction uses long cycles to store finite generating lists. A congruence condition confines each recovered commutator to one prescribed subtree at all depths. We obtain exponentially small relative errors on levels. In groups topologically commensurable with a finitely generated regular branch profinite group, a fixed pair realizes a prescribed dimension simultaneously for every normal filtration.
+\par\medskip\noindent\textit{2020 Mathematics Subject Classification.} Primary 20E08. Secondary 20E18, 28A78.\par
+\noindent\textit{Keywords.} Groups acting on rooted trees, profinite groups, Hausdorff dimension, branch groups.\par
 
 \section{Dimensions without finite generation}
 
@@ -75,6 +77,10 @@ Abért and Virág \cite[Theorem 2]{av} obtained the whole interval with three ge
 Fariña-Asategui \cite[Theorem C]{fa} proved completeness of the unrestricted spectrum in the positive-dimensional self-similar setting. Our proof needs estimates for rigid stabilizers that are uniform even when the level of the stabilizer grows proportionally to the depth of observation. We obtain them from centralizers. This also avoids having to lift an element supported on a single subtree of a truncated tree to an element with the same support on the infinite tree.
 
 For comparison, \cite{regular} treats all finite continuous quotients of finitely generated regular branch groups using a diagonal copy of a finitely generated branching subgroup and one further generator. That argument produces actual copies of its closed derived group on whole infinite subtrees. Here we replace infinite copies by finite images that vary with the observation depth. In particular the generator count is independent of the rank of the branching subgroup, which may be infinite.
+
+Section~\ref{sec:virtual} extends the normal-filtration conclusion to every profinite group having an open subgroup topologically isomorphic to an open subgroup of a topologically finitely generated regular branch profinite group. Passing to an open subgroup can split a transitive action into several orbits. We permit a different proportion in each orbit and a different observation depth for each orbit in each finite quotient. When there are at least two orbits, two fixed filtrations can give the same two-generated subgroup dimensions zero and one, respectively, even though another pair realizes any prescribed common dimension for all filtrations.
+
+Section~\ref{sec:normal} changes the order of choice. We first fix one two-generated group of full dimension. Then for every dimension we choose a closed normal subgroup of that same group. This requires recovering words that act trivially outside prescribed subtrees all the way to the boundary. We also obtain a common first generator for the pairs of Theorem~\ref{th:main}, with all the second generators commuting.
 
 \subsection{How the two generators are used}
 
@@ -339,7 +345,13 @@ Let $G$ be a topologically finitely generated regular branch profinite group. Fo
 in every finite continuous quotient $Q$ of $G$, with constants independent of $\alpha$. Thus they realize $\alpha$ for every normal filtration.
 \end{corollary}
 \begin{proof}
-For completeness, start with a finite-index branching subgroup $K$. Its closure has finite index, hence is open. The core $K_0=\bigcap_{x\in G} x\overline K x^{-1}$ is still open and admits the child copies. Indeed, conjugating a copy of $a\in K_0$ at a child moves its support to another child and conjugates $a$ by a section of the conjugator. By self-similarity this section lies in $G$. Thus every such conjugate of the copy lies in $\overline K$, proving the claim. The Schreier rewriting process gives a finite topological generating set of $K_0$ from one of $G$. Its closed derived subgroup is open by \cite[Lemma 2.1]{regular}.
+For completeness, start with a finite-index branching subgroup $K$. Its closure has finite index, hence is open. The core $K_0=\bigcap_{x\in G} x\overline K x^{-1}$ is still open and admits the child copies. Indeed, conjugating a copy of $a\in K_0$ at a child moves its support to another child and conjugates $a$ by a section of the conjugator. By self-similarity this section lies in $G$. Thus every such conjugate of the copy lies in $\overline K$, proving the claim. The Schreier rewriting process gives a finite topological generating set of $K_0$ from one of $G$.
+
+Here is the argument of \cite[Lemma 2.1]{regular} for openness of $K_0'$. An infinite abelianization of $K_0$ would have a continuous quotient $\mathbb Z_p$. Indeed only the primes dividing $d!$ occur, and a topologically finitely generated infinite abelian pro-$p$ group has such a quotient by the structure theorem over $\mathbb Z_p$. Let $\chi:K_0\to\mathbb Z_p$ be continuous. For $a\in K_0$, let $z$ be its order on level $n$ and let $e$ be the exponent of $G/K_0$. For each cycle $C$ there choose $w_C\in C$ and put $s_C=(a^{|C|})|_{w_C}$. Then $s_C^e\in K_0$. The rigid factors of $a^{ze}$ along $C$ are conjugate by powers of $a$. The one at $w_C$ is $\iota_{w_C}(s_C^e)^{z/|C|}$. Applying $\chi$ and cancelling $z$ gives
+\[
+ e\chi(a)=\sum_C\chi\big(\iota_{w_C}(s_C^e)\big).
+\]
+For any $h$, all terms on the right lie in $p^h\mathbb Z_p$ once $n$ is large enough, by continuity. Thus $\chi=0$, a contradiction for a quotient map. Hence the closed derived subgroup $K_0'$ is open.
 
 For a kernel $N$ take the largest $k$ such that $N\le\St_G(k)$. The level estimate in \cite[Lemma 2.2]{regular} gives $\St_G(k+C_3)\le N$ for a constant $C_3$ depending only on the branch action. An element of $N$ moving a vertex $u$ on level $k+1$, commuted successively with two elements of $\iota_u(K_0)$, gives the generating commutators of $\iota_u(K_0')$. Transitivity, self-similarity and normality give the other copies. If $\St_G(t)\le K_0'$, these copies contain $\St_G(k+1+t)$ in their product.
 
@@ -412,15 +424,255 @@ The bound on $m$ gives the claimed power saving. This is the argument of \texttt
 
 The final declarations are \texttt{two\_generators}, \texttt{optimal} and \texttt{regular\_branch} in the namespace \texttt{PatternCharacters.RegularTree.Branch.Weak}. The last proof includes passage to the normal core and finite-index rewriting of the generating tuple. The metric interpretation uses the cited theorem of Barnea and Shalev separately. The historical comparisons, the ternary example and the finite computations are outside the formal statements.
 
-\clearpage
+\section{Finite quotients of open subgroups}\label{sec:virtual}
+
+Consider two disjoint subtrees. A quotient can retain the first to depth $m$ and the second to depth $10m$. An error exponentially small relative to the second can exceed the entire first contribution. Constructing a separate pair in each subtree also leaves a problem. The two words obtained by pairing up these generators might generate only a diagonal subgroup. We keep one placement on the entire tree and read its words in increasing order of the depths retained by the quotient.
+
+Throughout this section $G$ is topologically finitely generated, self-similar, level-transitive and regular branch. Use the normal open branching subgroup $K_0$ from Corollary~\ref{cor:regular}. Fix an open subgroup $U\le G$. The number of $U$-orbits on level $t$ is nondecreasing under refinement and bounded by $[G:U]$ by level transitivity of $G$. Choose $t$ after stabilization, with $\St_G(t)\le U$. Write $O_1,\ldots,O_s$ for the orbits at that level. Each set $V_j(n)$ of descendants of $O_j$ at level $n\ge t$ is a single $U$-orbit. Put
+\[
+ K_w=\iota_w(K_0),\qquad
+ D_j=\prod_{v\in O_j}K_v,\qquad D=\prod_{j=1}^s D_j .
+\]
+The factors $D_j$ are normal in $U$ by self-similarity and normality of $K_0$. The product $D$ is open in $U$, since $\St_G(t+c)\le D$ whenever $\St_G(c)\le K_0$. For a finite continuous quotient $\pi:U\twoheadrightarrow Q$ write $Q_j=\pi(D_j)$ and $b_j=\log|Q_j|$.
+
+\begin{theorem}\label{th:profile}
+There is an $\eta\in(0,1)$ depending only on the branch action and $K_0$ with the following property. For any $\alpha_1,\ldots,\alpha_s\in[0,1]$ there are two elements of $D$ whose closed span $H$ satisfies, simultaneously for all $\pi$,
+\begin{equation}\label{eq:profile}
+ \left|\log|\pi(A)|-\sum_{j=1}^s\alpha_j b_j\right|
+ \le C_U\bigl(1+\log|Q|\bigr)^{1-\eta}
+ \qquad(A=H,H').
+\end{equation}
+The constant is independent of the profile and the quotient. Moreover
+$\log|Q|=\sum_j b_j+O_U((1+\log|Q|)^{1-\eta})$.
+\end{theorem}
+
+The weights $b_j$ refer to the actual images in $Q$. These images can meet. With a constant profile, the theorem gives the same dimension for all normal filtrations of $U$. With a varying profile, a quotient that sees only one orbit measures the prescribed value there.
+
+\subsection{The depths retained by a quotient}
+
+Fix $\pi$, let $N_j=D_j\cap\ker\pi$, and take the largest $k_j\ge t$ with $N_j\le\St_G(k_j)$. This is finite since $D_j$ is infinite and $N_j$ has finite index. Fix $c\ge1$ with $\St_G(c)\le K_0'$, using the finiteness argument in Corollary~\ref{cor:regular}. Then, for $m_j=k_j+1+c$,
+\begin{equation}\label{eq:localdepth}
+ D_j\cap\St_G(m_j)\le N_j,\qquad
+ d^{m_j}\ll_U 1+b_j,\qquad b_j\ll_U d^{m_j}.
+\end{equation}
+Indeed an element of $N_j$ moves some $w\in V_j(k_j+1)$. Commuting twice with $K_w\le D_j$ puts $K_w'$ in $N_j$. Conjugating by $U$ gives all copies along $V_j(k_j+1)$. Sections of an element on the left of \eqref{eq:localdepth} lie in $K_0'$ there and are trivial off these subtrees. For the lower estimate on $b_j$, take $l$ with $K_0$ acting nontrivially at depth $l$. When $k_j\ge t+l$, the copies at the $|O_j|d^{k_j-l-t}$ descendants of depth $k_j-l$ give independent binary choices modulo $\St_G(k_j)$. For bounded $k_j$ use the term $1$. The upper estimate follows from truncation at $m_j$.
+
+Apply Lemma~\ref{lem:mover} inside $K_0$, with element $b$ and constants $C_0,\delta$. Set $Z_L=C_0d^{(1-\delta)L}$. We have
+\begin{equation}\label{eq:ccorbit}
+ \log|Z(Q_j)|\le |O_j| Z_{m_j-t}.
+\end{equation}
+Indeed $Q_j$ is a quotient of the product of the $|O_j|$ copies of the depth-$(m_j-t)$ image of $K_0$. The product of the copies of $b$ has centralizer of logarithmic size at most the right hand side. The central coset count in Lemma~\ref{lem:factor} proves \eqref{eq:ccorbit}. The multiplication map $\prod_j Q_j\to\pi(D)$ has kernel in $\prod_j Z(Q_j)$, since the images commute pairwise and each factor embeds. This proves the asserted estimate for $\log|Q|$ using $[Q:\pi(D)]\le[U:D]$ and \eqref{eq:localdepth}.
+
+\subsection{Counting inside one orbit}
+
+For $t\le n\le m_j$, let $M=|V_j(n)|$, $L=m_j-n$ and $P=\prod_{w\in V_j(n)}K_w$. Taking sections gives $D_j\cap\St_G(n+c)\le P$, so $\log[D_j:P]\ll d^n$. For $S\subseteq V_j(n)$ put $P(S)=\prod_{w\in S}K_w$ and $P_r(S)=\prod_{w\in S}\gamma_{r+1}(K_w)$, taking closures. For fixed $r$,
+\begin{equation}\label{eq:localestimate}
+ \left|\log|\pi(Y)|-\frac{|S|}{M}b_j\right|
+ \ll_r d^n+MZ_L\qquad (Y=P(S),P_r(S)).
+\end{equation}
+In fact the groups $\pi(K_w)$ have common logarithmic order $u$ by $U$-conjugacy. Each is a quotient of the depth-$L$ image of $K_0$. The commutator counts of Lemma~\ref{lem:factor}, now with $b_L$ in this image, bound the logarithmic size of its center by $Z_L$ and the logarithmic index of its $(r+1)$st lower central term by $rZ_L$. Thus the logarithmic order of $\pi(P(S))$ lies between $|S|(u-Z_L)$ and $|S|u$, by the central kernel observation. Passing to $\pi(P_r(S))$ costs at most $r|S|Z_L$. Taking the full orbit first gives $Mu=b_j+O(d^n+MZ_L)$, which proves \eqref{eq:localestimate}.
+
+\subsection{One placement and several reading depths}
+
+\begin{proof}[Proof of Theorem~\ref{th:profile}]
+Under each $v\in O_j$ repeat the digit construction in Section~\ref{sec:finish} using $\alpha_j$. Prefix its chosen words by $v$. Let $g$ be the product of the copies of $b$ on all these disjoint cylinders. Then $g\in D$. Apply Proposition~\ref{prop:decode} once on the entire tree with $\beta=\delta/4$, taking the first level above $2(t+c)$. At level $n=n_i$ put $q=\lfloor n/2\rfloor$. Choose the long cycles under selected words of total length at most $q$, in all orbits. The resulting $B$ is in $\St_G(t+c)\le D$, since it is a limit of products of elements rigid at depths greater than $t+c$. Fix $H=\overline{\langle g,B\rangle}$. This fixes both generators before $\pi$ is given.
+
+For a given quotient consider an orbit with $m_j$ large enough to choose $i$ with $n_{i+1}\le m_j<n_{i+2}$. Take $n=n_i$. Within $V_j(n)$ let $S_j$ be the union of the chosen cycles and let $S_j^+$ also allow all short cycles under the selected words and all vertices under the remaining prefixes $v0^{q-t}$, $v\in O_j$. As in \eqref{eq:dens},
+\[
+ \frac{|S_j|}{M}\ge\alpha_j-d^{t-q}-C_0d^{-\delta n/4},
+ \qquad
+ \frac{|S_j^+|}{M}\le\alpha_j+d^{t-q}.
+\]
+Indeed the unused digits have total relative mass at most $d^{t-q}$, and each selected word leaves at least $n/2$ further letters for the cycle estimate. The projection of $H$ to $D_j$ is supported under $S_j^+$. Its intersection with $P$ lies in $P(S_j^+)$. By \eqref{eq:localestimate} and the index bound on $P$ this projection has logarithmic image size in $Q_j$ at most $\alpha_j b_j+E_j$, while
+\[
+ \log|\pi(P_r(S_j))|\ge\alpha_j b_j-E_j,
+ \quad
+ E_j=C_U\left((d^{t-q}+d^{-\delta n/4})b_j+d^n+MZ_{m_j-n}\right).
+\]
+Both $n$ and $m_j-n$ are at least a fixed positive multiple of $m_j$ for large $m_j$. Thus $E_j\ll_U(1+b_j)^{1-\eta}$ by \eqref{eq:localdepth}, with a common $\eta\le\delta$ independent of $t$ and the profile. For the bounded exceptional depths use just the identity as the lower choice and enlarge the constant. Multiplying upper bounds gives the upper estimate for $H$.
+
+For the lower estimate, order the orbits by nondecreasing $m_j$, breaking ties arbitrarily. In $\pi(P_r(S_j))$ choose one element per coset of $Z(Q_j)$ met by this subgroup, and lift each to $p\in P_r(S_j)$. Proposition~\ref{prop:decode} supplies $h\in H'$ agreeing with $p$ through depth $m_j$ on the \emph{entire} tree, because $K_w$ is rigid at $w$. In the coordinate product $\prod_a Q_a$ the tuple of images of the $D_a$-components of $h$ has $j$th entry $\pi(p)$ and every earlier entry trivial, by \eqref{eq:localdepth}. Its later entries are unrestricted.
+
+Multiply one such lift per orbit in the chosen order. Two different lists have different images in $Q$. Indeed, cancel their common initial segment. At the first differing orbit $j$, the remaining products induce different conjugations on $Q_j$. The two chosen entries differ modulo its center, the later lifts have trivial $j$th entry, and the other factors centralize $Q_j$. Hence
+\[
+ \log|\pi(H')|\ \ge\
+ \sum_j\bigl(\alpha_j b_j-E_j-\log|Z(Q_j)|\bigr).
+\]
+Summing the errors using $b_j\le\log|Q|$ and \eqref{eq:ccorbit} gives \eqref{eq:profile}.
+\end{proof}
+
+\subsection{A cube of dimensions for fixed filtrations}
+
+\begin{corollary}\label{cor:cube}
+There are $s$ normal filtrations of $U$, fixed independently of the chosen subgroups, for which the vectors of simultaneous strong dimensions of closed two-generated subgroups fill $[0,1]^s$. The derived subgroup can be required to have the same vector. In fact, for every sequence $j_r\in\{1,\ldots,s\}$ there is a normal filtration $(M_r)$ such that the pair constructed for any profile in Theorem~\ref{th:profile} satisfies
+\[
+ \frac{\log[ A:A\cap M_r]}{\log[U:M_r]}-\alpha_{j_r}\longrightarrow 0
+ \qquad(A=H,H').
+\]
+\end{corollary}
+\begin{proof}
+Start with $M_0=U$. For $r\ge1$ put $h_a(r)=t+r^2+r\,\mathbf 1_{\{a=j_r\}}$ and
+\[
+ M_r=\prod_{a=1}^s\bigl(D_a\cap\St_G(h_a(r))\bigr).
+\]
+These subgroups are open and normal in $U$. Each depth strictly increases even if the favored orbit changes, since $(r-1)^2+(r-1)<r^2$. Their intersection is trivial. In $U/M_r$ the images of the $D_a$ form a direct product of index $[U:D]$. The independent copies used in \eqref{eq:localdepth} and the full tree upper bound give $b_a\asymp_U d^{h_a(r)}$ for large $r$. Thus $b_{j_r}/\log[U:M_r]\to1$ with error $O_U(d^{-r})$. Apply \eqref{eq:profile} and divide by $\log[U:M_r]$. The constant sequences give the $s$ asserted filtrations.
+\end{proof}
+
+For example $U=\St_G(1)$ has at least $d$ eventual orbits. Assign two of them values zero and one. The corresponding pair gives both extremes on two fixed filtrations. Alternating those orbits gives a third filtration on which both logarithmic ratios have lower limit zero and upper limit one.
+
+\begin{corollary}\label{cor:virtual}
+Let $V$ be a profinite group with an open subgroup topologically isomorphic to an open subgroup of $G$. Fix any open subgroup $W\le V$. For every $\alpha\in[0,1]$ there are two elements of $W$ whose closed span $H$ satisfies
+\[
+ \log|\pi(A)|=\alpha\log|Q|+
+ O_{V,W,G}\big((\log|Q|)^{1-\eta}\big)
+ \qquad(A=H,H')
+\]
+for every finite continuous quotient $\pi:V\twoheadrightarrow Q$, uniformly in $\alpha$. The identification of open subgroups is fixed. The same two elements work for all normal filtrations of $V$. Two are necessary for positive dimension if all these filtrations are required.
+\end{corollary}
+\begin{proof}
+Intersect the open subgroup in the hypothesis with $W$ and identify the intersection $U_*$ with an open subgroup of $G$. Apply the theorem with constant profile to $\pi|_{U_*}$, whose image has index at most $[V:U_*]$ in $Q$. This gives the formula for $|Q|\ge2$. Both sides vanish for $|Q|=1$. On a normal filtration the denominator tends to infinity.
+
+For optimality let $L_n$ correspond in $U_*$ to the kernel of its action through depth $n$, and let $M_n$ be its normal core in $V$. These cores form a separating filtration. Set $e=[V:U_*]!$. For any $x\in V$, every conjugate of $x^e$ belongs to $U_*$. Raising further to $(d!)^n$ puts each such conjugate in $L_n$, so $x^{e(d!)^n}\in M_n$. Meanwhile $\log[V:M_n]\ge\log[U_*:L_n]\gg d^n$ since $U_*$ corresponds to an open subgroup of $G$. Every procyclic group therefore has dimension zero for this filtration.
+\end{proof}
+
+\paragraph{Verification scope.}
+In \texttt{OrbitRecovery.lean}, \texttt{OpenBranch.triangular\_count} proves the product bound with factorwise injectivity and distinct conjugations as hypotheses. The tree and filtration arguments remain on paper. The script \texttt{orbit\_examples.py} tests $D_8^3$ with all six central kernels preserving the factors, all six orders and eight choices of later entries. All 64 products are distinct in each test. Repeating a diagonal lift instead gives just 32 distinct products.
+
+\section{A fixed two-generated group with a full normal spectrum}\label{sec:normal}
+
+On the binary tree one can try to assign the cylinders $[1],[01],[001],\ldots$ the weights $1/2,1/4,1/8,\ldots$ and read off a dimension by keeping some of them. There is a difficulty even for the first cylinder. For each observation depth Proposition~\ref{prop:decode} supplies elements acting trivially on the observed part of the other cylinders. Such a word can still move vertices farther down those cylinders. Taking a kernel on the infinite complement requires exact support.
+
+We arrange that the first commutator of a word for one cylinder vanishes on every other cylinder at every depth. The remaining commutators can then be computed to finite depth as before.
+
+\begin{theorem}\label{th:normal}
+Under \eqref{eq:ass} there is a fixed closed two-generated group $\Gamma\le G$ with a family of nontrivial closed normal subgroups $N_x$ of $\Gamma$, contained in $\Gamma'$, indexed by
+\[
+ \mathcal X=\{0^{l-1}k:l\ge 1,\ 1\le k<d\}.
+\]
+Each $N_x$ is supported on $[x]$. Multiplication embeds $\prod_{x\in\mathcal X}N_x$ as a closed subgroup of $\Gamma'$. Write
+\[
+ N(E)=\prod_{x\in E}N_x,\qquad \mu(E)=\sum_{x\in E}d^{-|x|}
+ \qquad(E\subseteq\mathcal X).
+\]
+There are $C<\infty$ and $\sigma>0$ such that, for all $E$, all $m\ge1$ and all quotients $Q$ of $G_m$,
+\begin{equation}\label{eq:boolean}
+  \left|\log|\im_Q N(E)|-\mu(E)\log|Q|\right|\le C d^{(1-\sigma)m}.
+\end{equation}
+There is also a fixed $g\in\Gamma$ and a pairwise commuting family $(B_E)_{E\subseteq\mathcal X}$ in $G$ such that \eqref{eq:boolean} holds with $N(E)$ replaced by $\overline{\langle g,B_E\rangle}$ or its closed derived subgroup.
+\end{theorem}
+
+For $E=\mathcal X$ the estimate gives full strong level dimension to $\Gamma'$ and $\Gamma$. For any $\alpha\in[0,1]$ select $a_l$ of the $d-1$ words of length $l$, using the digits in Section~\ref{sec:finish}. Dividing \eqref{eq:boolean} by $\log|\Gamma_m|$ gives strong dimension $\alpha$ in $\Gamma$ for the filtration $\Gamma\cap\St_G(m)$. Intersections of the $N(E)$ correspond to intersections of the index sets, and closed joins to unions. The largest member of this family is $N(\mathcal X)$.
+
+For comparison, de las Heras and Klopsch \cite{dk} and de las Heras and Thillaisundaram \cite{dt} constructed two-generated pro-$p$ groups with full normal spectra for standard intrinsic filtrations. Here the ambient tree action is prescribed. Normality is in $\Gamma$, and the results concern filtrations inherited from the ambient group.
+
+\subsection{Separating countably many cylinders}
+
+Use $b$ from Lemma~\ref{lem:mover} and put $g=\prod_{x\in\mathcal X}\iota_x(b)$. Give $x=0^{l-1}k$ the number $a=(d-1)(l-1)+k$. Keep $\beta=\delta/4$, $r,\lambda,h$ and the levels $n_i$ of Section~\ref{sec:lists}. Choose an integer $J\ge\max(d,2^{2h+2})$ and put
+\[
+ b_* = J!,\qquad R=b_*^2,\qquad U_a=R^{a+1}.
+\]
+In cylinder $a$ stop prefixes at the first period at least $U_a$ and number the phases as before. For class $c$ take
+\[
+ p_{a,c}=R^a 2^{2c},\qquad q_{a,c}=1+R^a 2^{2c+1},\qquad
+ \Delta_{a,c}=1+R^a 2^{2c}.
+\]
+These phases lie below $U_a/2$. Within the cylinder the difference $\Delta_{a,c}$ identifies the ordered pair. Reduction modulo $R^a$ forces a further phase minus an initial phase, and the difference of powers of two identifies both exponents.
+
+\begin{lemma}\label{lem:foreign}
+If $e\equiv\Delta_{a,c}\pmod{R^{a+1}}$, translation by $e$ carries no occupied phase onto an occupied phase in any other cylinder $a'\ne a$. Here the modulus in that other cylinder is any stopped period $t$ there.
+\end{lemma}
+\begin{proof}
+A period on the tree divides a power of $d!$, hence a power of $b_*$. If $t$ divides a power of $b_*$ and divides an integer
+\[
+ z=R^j(u+Rv),\qquad 0<|u|\le J,
+\]
+then $t\mid R^j u$. Indeed $u\mid b_*$ and $1+(R/u)v$ is coprime to $b_*$. Thus $t<R^{j+1}$.
+
+A difference of occupied phases in cylinder $a'$ has the form $\epsilon+R^{a'}w$ with $\epsilon\in\{-1,0,1\}$ and $|w|\le J$. If $\epsilon=1$, then $w\ne0$ since the powers of two have exponents of opposite parity. Subtract this difference from $e$. For $\epsilon\ne1$ the result has the displayed form with $j=0$, $u=1-\epsilon$. For $\epsilon=1$ use $j=\min(a,a')$, with $u=2^{2c}$ if $a<a'$ and $u=-w$ otherwise. In each case divisibility by $t$ would give $t<R^{j+1}\le U_{a'}$, which contradicts the stopping rule.
+\end{proof}
+
+The large moduli must still fit on the cycles. Put
+\[
+ k_a=\lceil\log_2(dU_a)\rceil,\qquad
+ P_{i,a}=R^{a+1}(d!)^{k_a+n_{i-h}}.
+\]
+A stopped period $t\le dU_a$ divides $(d!)^{k_a}$. Along the path it is a product of integers at most $d$, with at most $k_a$ nonunit factors. In particular $t$ divides $P_{i,a}$, and the shifts in \eqref{eq:shift} using $\Delta_{a,c}$ and $P_{i,a}$ satisfy Lemma~\ref{lem:foreign}.
+
+Fix a sufficiently small $\tau>0$. At step $i$ admit only cylinders $a\le\tau n_i$. In each such cylinder select all long cycles at level $n_i$. Use the row placement of Section~\ref{sec:lists} inside each cylinder with $P_{i,a}$ in place of $P_i$. Labels need only distinguish cycles within a cylinder at this step. We spell out both space constraints.
+
+The base-$d$ logarithm of $R^{a+1}(d!)^{k_a}$ is bounded by $C_4(a+1)$, with $C_4$ independent of $i,a$. The maximum position is less than
+\[
+ U_a + P_{i,a}(rD_i+1)M_i^2 .
+\]
+The strict inequalities of Section~\ref{sec:lists} bound the upper limiting logarithm of the second term divided by $n_i$ by $\beta/2+C_4\tau$. Choose $\tau<1/2$ so small that $C_4\tau<\beta/4$. On increasing $i_0$ all positions are below $T_{n_i}/3$, and $U_a\le T_{n_i}$ whenever $a$ is admitted.
+
+For the origins, the excluded fraction in cylinder $a$ is bounded by
+\[
+ \sum_{\substack{p\ge i_0\\n_p\ge a/\tau}}
+       (r+1)M_p/T_{n_p}.
+\]
+For large $i_0$ the summands are at most $d^{-\beta n_p/2}$ by the choice of $\lambda$. Since $n_p$ increases strictly, the sum is at most $C_5 d^{-\beta\max(n_{i_0},a/\tau)/2}$. Our choice of $\tau$ and $U_a\le d^{C_4(a+1)}$ make this less than $1/(2dU_a)$ uniformly in $a$ on increasing $i_0$. The phase required for the origin still has proportion at least $1/(dU_a)$. The argument with base positions now applies verbatim inside each cylinder, since $P_{i,a}$ is divisible by $(d!)^{n_{i-h}}$.
+
+\subsection{Exact support and the dimension estimate}
+
+\begin{proof}[Proof of Theorem~\ref{th:normal}]
+Form $B$ from the resulting lists and put $\Gamma=\overline{\langle g,B\rangle}$. Each generator preserves every cylinder $[x]$ for $x\in\mathcal X$. Take
+\[
+ N_x=\Gamma'\cap\Rist_G(x)
+\]
+where $\Rist_G(x)$ consists of the elements of $G$ rigid at $x$. Hence $N_x$ is closed and normal in $\Gamma$. Products in the statement converge, since only finitely many factors are visible to any given depth. The resulting map from the compact product is continuous and injective by disjoint support.
+
+Consider a row in cylinder $a$ corresponding to $x$. In a different cylinder the supports of $B$ and $g^{-e_1}Bg^{e_1}$ are disjoint. Indeed intersecting supporting cylinders would require comparable vertices. Comparable vertices have the same stopped prefix, so their phases would contradict Lemma~\ref{lem:foreign}. This applies even to entries at steps beyond the depth used to read the row. The first commutator therefore belongs to $N_x$. Every subsequent commutator and every conjugation in the recovery proof stays in $N_x$ by normality. Within $[x]$ the proof of \eqref{eq:decode} applies to the requested depth. Thus the lower central terms on the chosen cycles inside $[x]$ are recovered in the image of $N_x$.
+
+Take $n_{i+1}\le m<n_{i+2}$ and write $n=n_i$. Let $S$ be the union of the selected cycles for admitted words in $E$. Put $q=\lfloor\tau n/(d-1)\rfloor$. All words of length at most $q$ are admitted, and all admitted words have length at most $n/2$. Let $S^+$ contain all level-$n$ vertices under the words of $E$ of length at most $q$ and under $0^q$, and no others. The cycle calculation in \eqref{eq:dens} gives
+\[
+ |S|/d^n\ge\mu(E)-d^{-q}-C_0d^{-\delta n/4},
+ \qquad |S^+|/d^n\le\mu(E)+d^{-q}.
+\]
+We have $R_r(S)\le N(E)_m$ and $N(E)_m\cap R_{\rm rig}\le R(S^+)$, where $R_{\rm rig}$ denotes the full rigid product of Lemma~\ref{lem:factor}. Applying Corollary~\ref{cor:count} as in Section~\ref{sec:finish} proves \eqref{eq:boolean}, with a possibly smaller exponent since $q$ is still bounded below by a positive multiple of $m$ for all large $m$. In particular every $N_x$ is nontrivial, by taking $E=\{x\}$ and $Q=G_m$.
+
+Finally take $B_E$ to be the product of the entries of $B$ on the cylinders indexed by $E$. These products commute because the supporting positions form an antichain. Each factor is an actual rigid element of $G$, so $B_E\in G$. Write $H_E=\overline{\langle g,B_E\rangle}$. Projecting the action of $\Gamma$ onto the cylinders in $E$ and extending it by the identity gives a continuous homomorphism. Its image lies in $G$, as seen on the two generators by their product descriptions. On these cylinders $\Gamma$ and $H_E$ have identical marked generators, and on every other cylinder the action of $H_E$ is cyclic up to closure. Hence $H_E'$ equals the indicated projection of $\Gamma'$: the commutators of words agree on $E$ and are trivial elsewhere. In particular $N(E)\le H_E'$, and $H_E'$ is supported in the union of the chosen cylinders. The same upper estimate applies to $H_E'$. At depth $m$ its index in $(H_E)_m$, after taking images, is at most $(d!)^{2m}$, by the exponent bound on a two-generated abelian quotient. This costs only $O(m)$ in the logarithm.
+\end{proof}
+
+\subsection{Normal subgroups for all induced filtrations}
+
+\begin{corollary}\label{cor:normalopen}
+For $U$ as in Section~\ref{sec:virtual}, a single closed two-generated $\Gamma\le D$ of full dimension for every normal filtration of $U$ has the following property. Given any profile $(\alpha_j)_{1\le j\le s}$ there is a closed $N\trianglelefteq\Gamma$, contained in $\Gamma'$, satisfying \eqref{eq:profile} with $A=N$ for every quotient of $U$. The family of all such choices can be taken inside one product of commuting normal subgroups as in Theorem~\ref{th:normal}. Thus for the $s$ fixed filtrations induced on $\Gamma$ by Corollary~\ref{cor:cube}, the joint strong spectrum of closed normal subgroups is $[0,1]^s$.
+\end{corollary}
+
+\begin{proof}
+Use $b\in K_0$ and repeat the cylinder decomposition below every vertex $v$ of level $t$. We explain how to distinguish the $d^t$ copies without changing the exponential rate. Assign distinct integers $r_v\in\{1,\ldots,d^t\}$, put $L_0=2d^t+1$ and $\Omega=(dL_0)!$. In cylinder $[vx]$ with $x$ numbered $a$ replace
+\[
+ (p_{a,c},q_{a,c},U_a)
+ \quad\text{by}\quad
+ (\Omega p_{a,c},\ r_v+\Omega q_{a,c},\ \Omega U_a).
+\]
+In the definition of $k_a$ use the enlarged threshold, and multiply the resulting $P_{i,a}$ by $\Omega$.
+
+For a putative collision let $T$ be the stopped period in the cylinder being tested. The period where the same path first reaches $L_0$ is between $L_0$ and $dL_0$ and divides both $T$ and $\Omega$. Modulo that period a shift for $v$ has residue $r_v$. A phase difference over $v'$ has residue $0$ or $\pm r_{v'}$. Thus $v'=v$ and the difference is a further phase minus an initial phase. Cancel $r_v$ and divide by $\Omega$, reducing the modulus to $T/\gcd(T,\Omega)$. This is still a divisor of a power of $b_*$, and at least $U_{a'}$ in a cylinder numbered $a'$. Lemma~\ref{lem:foreign} and the within-cylinder argument now apply.
+
+The extra cost in the base-$d$ logarithm of the spacing is $O_t(1)$. The excluded fractions need only be smaller by the constant factor $\Omega$. We can keep $\tau$ by increasing $i_0$, also ensuring $n_{i_0}>2(t+c)$ and $t+\tau n_i\le n_i/2$. Both generators lie in $D$. For $v\in O_j$ select the digits of $\alpha_j$ in the cylinders below $v$, and take $N$ to be the product of the corresponding supported normal subgroups of $\Gamma$.
+
+For each orbit apply the proof of Theorem~\ref{th:profile} at its depth $m_j$. The proportion missed by the relative word cutoff is at most $d^{-\lfloor\tau n/(d-1)\rfloor}$. The new support assertion puts the recovering words for $P_r(S_j)$ in $N$, with agreement through depth $m_j$ on the entire tree. The upper bound uses the same support cutoff. The argument with ordered lifts therefore gives \eqref{eq:profile}, with a common positive exponent after decreasing it if necessary. Taking all digits gives full dimension to $\Gamma$ in every normal filtration of $U$. Dividing by the logarithmic sizes of the images of $\Gamma$ now gives the assertion for the induced filtrations.
+\end{proof}
+
+The constant-profile argument of Corollary~\ref{cor:virtual} also applies here. In any prescribed open subgroup of $V$ there is a fixed closed two-generated group of full dimension whose closed normal subgroups attain each common strong dimension in $[0,1]$ for all filtrations induced by normal filtrations of $V$.
+
+\paragraph{Verification scope.}
+The Lean theorem \texttt{BranchPhase.no\_overlap} proves the arithmetic exclusion in Lemma~\ref{lem:foreign}, including the passage to periods dividing a power of the factorial. In \texttt{ExactSupport}, the theorems \texttt{recovered}, \texttt{injective} and \texttt{disjoint\_commute} prove the group arguments for the block kernels given the restriction maps, commutation off the designated block and, for the last two results, joint faithfulness. The construction of those maps, the countably many placements, the limit arguments and the dimension conclusions of this section are proved in the text.
+
 \section*{Acknowledgment}
-Zirun Nie proposed pursuing published open problems and asked for explicit proofs and reproducible checks. Astra, the OpenAI Codex assistant, identified Question~4, developed the placement and commutator construction and the estimates for finite quotients, wrote this manuscript, implemented the finite tests and formalized the results described in Section~\ref{sec:lean} in Lean 4. The proof library includes the tree and finite quotient developments from \cite{regular}.
+Zirun Nie proposed pursuing published open problems and requested explicit proofs and reproducible checks. Astra, the OpenAI Codex assistant, identified Question~4, developed the constructions, the estimates and the extensions to open subgroups and normal spectra, wrote the paper and ran the finite checks. Astra also wrote and checked the Lean proofs described in Sections~\ref{sec:lean}--\ref{sec:normal}, using the tree and quotient library from \cite{regular}.
 
 \begin{thebibliography}{9}
 \bibitem{av} M. Abért and B. Virág, Dimension and randomness in groups acting on rooted trees, \emph{J. Amer. Math. Soc.} 18 (2005), 157--192. \href{https://doi.org/10.1090/S0894-0347-04-00467-9}{doi:10.1090/S0894-0347-04-00467-9}. Numbering as in \href{https://arxiv.org/abs/math/0212191}{arXiv:math/0212191}.
 \bibitem{bs} Y. Barnea and A. Shalev, Hausdorff dimension, pro-$p$ groups, and Kac--Moody algebras, \emph{Trans. Amer. Math. Soc.} 349 (1997), 5073--5091. \href{https://doi.org/10.1090/S0002-9947-97-01918-1}{doi:10.1090/S0002-9947-97-01918-1}.
+\bibitem{dk} I. de las Heras and B. Klopsch, A pro-$p$ group with full normal Hausdorff spectra, \emph{Math. Nachr.} 295 (2022), 89--102. \href{https://doi.org/10.1002/mana.202000164}{doi:10.1002/mana.202000164}.
+\bibitem{dt} I. de las Heras and A. Thillaisundaram, A pro-$2$ group with full normal Hausdorff spectra, \emph{J. Group Theory} 25 (2022), 867--885. \href{https://doi.org/10.1515/jgth-2021-0017}{doi:10.1515/jgth-2021-0017}.
 \bibitem{fa} J. Fariña-Asategui, On a question of Abért and Virág, \emph{Proc. Amer. Math. Soc.} 154 (2026), 3239--3250. \href{https://doi.org/10.1090/proc/17651}{doi:10.1090/proc/17651}. See Theorem C of \href{https://arxiv.org/abs/2505.23142}{arXiv:2505.23142}.
 \bibitem{fgu} J. Fariña-Asategui, O. Garaialde Ocaña and J. Uria-Albizuri, On finitely generated Hausdorff spectra of groups acting on rooted trees, \emph{Trans. Amer. Math. Soc.}, \href{https://doi.org/10.1090/tran/9848}{doi:10.1090/tran/9848}. We use the numbering of \href{https://arxiv.org/pdf/2504.11948v1\#page=4}{arXiv:2504.11948v1}, in particular Question 4 on p.~4.
 \bibitem{regular} Z. Nie, Uniform dimension in finite quotients of regular branch groups, \href{https://ghoulrabbit.github.io/branch-groups-filtrations/}{preprint, version 2}, 2026. See Lemmas 2.1, 2.2 and 3.1.
 \end{thebibliography}
+\par\smallskip\noindent Zirun Nie, Qiuzhen College, Tsinghua University, Haidian District, Beijing 100084, P. R. China\\
+\href{mailto:niezr24@mails.tsinghua.edu.cn}{\texttt{niezr24@mails.tsinghua.edu.cn}}\par
 \end{document}

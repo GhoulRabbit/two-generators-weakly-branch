@@ -5,7 +5,7 @@ title: "Two generators for the Hausdorff spectrum of weakly regular branch group
 authors:
   - family-names: Nie
     given-names: Zirun
-version: "2.0"
-date-released: "2026-12-13"
+version: "3.0"
+date-released: "2026-12-16"
 url: "https://ghoulrabbit.github.io/two-generators-weakly-branch/"
 repository-code: "https://github.com/GhoulRabbit/two-generators-weakly-branch"
