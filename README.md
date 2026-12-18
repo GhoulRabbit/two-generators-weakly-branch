@@ -15,7 +15,7 @@ Yes. Fix a closed two-generated subgroup Γ of full strong level dimension. For 
 
 For open subgroups of topologically finitely generated regular branch profinite groups, Theorem 10.1 gives separate dimensions in the different eventual orbits. Constant profiles work simultaneously for all normal filtrations induced by the larger group.
 
-[Open subgroups, p. 15](paper.pdf#page=15) · [Normal spectrum, p. 19](paper.pdf#page=19) · [One normal generator, p. 24](paper.pdf#page=24)
+[Open subgroups, p. 16](paper.pdf#page=16) · [Normal spectrum, p. 20](paper.pdf#page=20) · [One normal generator, p. 25](paper.pdf#page=25)
 
 ## How much can one prescribe beyond Hausdorff dimension?
 
@@ -23,7 +23,7 @@ In a chain of index-p steps write 1 when the order of the image of a subgroup is
 
 On a separate chain within Γ, Theorem 11.1 tracks every nondecreasing 1-Lipschitz function starting at zero, on a logarithmic scale. Theorems 12.1 and 13.1 characterize joint cluster sets for continuous families, both at all times and along a prescribed subsequence. At powers of two on an index-p chain, an observed limit of 1/2 is consistent with all intermediate limits from 1/3 to 2/3. These endpoints are sharp.
 
-[Growth, p. 26](paper.pdf#page=26) · [Joint limits, p. 31](paper.pdf#page=31) · [Sampling, p. 35](paper.pdf#page=35) · [Scalar criterion, p. 38](paper.pdf#page=38) · [Free pro-p groups, p. 40](paper.pdf#page=40)
+[Growth, p. 27](paper.pdf#page=27) · [Joint limits, p. 32](paper.pdf#page=32) · [Sampling, p. 36](paper.pdf#page=36) · [Scalar criterion, p. 39](paper.pdf#page=39) · [Free pro-p groups, p. 41](paper.pdf#page=41)
 
 ## 弱正则分支预有限群的有限生成豪斯多夫谱是整个区间吗？
 
@@ -49,7 +49,7 @@ The independent finite checks use Python 3 and the standard library. Run `python
 
 Zirun Nie set the research goal and requested explicit proofs and reproducible checks. Astra, the OpenAI Codex assistant, selected the problem, developed the proofs, including the results on normal closures, growth and sampling, wrote the manuscript and programs and checked the formalization. This is a preprint.
 
-PDF SHA-256 `89bc2be46ece91a9f95a8ff31f303689442e708224b3a56dc3c8a0e4a0959030`.
+PDF SHA-256 `f880f8f0eb040ffa0efc60505ec5ad32089a00e84a0412d7b4fe28178634c35b`.
 
 ## Citation
 
