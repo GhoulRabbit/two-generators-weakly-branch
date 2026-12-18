@@ -11,11 +11,11 @@ Yes. For every α in [0,1], two tree automorphisms generate a closed subgroup H 
 [Question 4, Corollary C](https://arxiv.org/pdf/2504.11948v1#page=4) · [Iterated wreath products](https://arxiv.org/pdf/2504.11948v1#page=5) · [Unrestricted spectrum](https://arxiv.org/abs/2505.23142) · [Regular branch comparison](https://ghoulrabbit.github.io/branch-groups-filtrations/)
 ## Can one fixed two-generated subgroup have full normal Hausdorff spectrum?
 
-Yes. Fix a closed two-generated subgroup Γ of full strong level dimension. For each α in [0,1] one can choose g and c in Γ so that the closed subgroup they generate, its closed derived group and the normal closure of [g,c] in Γ all have strong level dimension α. The same g works for every α. The second generators can be chosen in one abelian subgroup of the closed derived group of Γ.
+Yes. We construct a closed two-generated subgroup Γ of full strong level dimension. For each α in [0,1] one can choose g and c in Γ so that the closed subgroup they generate, its closed derived group and the normal closure of [g,c] in Γ all have strong level dimension α. The same g works for every α. The second generators can be chosen in one abelian subgroup of the closed derived group of Γ.
 
 For open subgroups of topologically finitely generated regular branch profinite groups, Theorem 10.1 gives separate dimensions in the different eventual orbits. Constant profiles work simultaneously for all normal filtrations induced by the larger group.
 
-[Open subgroups, p. 16](paper.pdf#page=16) · [Normal spectrum, p. 20](paper.pdf#page=20) · [One normal generator, p. 25](paper.pdf#page=25)
+[Open subgroups, p. 18](paper.pdf#page=18) · [Normal spectrum, p. 22](paper.pdf#page=22) · [One normal generator, p. 27](paper.pdf#page=27)
 
 ## How much can one prescribe beyond Hausdorff dimension?
 
@@ -23,7 +23,7 @@ In a chain of index-p steps write 1 when the order of the image of a subgroup is
 
 On a separate chain within Γ, Theorem 11.1 tracks every nondecreasing 1-Lipschitz function starting at zero, on a logarithmic scale. Theorems 12.1 and 13.1 characterize joint cluster sets for continuous families, both at all times and along a prescribed subsequence. At powers of two on an index-p chain, an observed limit of 1/2 is consistent with all intermediate limits from 1/3 to 2/3. These endpoints are sharp.
 
-[Growth, p. 27](paper.pdf#page=27) · [Joint limits, p. 32](paper.pdf#page=32) · [Sampling, p. 36](paper.pdf#page=36) · [Scalar criterion, p. 39](paper.pdf#page=39) · [Free pro-p groups, p. 41](paper.pdf#page=41)
+[Growth, p. 29](paper.pdf#page=29) · [Joint limits, p. 34](paper.pdf#page=34) · [Sampling, p. 39](paper.pdf#page=39) · [Scalar criterion, p. 41](paper.pdf#page=41) · [Free pro-p groups, p. 43](paper.pdf#page=43)
 
 ## 弱正则分支预有限群的有限生成豪斯多夫谱是整个区间吗？
 
@@ -49,7 +49,7 @@ The independent finite checks use Python 3 and the standard library. Run `python
 
 Zirun Nie set the research goal and requested explicit proofs and reproducible checks. Astra, the OpenAI Codex assistant, selected the problem, developed the proofs, including the results on normal closures, growth and sampling, wrote the manuscript and programs and checked the formalization. This is a preprint.
 
-PDF SHA-256 `f880f8f0eb040ffa0efc60505ec5ad32089a00e84a0412d7b4fe28178634c35b`.
+PDF SHA-256 `65c43196203b8381f004bd7bdcca40b43724ab0cc962ea2630cf291c70d62e47`.
 
 ## Citation
 
