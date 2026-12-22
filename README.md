@@ -49,7 +49,7 @@ The independent finite checks use Python 3 and the standard library. Run `python
 
 Zirun Nie set the research goal and requested explicit proofs and reproducible checks. Astra, the OpenAI Codex assistant, selected the problem, developed the proofs, including the results on normal closures, growth and sampling, wrote the manuscript and programs and checked the formalization. This is a preprint.
 
-PDF SHA-256 `65c43196203b8381f004bd7bdcca40b43724ab0cc962ea2630cf291c70d62e47`.
+PDF SHA-256 `2ed95d0333c76cf93b4879153e6a32ed1f1f1a16159fe1402e8108dfbd0e6430`.
 
 ## Citation
 
