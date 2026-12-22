@@ -4,12 +4,16 @@ Zirun Nie · Qiuzhen College, Tsinghua University · Version 4.0 · 2026-12-16 �
 
 [Paper page](https://ghoulrabbit.github.io/two-generators-weakly-branch/) · [Full text (PDF)](paper.pdf) · [TeX source](paper.tex) · [Lean proofs](lean/) · [Verification record](lean/verification.txt)
 
-## Is the finitely generated Hausdorff spectrum of a weakly regular branch profinite group the whole interval?
+## Finitely generated spectra of weakly regular branch groups
+
+Is the finitely generated Hausdorff spectrum of a weakly regular branch profinite group the whole interval?
 
 Yes. For every α in [0,1], two tree automorphisms generate a closed subgroup H of strong level dimension α. The same holds for its closed derived subgroup. One generator always gives zero. This answers Question 4 of Fariña-Asategui, Garaialde Ocaña and Uria-Albizuri with the optimal generator bound. The group need only be closed and level-transitive on a regular d-ary rooted tree and contain a nontrivial subgroup containing its own rigid copies. In every quotient Q of the depth-m group, each of the two logarithmic image sizes differs from α log |Q| by at most C d^((1−ε)m). The constants precede the choice of α. In the finitely generated regular branch case the resulting pair works for every normal filtration.
 
 [Question 4, Corollary C](https://arxiv.org/pdf/2504.11948v1#page=4) · [Iterated wreath products](https://arxiv.org/pdf/2504.11948v1#page=5) · [Unrestricted spectrum](https://arxiv.org/abs/2505.23142) · [Regular branch comparison](https://ghoulrabbit.github.io/branch-groups-filtrations/)
-## Can one fixed two-generated subgroup have full normal Hausdorff spectrum?
+## Normal spectra of two-generated subgroups
+
+Can one fixed two-generated subgroup have full normal Hausdorff spectrum?
 
 Yes. We construct a closed two-generated subgroup Γ of full strong level dimension. For each α in [0,1] one can choose g and c in Γ so that the closed subgroup they generate, its closed derived group and the normal closure of [g,c] in Γ all have strong level dimension α. The same g works for every α. The second generators can be chosen in one abelian subgroup of the closed derived group of Γ.
 
@@ -17,7 +21,9 @@ For open subgroups of topologically finitely generated regular branch profinite 
 
 [Open subgroups, p. 18](paper.pdf#page=18) · [Normal spectrum, p. 22](paper.pdf#page=22) · [One normal generator, p. 27](paper.pdf#page=27)
 
-## How much can one prescribe beyond Hausdorff dimension?
+## Prescribed dimension profiles
+
+How much can one prescribe beyond Hausdorff dimension?
 
 In a chain of index-p steps write 1 when the order of the image of a subgroup is multiplied by p and 0 when it stays fixed. In the free pro-p group on two generators, one fixed normal chain works for every target string. The difference in the number of ones in the first n places is O(n^(1−η)) for a fixed positive η. A pair with fixed first generator, its derived subgroup and the normal closure of its commutator satisfy this estimate simultaneously. The estimate controls prefix counts. It allows strings to disagree at individual positions.
 
@@ -25,15 +31,21 @@ On a separate chain within Γ, Theorem 11.1 tracks every nondecreasing 1-Lipschi
 
 [Growth, p. 29](paper.pdf#page=29) · [Joint limits, p. 34](paper.pdf#page=34) · [Sampling, p. 39](paper.pdf#page=39) · [Scalar criterion, p. 41](paper.pdf#page=41) · [Free pro-p groups, p. 43](paper.pdf#page=43)
 
-## 弱正则分支预有限群的有限生成豪斯多夫谱是整个区间吗？
+## 弱正则分支拟有限群的有限生成豪斯多夫谱
+
+弱正则分支预有限群的有限生成豪斯多夫谱是整个区间吗？
 
 答案是肯定的。任给零到一之间的维数，两个生成元就够了，而且一个生成元总是得到零。无需假定整个群有限生成，也无需一个正规的分支子群。对每个目标维数，同一组元素生成的闭子群和它的闭交换子群在层滤过下都达到该强维数。对拓扑有限生成的正则分支群，结论同时适用于所有正规滤过。 Lean 已形式化任意层有限商的统一误差界、两组极限、单生成元上界及正则分支情形的全部正规滤过。豪斯多夫维数的指标公式另引 Barnea 与 Shalev 的定理。
 
-## 能在树群中固定一个两生成元子群，使它的正规豪斯多夫谱充满整个区间吗？
+## 两生成元子群的正规豪斯多夫谱
+
+能在树群中固定一个两生成元子群，使它的正规豪斯多夫谱充满整个区间吗？
 
 可以。第 9 节固定一个满维的两生成元闭子群 Γ。任给一个维数，都能在 Γ 里找出一对元素，使它们生成的闭子群、该群的闭交换子群、两元素的交换子在 Γ 中的正规闭包，同时达到这个强维数。第一个元素可以始终固定。第 10 节把结论推广到有限生成正则分支群的开子群，并允许不同轨道有不同的目标维数。
 
-## 如果只在步数翻倍时观察，可能漏掉哪些极限？
+## 倍增子序列上的维数极限
+
+如果只在步数翻倍时观察，可能漏掉哪些极限？
 
 在每步指数为素数 p 的正规滤过中，记录子群的像在前 n 步里增大了几次，再除以 n。假如每次步数翻倍时看到的比例趋向一半，其他时刻的比例还能反复逼近三分之一和三分之二。第 13 节给出所有采样时刻的判据。第 14 节把实现放进秩二自由 pro-p 群，滤过在选目标之前就固定。
 
@@ -47,7 +59,7 @@ Lean 4.19.0 rebuilt all 66 modules in an empty object directory. The verificatio
 
 The independent finite checks use Python 3 and the standard library. Run `python verify.py` at the root to test commutator recovery on unequal cycles and all 91 normal subgroups of D₈ × D₈. [Finite checks](verify.py) · [Results](verification.txt). The new checks use [orbit_examples.py](orbit_examples.py) for triangular lifts and [verify_blocks.py](verify_blocks.py) for shifts and finite digit tails. [Orbit results](orbit_examples.txt) · [Block results](block_examples.txt) · [Growth and sampling](verify_growth.py) · [Results](growth_examples.txt).
 
-Zirun Nie set the research goal and requested explicit proofs and reproducible checks. Astra, the OpenAI Codex assistant, selected the problem, developed the proofs, including the results on normal closures, growth and sampling, wrote the manuscript and programs and checked the formalization. This is a preprint.
+I set the research goal and requested explicit proofs and reproducible checks. Astra, an AI assistant from OpenAI, selected the problem, developed the proofs, including the results on normal closures, growth and sampling, wrote the manuscript and programs and checked the formalization. This is a preprint.
 
 PDF SHA-256 `2ed95d0333c76cf93b4879153e6a32ed1f1f1a16159fe1402e8108dfbd0e6430`.
 
