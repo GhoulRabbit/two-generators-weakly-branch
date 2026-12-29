@@ -2,6 +2,10 @@ import BqPeriod
 noncomputable section
 open scoped Classical BigOperators
 namespace PatternCharacters
+
+private theorem perm_inv_act {Y : Type*} (a : Equiv.Perm Y) (x : Y) :
+    a⁻¹ (a x) = x := a.symm_apply_apply x
+
 namespace RegularTree
 namespace Branch
 
@@ -73,7 +77,7 @@ theorem orbit_bound (T : System G K c) (n : ℕ) :
       rwa [inv_inv] at u
     have w : orbit K y.out = orbit K x.out := by
       refine same_orbit.mpr ⟨_,T.deep ⟨G.mul_mem (ha _) (G.inv_mem (ha _)),e⟩,?_⟩
-      rw [act_mul,← ea y.out,act_inv,Equiv.Perm.inv_apply_self,ea]
+      rw [act_mul,← ea y.out,act_inv,perm_inv_act,ea]
     exact (x.out_eq.symm.trans w.symm).trans y.out_eq
   exact Nat.card_le_card_of_injective f hf
 
@@ -85,8 +89,8 @@ theorem stable_depth (T : System G K c) : ∃ n, FreeBelow K n := by
     exact orbit_bound T i
   obtain ⟨k,hk⟩ := Nat.sSup_mem (Set.range_nonempty r) b
   have inject (m : ℕ) : Function.Injective (down K k m) := by
-    letI := Fintype.ofFinite (Orbits K k)
-    letI := Fintype.ofFinite (Orbits K (k+m))
+    let := Fintype.ofFinite (Orbits K k)
+    let := Fintype.ofFinite (Orbits K (k+m))
     apply ((Fintype.bijective_iff_surjective_and_card _).mpr
       ⟨down_onto K k m,?_⟩).1
     rw [← Nat.card_eq_fintype_card,← Nat.card_eq_fintype_card]

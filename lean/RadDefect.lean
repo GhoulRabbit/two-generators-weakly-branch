@@ -1,5 +1,5 @@
 import Mathlib.Algebra.Module.CharacterModule
-import Mathlib.GroupTheory.Abelianization
+import Mathlib.GroupTheory.Abelianization.Defs
 import Mathlib.GroupTheory.Index
 import Mathlib.GroupTheory.QuotientGroup.Basic
 import Mathlib.GroupTheory.OrderOfElement
@@ -17,10 +17,10 @@ abbrev Torus := AddCircle (1 : ℚ)
 
 theorem finite_killed (n : ℕ) (hn : 0 < n) :
     Set.Finite {a : Torus | n • a = 0} := by
-  letI : Fact (0 < (1 : ℚ)) := ⟨by decide⟩
+  let : Fact (0 < (1 : ℚ)) := ⟨by decide⟩
   let f : Fin n → Set Torus := fun i => {a | addOrderOf a = i.val + 1}
   have h : (⋃ i, f i).Finite :=
-    Set.finite_iUnion (fun i => AddCircle.finite_setOf_addOrderOf_eq 1 (Nat.succ_pos i.val))
+    Set.finite_iUnion (fun i => AddCircle.finite_setOfPred_addOrderOf_eq 1 (Nat.succ_pos i.val))
   refine h.subset ?_
   intro a ha
   have hd : addOrderOf a ∣ n := addOrderOf_dvd_of_nsmul_eq_zero ha
@@ -94,13 +94,19 @@ theorem averaged (ht : ∀ a, π (t a) = a) (hi : Invariant π θ) (a b : F) :
   exact eq_sub_iff_add_eq.mpr (h.trans (add_comm _ _))
 
 def corr (c : F → F → Torus) (a : F) : Torus :=
-  DivisibleBy.div (totals c a) (Fintype.card F : ℤ)
+  (↑(((Fintype.card F : ℤ) : ℚ)⁻¹ * (AddCircle.equivIco (1 : ℚ) 0 (totals c a) : ℚ)) : Torus)
 
 theorem corr_spec (c : F → F → Torus) (a : F) :
     Fintype.card F • corr c a = totals c a :=
   by
     have hp : (Fintype.card F : ℤ) ≠ 0 := by exact_mod_cast (Fintype.card_pos (α := F)).ne'
-    simpa [corr] using DivisibleBy.div_cancel (totals c a) hp
+    let n : ℤ := Fintype.card F
+    have hn : (n : ℚ) ≠ 0 := Int.cast_ne_zero.mpr hp
+    suffices n • corr c a = totals c a by simpa [n] using this
+    change n • QuotientAddGroup.mk' (AddSubgroup.zmultiples (1 : ℚ))
+      ((n : ℚ)⁻¹ * ↑(AddCircle.equivIco (1 : ℚ) 0 (totals c a))) = totals c a
+    rw [← map_zsmul, ← smul_mul_assoc, zsmul_eq_mul, mul_inv_cancel₀ hn, one_mul]
+    exact (AddCircle.equivIco (1 : ℚ) 0).symm_apply_apply _
 
 
 def patched (π : B →* F) (t : F → B) (θ : B → Torus) (g : B) : Torus :=
@@ -137,10 +143,10 @@ theorem finite_codes {H Q : Type} [Group H] [Group Q] [Finite Q]
        ∃ f : H → Torus, (∀ g h, f (g*h) = f g + f h) ∧
          ∀ k, ρ k = 1 → f k = χ.val k - ψ.val k := by
   classical
-  letI : Fintype Q := Fintype.ofFinite Q
+  let : Fintype Q := Fintype.ofFinite Q
   choose t ht using sur
   let A := {a : Torus // Fintype.card Q • a = 0}
-  letI : Finite A := (finite_killed (Fintype.card Q) Fintype.card_pos).to_subtype
+  let : Finite A := (finite_killed (Fintype.card Q) Fintype.card_pos).to_subtype
   let code : {χ : H → Torus // Invariant ρ χ} → Q → Q → A :=
     fun χ a b => ⟨short t χ.val a b,short_bound ht χ.property a b⟩
   refine ⟨Q → Q → A,inferInstance,code,?_⟩

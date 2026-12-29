@@ -31,7 +31,7 @@ theorem first_digit {x y : List ℤ} {m : ℕ} (R : ℤ)
       · have af := hx a (by simp)
         have bf := hy b (by simp)
         refine ⟨0,a-b,by simp,by simp,by omega,by omega,?_⟩
-        simp only [digits, pow_one, pow_zero, one_mul]
+        simp only [digits, pow_zero, one_mul]
         exact ⟨digits R x - digits R y, by ring⟩
       · obtain ⟨k,c,hxk,hyk,cn,cm,w,hw⟩ :=
           ih (fun z hz => hx z (by simp [hz])) (fun z hz => hy z (by simp [hz]))
@@ -166,7 +166,7 @@ theorem inner {b t w M i j c a a' : ℤ} {m n : ℕ} {x y : List ℤ}
   apply address hb fact ht size hx hy code w
   obtain ⟨r,s,u,v⟩ := eq
   subst a a' i j
-  simp only [mark,if_true,one_ne_zero,if_false] at dd
+  simp only [mark,ite_true,one_ne_zero,ite_false] at dd
   convert dd using 1
   ring
 

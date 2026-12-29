@@ -1,6 +1,6 @@
 import BqPower
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 namespace PatternCharacters
 namespace RegularTree
 namespace Branch
@@ -16,7 +16,7 @@ def Bracket (N G H : Sg X) (α e : ℝ) : Prop :=
 omit [Finite X] [Nonempty X] in
 theorem Bracket.weaken {α e f : ℝ} (h : Bracket N G H α e) (le : e ≤ f) :
     Bracket N G H α f :=
-  ⟨(sub_le_sub_left le _).trans h.1,h.2.1,h.2.2.trans (add_le_add_left le _)⟩
+  ⟨(sub_le_sub_left le _).trans h.1,h.2.1,h.2.2.trans (add_le_add_right le _)⟩
 
 theorem large_level (T : System G K c) (R : Kernel G N) (hd : 2 ≤ Nat.card X)
     (dt : G ⊓ level X t ≤ hull ⁅K,K⁆)

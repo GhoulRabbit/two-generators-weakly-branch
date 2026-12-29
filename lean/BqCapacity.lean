@@ -1,6 +1,6 @@
 import BqScale
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 namespace PatternCharacters
 namespace RegularTree
 namespace Branch
@@ -19,7 +19,7 @@ variable {G H K N J : Sg X} {c k t n m l : ℕ} [Finite X]
 
 theorem cap_upper (T : System G K c) (R : Kernel G N) (d : 2 ≤ Nat.card X)
     (h : H ≤ G) {s : Set (Row X n)} (p : Supports s H) (w : Row X n) :
-    N.relindex H ≤ (N.relindex (arm K w.val))^Nat.card s *
+    N.relIndex H ≤ (N.relIndex (arm K w.val))^Nat.card s *
       letters X ^ (Nat.card X ^ (n+c)) :=
   (upper_code T R h p w).trans (Nat.mul_le_mul_left _ (cut_bound d _))
 
@@ -28,7 +28,7 @@ theorem cap_lower (T : System G K c) (R : Kernel G N) (d : 2 ≤ Nat.card X)
     {u : Row X l} {b : Aut X} (hb : b ∈ K) (move : act b u.val ≠ u.val)
     (h : Detected N (n+m)) (j : J ≤ G) {s : Set (Row X n)}
     (p : Includes s (hull ⁅K,K⁆) J) (w : Row X n) :
-    N.relindex (arm K w.val)^Nat.card s ≤ N.relindex J *
+    N.relIndex (arm K w.val)^Nat.card s ≤ N.relIndex J *
       ((letters X ^ (Nat.card X ^ (t+1)))^(cycles (Nat.card X) l m+1))^Nat.card s := by
   let B := letters X ^ (Nat.card X ^ (t+1))
   have cut := h.fixes.trans (level_le (Nat.le_add_right n m))
@@ -37,14 +37,14 @@ theorem cap_lower (T : System G K c) (R : Kernel G N) (d : 2 ≤ Nat.card X)
     exact sandwich T R h dt
   obtain ⟨g,hg,f,hf,bf⟩ := cover T hb move m
   have bd (v : Row X n) :
-      (privateKernel K N v.val).relindex (project K N v cut) ≤
+      (privateKernel K N v.val).relIndex (project K N v cut) ≤
       B^(cycles (Nat.card X) l m) :=
     (arm_loss T R v cut h.fixes lo hg hf).trans
       ((Nat.pow_le_pow_left (cut_bound d _) _).trans
         (Nat.pow_le_pow_right (pow_pos (letters_pos X) _) bf))
   have ded : K ⊓ level X (t+1) ≤ hull ⁅K,K⁆ :=
     le_trans (inf_le_inf T.sub (level_le (Nat.le_succ t))) dt
-  have q : (hull ⁅K,K⁆).relindex K ≤ B := (index_below ded).trans (cut_bound d _)
+  have q : (hull ⁅K,K⁆).relIndex K ≤ B := (index_below ded).trans (cut_bound d _)
   refine (lower_code T R j (derived_inside T) (finite_of_over ded) p cut w bd).trans
     (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left ?_ _))
   rw [pow_succ']
@@ -63,8 +63,8 @@ theorem capacity (T : System G K c) (R : Kernel G N) (d : 2 ≤ Nat.card X)
     {r s : Set (Row X n)}
     (inc : Includes r (hull ⁅K,K⁆) J) (sup : Supports s H) (w : Row X n) :
     Ledger (Nat.card X) l n m (letters X ^ (Nat.card X ^ (n+c)))
-      (letters X ^ (Nat.card X ^ (t+1))) (N.relindex (arm K w.val))
-      (N.relindex G) (N.relindex J) (N.relindex H) (Nat.card r) (Nat.card s) := by
+      (letters X ^ (Nat.card X ^ (t+1))) (N.relIndex (arm K w.val))
+      (N.relIndex G) (N.relIndex J) (N.relIndex H) (Nat.card r) (Nat.card s) := by
   have all : Includes (Set.univ : Set (Row X n)) (hull ⁅K,K⁆) G :=
     fun v _ _ hx => T.sub (T.localize v.val (derived_inside T hx))
   have a := cap_upper T R d le_rfl Supports.trivial w

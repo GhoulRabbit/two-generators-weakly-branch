@@ -3,7 +3,7 @@ import WeakOptimal
 
 /- Cosets -/
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 namespace PatternCharacters
 namespace RegularTree
 namespace Branch
@@ -76,7 +76,7 @@ end
 
 /- Schreier -/
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 namespace PatternCharacters
 namespace RegularTree
 namespace Branch
@@ -106,7 +106,7 @@ theorem rewriteWord (K : Sg X) (f : Fin r → G) {x : G}
 theorem finite_index_tuple [Finite X] (k : K ≤ G) (h : G ⊓ level X c ≤ K)
     (f : Fin r → G) (gf : Generates f) :
     ∃ s, ∃ g : Fin s → K, Generates g := by
-  haveI : Finite (View K G) := Nat.finite_of_card_ne_zero (finite_of_over h)
+  have : Finite (View K G) := Nat.finite_of_card_ne_zero (finite_of_over h)
   let e := (Finite.equivFin (Fin r × View K G)).symm
   let t : Fin (Nat.card (Fin r × View K G)) → K := fun i => rewriteAlphabet K f (e i)
   have sub : Subgroup.closure (Set.range (rewriteAlphabet K f)) ≤
@@ -132,7 +132,7 @@ end
 
 /- Main -/
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 namespace PatternCharacters
 namespace RegularTree
 namespace Branch
@@ -161,7 +161,7 @@ end
 
 /- Core -/
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 namespace PatternCharacters
 namespace RegularTree
 namespace Branch
@@ -170,9 +170,9 @@ namespace Weak
 
 variable {X : Type} {G K : Sg X} {r : ℕ}
 
-theorem open_closure (fin : K.relindex G ≠ 0) :
+theorem open_closure (fin : K.relIndex G ≠ 0) :
     ∃ m, G ⊓ level X m ≤ hull K := by
-  haveI : Finite (View K G) := Nat.finite_of_card_ne_zero fin
+  have : Finite (View K G) := Nat.finite_of_card_ne_zero fin
   have h (p : View K G) : ∃ m : ℕ, ∀ x : G, Branch.view K x = p →
       x.val ∈ level X m → sample p ∈ hull K := by
     by_contra! e
@@ -183,7 +183,7 @@ theorem open_closure (fin : K.relindex G ≠ 0) :
     refine ⟨_,K.inv_mem u,?_⟩
     change (((sample p)⁻¹*x.val)⁻¹)⁻¹ * sample p ∈ level X n
     rw [inv_inv,mul_assoc]
-    have w := Subgroup.Normal.conj_mem (inferInstance : (level X n).Normal)
+    have w := Subgroup.Normal.conj_mem (H := level X n)
       x.val a ((sample p)⁻¹)
     rwa [inv_inv,mul_assoc] at w
   choose m hm using h
@@ -197,7 +197,7 @@ theorem open_closure (fin : K.relindex G ≠ 0) :
 
 def normal_part (G K : Sg X) : Sg X where
   carrier := {x | ∀ g ∈ G, g*x*g⁻¹ ∈ K}
-  one_mem' := fun g _ => by simpa using K.one_mem
+  one_mem' := fun g _ => by simp
   mul_mem' := by
     intro x y a b g h
     simpa only [mul_assoc,inv_mul_cancel_left] using K.mul_mem (a g h) (b g h)
@@ -206,7 +206,7 @@ def normal_part (G K : Sg X) : Sg X where
     simpa only [mul_inv_rev,inv_inv,mul_assoc] using K.inv_mem (a g h)
 
 theorem normalize (cl : hull G ≤ G) (s : ∀ ⦃a⦄, a ∈ G → ∀ x, sectionAt a x ∈ G)
-    (t : Transitive G) (e : K ≤ G) (f : K.relindex G ≠ 0)
+    (t : Transitive G) (e : K ≤ G) (f : K.relIndex G ≠ 0)
     (copy : ∀ x, ∀ ⦃a⦄, a ∈ K → box x a ∈ K) :
     ∃ c, System G (normal_part G (hull K)) c := by
   obtain ⟨c,dep⟩ := open_closure f
@@ -222,8 +222,7 @@ theorem normalize (cl : hull G ≤ G) (s : ∀ ⦃a⦄, a ∈ G → ∀ x, secti
   · intro g hg x h y hy
     simpa only [mul_inv_rev,mul_assoc] using h (y*g) (G.mul_mem hy hg)
   · rintro x ⟨hx,h⟩ g hg
-    exact dep ⟨stable_self G hg hx,Subgroup.Normal.conj_mem (inferInstance :
-      (level X c).Normal) x h g⟩
+    exact dep ⟨stable_self G hg hx,Subgroup.Normal.conj_mem (H := level X c) x h g⟩
   · intro x a ha g hg
     change g * place [x] a * g⁻¹ ∈ hull K
     rw [place_conj]
@@ -233,7 +232,7 @@ theorem normalize (cl : hull G ≤ G) (s : ∀ ⦃a⦄, a ∈ G → ∀ x, secti
 of the given finite-index branching subgroup. -/
 theorem regular_branch [Finite X] (cl : hull G ≤ G)
     (s : ∀ ⦃a⦄, a ∈ G → ∀ x, sectionAt a x ∈ G) (t : Transitive G)
-    (e : K ≤ G) (f : K.relindex G ≠ 0)
+    (e : K ≤ G) (f : K.relIndex G ≠ 0)
     (copy : ∀ x, ∀ ⦃a⦄, a ∈ K → box x a ∈ K)
     (hd : 2 ≤ Nat.card X)
     (v : Fin r → G) (gen : Generates v) :

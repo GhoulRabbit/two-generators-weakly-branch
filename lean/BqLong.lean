@@ -29,10 +29,10 @@ theorem doubles [Finite X] (T : System G K c) {u : Row X l}
     · exact K.one_mem
   refine ⟨a*layer f,K.mul_mem ha (T.patch_in Antichain.row hf),twist_move v u a f ?_ ?_⟩
   · intro i hi li
-    refine if_neg (fun r => ?_)
+    refine ite_eq_right (fun r => ?_)
     have d := (returns a v.val i).mp (congrArg Subtype.val r)
     exact Nat.not_le.mpr li (Nat.le_of_dvd hi d)
-  · rw [show f v = z from if_pos rfl]
+  · rw [show f v = z from ite_eq_left rfl]
     exact e
 
 theorem arbitrary_period [Finite X] (T : System G K c) {u : Row X l}

@@ -98,7 +98,7 @@ theorem leaf_card [Finite X] (k : Key X d) (b : Digits d) (ha : a ≤ n) :
   rw [Finset.sum_fin_eq_sum_range]
   apply Finset.sum_congr rfl
   intro j hj
-  rw [dif_pos (Finset.mem_range.mp hj)]
+  rw [dite_eq_left (Finset.mem_range.mp hj)]
 
 end Branch
 end RegularTree

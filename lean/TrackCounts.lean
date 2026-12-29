@@ -1,7 +1,7 @@
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.Order.Floor.Semiring
-import Mathlib.Data.Real.Archimedean
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Choose
 import Mathlib.Tactic.Positivity
@@ -108,8 +108,8 @@ theorem ratio_change {a a' b b' : ℝ}
     (grow : 0 ≤ a'-a ∧ a'-a ≤ b'-b) :
     |a'/b' - a/b| ≤ 1-b/b' := by
   have hbp := hb.trans_le hb'
-  rw [show a'/b' - a/b = (a'*b - a*b')/(b'*b) by field_simp;ring,
-    show 1-b/b' = ((b'-b)*b)/(b'*b) by field_simp; ring, abs_le]
+  rw [show a'/b' - a/b = (a'*b - a*b')/(b'*b) by field_simp,
+    show 1-b/b' = ((b'-b)*b)/(b'*b) by field_simp, abs_le]
   have d := mul_pos hbp hb
   constructor
   · rw [← neg_div, div_le_div_iff_of_pos_right d]

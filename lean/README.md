@@ -24,11 +24,11 @@ The 43 Bq and Rad modules are included from [Uniform dimension in finite quotien
 
 Section 8 treats arbitrary finite quotients of open subgroups. OrbitRecovery proves the finite ordered-product inequality. Section 9 constructs normal subgroups inside a fixed two-generated group. PhaseSeparation verifies the exclusion of other blocks by the phase shifts. ExactSupport verifies the normal-kernel argument under the stated projection and commutation hypotheses. The full statements of Sections 8 and 9 rely on the proofs in the text.
 
-The hypotheses and conclusions are in [OrbitRecovery](OrbitRecovery.lean), [PhaseSeparation](PhaseSeparation.lean) and [ExactSupport](ExactSupport.lean). Each is independently importable. The other 54 modules are unchanged from version 2.
+The hypotheses and conclusions are in [OrbitRecovery](OrbitRecovery.lean), [PhaseSeparation](PhaseSeparation.lean) and [ExactSupport](ExactSupport.lean). Each is independently importable. The release of version 3 retained the 54 modules from version 2 and added these three.
 
 ## Additional results in version 4
 
-The first 57 modules remain byte-for-byte unchanged. Section and theorem numbers in this list refer to version 4. The additions establish individual steps. The full constructions of Sections 8–14 use the proofs in the paper.
+The release of version 4 retained all 57 modules from version 3 and added nine. The current development adapts the resulting 66 modules to Lean 4.37.1. Section and theorem numbers in this list refer to version 4. The additions establish individual steps. The full constructions of Sections 8–14 use the proofs in the paper.
 
 * [PackedTags](PackedTags.lean) checks the first unequal digit and both displacement tests for variable-length addresses in Section 9. [TaggedRead](TaggedRead.lean) is an auxiliary variant for numerical tags.
 * [TwinProducts](TwinProducts.lean) proves the commutator identity for two finite products with commuting off-diagonal entries and the normal-closure containment. [QuotientTransfer](QuotientTransfer.lean) gives the complementary image bound used in Theorem 10.1.
@@ -37,16 +37,106 @@ The first 57 modules remain byte-for-byte unchanged. Section and theorem numbers
 * [SamplingArcs](SamplingArcs.lean) verifies the scalar bounds for endpoint crossings and extremal paths in Corollary 13.2.
 * [LiftFiltration](LiftFiltration.lean) bounds relative indices on lifting and refinement and compares observations at equal indices in Section 14.
 
-## Reproduction
+## Lean 4.37.1
 
-The toolchain is Lean 4.19.0. The Lake configuration pins mathlib to the commit for v4.19.0. From this directory, with Lean installed through elan and Python 3.10 or later, run
+66 source files compiled with 0 warnings. The [record](verification-4.37.1.json) gives the source hashes, build order, warning counts and dependency revisions. The [toolchain](lean-toolchain) and [Lake configuration](lakefile.toml) fix Lean and [mathlib](https://github.com/leanprover-community/mathlib4/tree/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf).
+
+The following 68 declarations now depend on `Classical.choice`.
+
+<details>
+<summary>Show all 68 declaration names</summary>
+
+* `BranchPhase.signed_digit`
+* `PatternCharacters.RegularTree.Branch.Agreement.bracket`
+* `PatternCharacters.RegularTree.Branch.Agreement.inv`
+* `PatternCharacters.RegularTree.Branch.Agreement.mul`
+* `PatternCharacters.RegularTree.Branch.Agreement.symm`
+* `PatternCharacters.RegularTree.Branch.Agreement.trans`
+* `PatternCharacters.RegularTree.Branch.Fits.inv`
+* `PatternCharacters.RegularTree.Branch.Fits.mul`
+* `PatternCharacters.RegularTree.Branch.Key.mark_ne`
+* `PatternCharacters.RegularTree.Branch.Stable.close`
+* `PatternCharacters.RegularTree.Branch.Supports.trivial`
+* `PatternCharacters.RegularTree.Branch.Weak.Works.fixed`
+* `PatternCharacters.RegularTree.Branch.Weak.Works.inv`
+* `PatternCharacters.RegularTree.Branch.Weak.Works.mul`
+* `PatternCharacters.RegularTree.Branch.Weak.block_dup`
+* `PatternCharacters.RegularTree.Branch.Weak.block_unique`
+* `PatternCharacters.RegularTree.Branch.Weak.by_list`
+* `PatternCharacters.RegularTree.Branch.Weak.cancel_tilt`
+* `PatternCharacters.RegularTree.Branch.Weak.carry_span`
+* `PatternCharacters.RegularTree.Branch.Weak.divmod_unique`
+* `PatternCharacters.RegularTree.Branch.Weak.fuel`
+* `PatternCharacters.RegularTree.Branch.Weak.high_inj`
+* `PatternCharacters.RegularTree.Branch.Weak.hold_tilt`
+* `PatternCharacters.RegularTree.Branch.Weak.in_lap`
+* `PatternCharacters.RegularTree.Branch.Weak.low_inj`
+* `PatternCharacters.RegularTree.Branch.Weak.low_lt`
+* `PatternCharacters.RegularTree.Branch.Weak.low_ne_high`
+* `PatternCharacters.RegularTree.Branch.Weak.near_bound`
+* `PatternCharacters.RegularTree.Branch.Weak.nest_agree`
+* `PatternCharacters.RegularTree.Branch.Weak.nest_tilt`
+* `PatternCharacters.RegularTree.Branch.Weak.per_bound`
+* `PatternCharacters.RegularTree.Branch.Weak.stairs_close`
+* `PatternCharacters.RegularTree.Branch.Weak.stairs_double`
+* `PatternCharacters.RegularTree.Branch.Weak.tail_unique`
+* `PatternCharacters.RegularTree.Branch.Weak.walk`
+* `PatternCharacters.RegularTree.Branch.action_step`
+* `PatternCharacters.RegularTree.Branch.addr_inj`
+* `PatternCharacters.RegularTree.Branch.agree_pow`
+* `PatternCharacters.RegularTree.Branch.agreement_iff`
+* `PatternCharacters.RegularTree.Branch.at_mul`
+* `PatternCharacters.RegularTree.Branch.at_one`
+* `PatternCharacters.RegularTree.Branch.covered`
+* `PatternCharacters.RegularTree.Branch.depth_control`
+* `PatternCharacters.RegularTree.Branch.drift_eq`
+* `PatternCharacters.RegularTree.Branch.eq_level`
+* `PatternCharacters.RegularTree.Branch.ext_level`
+* `PatternCharacters.RegularTree.Branch.ext_tree`
+* `PatternCharacters.RegularTree.Branch.height_plan`
+* `PatternCharacters.RegularTree.Branch.height_upper`
+* `PatternCharacters.RegularTree.Branch.high_support`
+* `PatternCharacters.RegularTree.Branch.one_tilt`
+* `PatternCharacters.RegularTree.Branch.parts`
+* `PatternCharacters.RegularTree.Branch.prefix_pass`
+* `PatternCharacters.RegularTree.Branch.query_id`
+* `PatternCharacters.RegularTree.Branch.query_idle`
+* `PatternCharacters.RegularTree.Branch.same`
+* `PatternCharacters.RegularTree.Branch.same_orbit`
+* `PatternCharacters.RegularTree.Branch.stable_self`
+* `PatternCharacters.RegularTree.Branch.tilt_chain`
+* `PatternCharacters.RegularTree.Branch.tilt_comm`
+* `PatternCharacters.RegularTree.Branch.tilt_one`
+* `PatternCharacters.RegularTree.Branch.tilt_st`
+* `PatternCharacters.RegularTree.Branch.turn_mem`
+* `PatternCharacters.RegularTree.act_inv`
+* `PatternCharacters.RegularTree.act_mul`
+* `PatternCharacters.RegularTree.act_nil`
+* `PatternCharacters.RegularTree.act_one`
+* `PatternCharacters.RegularTree.length_preserved`
+
+</details>
+
+The following 2 declarations no longer depend on `Classical.choice`.
+
+* `PatternCharacters.RegularTree.Branch.Weak.move_into`
+* `PatternCharacters.RegularTree.Branch.Weak.normal_over`
+
+The following 2 declarations no longer depend on `Classical.choice` and `Quot.sound`.
+
+* `PatternCharacters.RegularTree.Branch.Weak.stairs_ge`
+* `PatternCharacters.RegularTree.Branch.Weak.stairs_mono`
+
+650 previously checked axiom sets are unchanged.
+
+The direct build used the default warning policy. The logs were checked separately for warnings. The earlier scripts and verification records refer to Lean 4.19.0. The current run used direct compilation and separate axiom checks.
+
+From this directory, with Elan, Git and Python 3.11 or later installed, run
 
 ```sh
 lake update
 lake exe cache get
-lake build
-lake env python verify.py
+python verify-4.37.1.py
 ```
 
-The final command rebuilds every local module in a fresh object directory with warnings as errors, records SHA-256 hashes and checks the axioms reported for 722 declarations. The [record](verification.txt) allows only propositional extensionality, classical choice and quotient soundness. Neither a prebuilt project object nor an additional mathematical axiom is needed.
-
+The [rebuild script](verify-4.37.1.py) checks the pinned revisions and source hashes, compiles the files in a fresh directory and compares the axiom reports by name. Use `python verify-4.37.1.py --inputs-only` for a source and configuration check without compilation. For the original commands and evidence, check out the [Lean 4.19.0 snapshot](https://github.com/GhoulRabbit/two-generators-weakly-branch/tree/c822e80bde9069d82335837124c11a2e2b097a10).

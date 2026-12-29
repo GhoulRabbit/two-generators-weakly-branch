@@ -1,6 +1,6 @@
 import BqDepth
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 namespace PatternCharacters
 namespace RegularTree
 namespace Branch
@@ -40,11 +40,10 @@ theorem decode (h : Antichain s) (f : Fin r → K) (L : Long r g z)
   rw [signal,diagonal,MonoidHom.mk'_apply,patch_query,← patch_single h x]
   congr 1
   funext y
-  dsimp only
   rw [row_query]
   by_cases e : y = x
-  · rw [if_pos e,e,hit_query f L lt]
-  · rw [if_neg e,depth_query f L lt _ _ (inj.ne e),place_one]
+  · rw [ite_eq_left e,e,hit_query f L lt]
+  · rw [ite_eq_right e,depth_query f L lt _ _ (inj.ne e),place_one]
 
 def Conductor (h : Antichain s) (K H : Sg X) : Prop :=
   ∀ a ∈ K, diagonal h a ∈ H
@@ -80,8 +79,7 @@ theorem retrieve_all (T : System G K c) (h : Antichain s) (f : Fin r → K)
   · have u := (⁅H,H⁆ : Sg X).inv_mem (retrieve T h f hg L inj d recv x w e)
     simpa only [← place_inv,commutatorElement_def,mul_inv_rev,inv_inv,mul_assoc] using u
   · rw [e]
-    simp [commutatorElement_def]
-    exact Subgroup.one_mem _
+    simp
   · exact retrieve T h f hg L inj d recv x w e
 
 end Branch

@@ -38,17 +38,17 @@ theorem depth_eq (T : System G K c) (h : H ≤ G) {a : Aut X}
 
 theorem restricted_code (T : System G K c) (R : Kernel G N) (h : H ≤ G)
     {s : Set (Row X n)} (p : Supports s H) (w : Row X n) :
-    N.relindex (level X (n+c) ⊓ H) ≤ N.relindex (arm K w.val) ^ Nat.card s := by
-  letI := Fintype.ofFinite s
+    N.relIndex (level X (n+c) ⊓ H) ≤ N.relIndex (arm K w.val) ^ Nat.card s := by
+  let := Fintype.ofFinite s
   let L := level X (n+c) ⊓ H
   let Q := fun v : s => privateKernel K N v.val.val
-  haveI (v : s) : Finite (View (Q v) K) := by
+  have (v : s) : Finite (View (Q v) K) := by
     apply Nat.finite_of_card_ne_zero
     rw [view_card,show Q v = privateKernel K N _ from rfl,private_card]
     exact R.fin ((T.arm_in _).trans T.sub)
   let encode := fun (x : View N L) (v : s) =>
     view (Q v) (H := K) ⟨_,depth_eq T h (sample_in x) v.val⟩
-  have e : N.relindex L ≤ Nat.card ((v : s) → View (Q v) K) := by
+  have e : N.relIndex L ≤ Nat.card ((v : s) → View (Q v) K) := by
     apply code_bound encode
     intro x y e
     have x0 := (sample_in x).1
@@ -64,13 +64,13 @@ theorem restricted_code (T : System G K c) (R : Kernel G N) (h : H ≤ G)
       exact N.one_mem
   refine e.trans (le_of_eq ?_)
   rw [Nat.card_pi]
-  have eq (v : s) : Nat.card (View (Q v) K) = N.relindex (arm K w.val) :=
+  have eq (v : s) : Nat.card (View (Q v) K) = N.relIndex (arm K w.val) :=
     (private_card _ _ _).trans (arm_equal T R v.val w)
   simp only [eq,Finset.prod_const,Finset.card_univ,Nat.card_eq_fintype_card (α := s)]
 
 theorem upper_code (T : System G K c) (R : Kernel G N) (h : H ≤ G)
     {s : Set (Row X n)} (p : Supports s H) (w : Row X n) :
-    N.relindex H ≤ (N.relindex (arm K w.val)) ^ Nat.card s * (level X (n+c)).index :=
+    N.relIndex H ≤ (N.relIndex (arm K w.val)) ^ Nat.card s * (level X (n+c)).index :=
   (index_cut (R.fin h) (cut_fin (n+c) H)).trans
     (Nat.mul_le_mul (restricted_code T R h p w) (index_bound _ _))
 
@@ -82,13 +82,13 @@ theorem subset_apart (s : Set (Row X n)) :
 theorem private_packing (R : Kernel G N)
     (h : H ≤ G) (d : D ≤ K) {s : Set (Row X n)} (p : Includes s D H)
     (cut : N ≤ level X n) :
-    Nat.card ((v : s) → View (project K N v.val cut) D) ≤ N.relindex H := by
+    Nat.card ((v : s) → View (project K N v.val cut) D) ≤ N.relIndex H := by
   let I := (v : s) → View (project K N v.val cut) D
   let a := fun (z : I) (v : s) => sample (z v)
   have e (z : I) : patch (subset_apart s) (a z) ∈ H :=
     patch_finite _ _ (fun v => p v.val v.property _ (sample_in _))
   let f := fun z : I => view N (H := H) ⟨_,e z⟩
-  haveI := R.views h
+  have := R.views h
   apply Nat.card_le_card_of_injective f
   intro x y xy
   have u : patch (subset_apart s) ((a x)⁻¹ * a y) ∈ N := by
@@ -100,32 +100,32 @@ theorem private_packing (R : Kernel G N)
     patch_at (subset_apart s) _ v⟩
 
 theorem private_inequality (T : System G K c) (R : Kernel G N) (d : D ≤ K)
-    (fd : D.relindex K ≠ 0) (cut : N ≤ level X n)
+    (fd : D.relIndex K ≠ 0) (cut : N ≤ level X n)
     (v w : Row X n) {p : ℕ}
-    (a : (privateKernel K N v.val).relindex (project K N v cut) ≤ p) :
-    N.relindex (arm K w.val) ≤ (project K N v cut).relindex D * (D.relindex K * p) := by
+    (a : (privateKernel K N v.val).relIndex (project K N v cut) ≤ p) :
+    N.relIndex (arm K w.val) ≤ (project K N v cut).relIndex D * (D.relIndex K * p) := by
   let P := project K N v cut
   have j := index_cut (M := D) (project_fin T R v cut) fd
   rw [inf_of_le_left d] at j
-  rw [arm_equal T R w v,← private_card,← Subgroup.relindex_mul_relindex _ P K
+  rw [arm_equal T R w v,← private_card,← Subgroup.relIndex_mul_relIndex _ P K
     (private_le v cut) (project_le v cut),mul_comm,← mul_assoc]
   exact Nat.mul_le_mul j a
 
 theorem lower_code (T : System G K c) (R : Kernel G N)
-    (h : H ≤ G) (d : D ≤ K) (fd : D.relindex K ≠ 0)
+    (h : H ≤ G) (d : D ≤ K) (fd : D.relIndex K ≠ 0)
     {s : Set (Row X n)} (p : Includes s D H)
     (cut : N ≤ level X n) (w : Row X n) {b : ℕ}
     (a : ∀ v : Row X n,
-      (privateKernel K N v.val).relindex (project K N v cut) ≤ b) :
-    N.relindex (arm K w.val) ^ Nat.card s ≤
-      N.relindex H * (D.relindex K * b) ^ Nat.card s := by
-  letI := Fintype.ofFinite s
+      (privateKernel K N v.val).relIndex (project K N v cut) ≤ b) :
+    N.relIndex (arm K w.val) ^ Nat.card s ≤
+      N.relIndex H * (D.relIndex K * b) ^ Nat.card s := by
+  let := Fintype.ofFinite s
   let P := fun v : s => project K N v.val cut
   have j := private_packing R h d p cut
-  have q : (∏ v : s, (P v).relindex D) ≤ N.relindex H := by
+  have q : (∏ v : s, (P v).relIndex D) ≤ N.relIndex H := by
     rw [Nat.card_pi] at j
     exact j
-  have u := Finset.prod_le_prod (s := Finset.univ)
+  have u := Finset.prod_le_prod₀ (s := Finset.univ)
     (fun (_ : s) _ => Nat.zero_le _) (fun (v : s) _ =>
       private_inequality T R d fd cut v.val w (a v.val))
   rw [Finset.prod_mul_distrib,Finset.prod_const,Finset.prod_const,Finset.card_univ] at u

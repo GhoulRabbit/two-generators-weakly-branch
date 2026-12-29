@@ -3,8 +3,15 @@ import WeakPhases
 
 /- Local -/
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 namespace PatternCharacters
+
+private theorem perm_act_inv {Y : Type*} (a : Equiv.Perm Y) (x : Y) :
+    a (a⁻¹ x) = x := a.apply_symm_apply x
+
+private theorem perm_inv_act {Y : Type*} (a : Equiv.Perm Y) (x : Y) :
+    a⁻¹ (a x) = x := a.symm_apply_apply x
+
 namespace RegularTree
 namespace Branch
 namespace Weak
@@ -36,13 +43,13 @@ theorem Works.mul (h : Works a v b) (k : Works c v d) :
 
 theorem Works.inv (h : Works a v b) : Works a⁻¹ v b⁻¹ := by
   intro w
-  rw [act_inv,Equiv.Perm.inv_eq_iff_eq,h,act_inv,Equiv.Perm.apply_inv_self]
+  rw [act_inv,Equiv.Perm.inv_eq_iff_eq,h,act_inv,perm_act_inv]
 
 theorem Works.turn (h : Works a (act c v) b) :
     Works (tilt c⁻¹ a) v (tilt (readSection c v)⁻¹ b) := by
   intro w
   simp only [tilt,inv_inv,act_mul,act_inv,Equiv.Perm.inv_eq_iff_eq]
-  rw [below_act c v w,h,below_act,Equiv.Perm.apply_inv_self]
+  rw [below_act c v w,h,below_act,perm_act_inv]
 
 variable [Finite X] (h : Antichain s)
 
@@ -68,7 +75,7 @@ omit [Finite X] in
 theorem active {m : ℕ} {b : I → Aut X} {i : I} (u : cut s m b i ≠ 1) :
     (s i).length < m := by
   by_contra e
-  exact u (if_neg e)
+  exact u (ite_eq_right e)
 
 theorem chop (b : I → Aut X) (m : ℕ) :
     Agreement m (patch h (cut s m b)) (patch h b) := by
@@ -82,7 +89,7 @@ theorem chop (b : I → Aut X) (m : ℕ) :
     · rw [List.length_append] at hv
       have z : t = [] := List.length_eq_zero_iff.mp (by omega)
       simp [z]
-  · push_neg at q
+  · push Not at q
     rw [patch_off_live h _ _ (fun i _ => q i),patch_off_live h _ _ (fun i _ => q i)]
 
 theorem patch_turn (b : I → Aut X) (a : Aut X) (l : I → Aut X)
@@ -95,7 +102,7 @@ theorem patch_turn (b : I → Aut X) (a : Aut X) (l : I → Aut X)
   by_cases q : ∃ i, b i ≠ 1 ∧ s i <+: v
   · obtain ⟨i,u,t,rfl⟩ := q
     rw [patch_on,f i u,f i u,patch_on]
-    simp only [tilt,act_mul,act_inv,Equiv.Perm.inv_apply_self]
+    simp only [tilt,act_mul,act_inv,perm_inv_act]
   · rw [patch_off_live h b v (fun i u e => q ⟨i,u,e⟩)]
     refine (patch_off_live h _ _ ?_).symm
     intro i u e
@@ -123,7 +130,7 @@ end
 
 /- Bracket -/
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 namespace PatternCharacters
 namespace RegularTree
 namespace Branch
@@ -214,7 +221,7 @@ end
 
 /- Isolate -/
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 namespace PatternCharacters
 namespace RegularTree
 namespace Branch
@@ -289,7 +296,7 @@ theorem isolate (b : I → Aut X) (a : S → Aut X) (l : List S)
     funext s
     have z : Works (patch h t) (act (a s) (v w)) (b (u s)) := by
       rw [hit]
-      have et : t (u s) = b (u s) := if_pos (by
+      have et : t (u s) = b (u s) := ite_eq_left (by
         rw [← hit,length_preserved]
         exact live)
       rw [← et]
@@ -301,14 +308,14 @@ theorem isolate (b : I → Aut X) (a : S → Aut X) (l : List S)
     split
     · rename_i eq
       subst i
-      rw [show t w = b w from if_pos live]
+      rw [show t w = b w from ite_eq_left live]
     · rename_i ne
       by_cases hi : t i = 1
       · rw [hi,nest_one]
       have q : ¬ ∀ s, f i s ≠ 1 := by
         intro z
         exact ne (only i (active hi) (fun s => (hf i (active hi) s).2 (z s)))
-      push_neg at q
+      push Not at q
       obtain ⟨s,hs⟩ := q
       exact nest_missing _ _ (all s) hs
   unfold probe
@@ -323,7 +330,7 @@ end
 
 /- Layout -/
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 namespace PatternCharacters
 namespace RegularTree
 namespace Branch
@@ -384,11 +391,11 @@ theorem base_len (k : B.Cell) : (B.base k).length = B.n k.step := by
   rw [base,length_preserved,B.len]
 
 theorem first (k : B.Cell) (e : k.posn.role = none) : B.site k = B.base k := by
-  simp only [site,power,whereAt,base,e,if_true,zero_add]
+  simp only [site,power,whereAt,base,e,ite_true,zero_add]
 
 theorem later (k : B.Cell) (e : k.posn.role ≠ none) :
     B.site k = act (g^delta (B.cls k.step)) (B.base k) := by
-  simp only [site,power,whereAt,base,if_neg e,walk]
+  simp only [site,power,whereAt,base,ite_eq_right e,walk]
 
 theorem marked (k : B.Cell) : Painted B.phase (B.site k) (B.tag k) := by
   obtain ⟨u,hu,d⟩ := B.paint k.step k.cyc
@@ -396,9 +403,9 @@ theorem marked (k : B.Cell) : Painted B.phase (B.site k) (B.tag k) := by
   rw [walk_fixed (B.uniform _ _ hu)] at e
   refine ⟨u,hu,?_⟩
   by_cases z : k.posn.role = none
-  · rw [B.first _ z,tag,if_pos z]
+  · rw [B.first _ z,tag,ite_eq_left z]
     exact e
-  · rw [B.later _ z,tag,if_neg z,← low_add_delta,add_comm,walk]
+  · rw [B.later _ z,tag,ite_eq_right z,← low_add_delta,add_comm,walk]
     exact preserves_prefix _ e
 
 theorem before (k : B.Cell) (j : ℕ) (a : k.step < j)
@@ -463,7 +470,7 @@ end
 
 /- Meet -/
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 namespace PatternCharacters
 namespace RegularTree
 namespace Branch
@@ -503,14 +510,14 @@ theorem cross_stage {i : ℕ} {k l : B.Cell} (z : ℕ)
   obtain ⟨f,w⟩ := crossing B.phase (B.cls i) (B.marked k) (B.marked l) (B.uniform i) z e
   have y : k.posn.role = none := by
     by_contra u
-    rw [tag,if_neg u] at f
+    rw [tag,ite_eq_right u] at f
     exact low_ne_high _ _ f.symm
   have x : l.posn.role ≠ none := by
     intro t
-    rw [tag,if_pos t] at w
+    rw [tag,ite_eq_left t] at w
     exact low_ne_high _ _ w
-  rw [tag,if_pos y] at f
-  rw [tag,if_neg x] at w
+  rw [tag,ite_eq_left y] at f
+  rw [tag,ite_eq_right x] at w
   have c := low_inj f
   have d := high_inj w
   have ne : k ≠ l := fun t => x (t ▸ y)
@@ -597,7 +604,7 @@ end
 
 /- Read -/
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 namespace PatternCharacters
 namespace RegularTree
 namespace Branch

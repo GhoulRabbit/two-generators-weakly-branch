@@ -4,7 +4,7 @@ import WeakSchedule
 
 /- Entropy -/
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 namespace PatternCharacters
 namespace RegularTree
 namespace Branch
@@ -64,7 +64,7 @@ end
 
 /- Charge -/
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 namespace PatternCharacters
 namespace RegularTree
 namespace Branch
@@ -101,7 +101,7 @@ def Estimate (N G H : Sg X) (α E : ℝ) :=
 omit [Finite X] in
 theorem Estimate.enlarge {α E E' : ℝ} (a : Estimate N G H α E) (p : E ≤ E') :
     Estimate N G H α E' :=
-  ⟨(sub_le_sub_left p _).trans a.1,a.2.trans (add_le_add_left p _)⟩
+  ⟨(sub_le_sub_left p _).trans a.1,a.2.trans (add_le_add_right p _)⟩
 
 theorem Band.estimate {α : ℝ} {last : ℕ} (v : Band G H α r q last) (hH : H ≤ G)
     (cl : hull G ≤ G) (T : Transitive G) (hd : 2 ≤ Nat.card X)
@@ -114,7 +114,7 @@ theorem Band.estimate {α : ℝ} {last : ℕ} (v : Band G H α r q last) (hH : H
   have cn := (Nat.mul_le_mul_right (Nat.card X^j) k).trans (small_cycles hd hl e s.span)
   have cp := cost_bound hd R h s cn
   have f : hull ⁅H,H⁆ ≤ G := (hull_mono ((der_le H).trans hH)).trans cl
-  haveI : Nonempty X := (Nat.card_pos_iff.mp (show 0 < Nat.card X by omega)).1
+  have : Nonempty X := (Nat.card_pos_iff.mp (show 0 < Nat.card X by omega)).1
   let w : Row X (r*q) := ⟨List.replicate _ (Classical.arbitrary X),List.length_replicate⟩
   have z' := slack_ok hd hq
   apply Estimate.enlarge (E:=expense X (mass N G) r q m t y.card)
@@ -133,7 +133,7 @@ end
 
 /- Saving -/
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 namespace PatternCharacters
 namespace RegularTree
 namespace Branch

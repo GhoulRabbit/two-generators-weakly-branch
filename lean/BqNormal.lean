@@ -1,7 +1,7 @@
 import BqDecoder
 import BqOpen
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 namespace PatternCharacters
 namespace RegularTree
 namespace Branch
@@ -32,7 +32,7 @@ theorem comm_span {v : List X} (f : Fin r → K)
     {x y : K} (hx : x ∈ Subgroup.closure (Set.range f))
     (hy : y ∈ Subgroup.closure (Set.range f)) : place v ⁅x.val,y.val⁆ ∈ J := by
   let M := (J.comap (putAt v)).subgroupOf K
-  haveI : M.Normal := by
+  have : M.Normal := by
     constructor
     intro a ha b
     exact stable _ b.property a.val ha

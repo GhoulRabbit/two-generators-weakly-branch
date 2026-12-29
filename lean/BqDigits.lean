@@ -57,7 +57,7 @@ theorem make_digits {d : ℕ} (hd : 2 ≤ d) {α : ℝ} (ha : 0 ≤ α) (hb : α
   refine ⟨⟨p,fun j => p (j+1) - p j * d,start,fun j => ?_,
     fun j => (Nat.add_sub_of_le (bnds j).1).symm⟩,?_⟩
   · have := bnds j
-    dsimp only
+
     omega
   · intro j
     exact ⟨(good j).1.le,(good j).2⟩
@@ -81,7 +81,6 @@ theorem addr_inj (b : Digits d) : Function.Injective (address b) := by
   have a := u.isLt.trans (b.low j)
   have c := v.isLt.trans (b.low k)
   have w := congrArg (· % d) e
-  dsimp only at w
   rw [Nat.mul_add_mod,Nat.mul_add_mod,Nat.mod_eq_of_lt a,Nat.mod_eq_of_lt c] at w
   have eq : j = k := Nat.eq_of_mul_eq_mul_left (by omega : 0 < d) (by omega)
   subst k

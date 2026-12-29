@@ -5,7 +5,7 @@ import WeakTables
 
 /- Schedule -/
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 namespace PatternCharacters
 namespace RegularTree
 namespace Branch
@@ -93,7 +93,7 @@ end
 
 /- Choose -/
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 namespace PatternCharacters
 namespace RegularTree
 namespace Branch
@@ -113,7 +113,7 @@ theorem reserve (j : ℕ) (f : ∀ i, i < j → Q.Times i) (b : Q.C j) :
     forbidden g v (fun x => Set.range (Q.anchor i (f i p) x)) else ∅
   have u (i) (p : i < j) : B.T i * (S i).card ≤ B.M i * (r+1) * period g v := by
     dsimp only [S]
-    rw [dif_pos p]
+    rw [dite_eq_left p]
     exact bound_forbidden v (Q.sparse_anchor _ _)
   have d := capacity S (fun i => Nat.lt_trans Nat.one_pos (limit_gt h) |>.trans_le
     (B.minT i)) (period_pos g v) u (B.budget j)
@@ -126,7 +126,7 @@ theorem reserve (j : ℕ) (f : ∀ i, i < j → Q.Times i) (b : Q.C j) :
     apply free
     refine Finset.mem_biUnion.mpr ⟨i,Finset.mem_range.mpr p,?_⟩
     dsimp only [S]
-    rw [dif_pos p]
+    rw [dite_eq_left p]
     exact forbidden_mem (x:=x) hz (Set.mem_range_self a) e
   · intro e
     have q := e.length_le
@@ -198,7 +198,7 @@ end
 
 /- Quota -/
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 namespace PatternCharacters
 namespace RegularTree
 namespace Branch
@@ -273,7 +273,7 @@ end
 
 /- Decode -/
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 namespace PatternCharacters
 namespace RegularTree
 namespace Branch
@@ -287,8 +287,8 @@ theorem code_select {C : Type} (f : C → List X) (inj : Function.Injective f)
     Nonempty (C ↪ Label r D) := by
   let e : C ↪ Row X n :=
     ⟨fun x => ⟨f x,len x⟩,fun _ _ q => inj (congrArg Subtype.val q)⟩
-  letI := Fintype.ofFinite (Row X n)
-  letI := Fintype.ofInjective _ e.injective
+  let := Fintype.ofFinite (Row X n)
+  let := Fintype.ofInjective _ e.injective
   have b := Nat.card_le_card_of_injective _ e.injective
   rw [row_card,Nat.card_eq_fintype_card] at b
   apply Function.Embedding.nonempty_of_card_le

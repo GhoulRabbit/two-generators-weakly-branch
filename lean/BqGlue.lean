@@ -2,6 +2,10 @@ import BqSystem
 noncomputable section
 open scoped Classical BigOperators
 namespace PatternCharacters
+
+private theorem perm_act_inv {Y : Type*} (a : Equiv.Perm Y) (x : Y) :
+    a (a⁻¹ x) = x := a.apply_symm_apply x
+
 namespace RegularTree
 namespace Branch
 
@@ -89,7 +93,7 @@ theorem sketch_on (h : Antichain s) (b : I → Aut X) (i : I) (v : List X) :
   have q : e.choose = i := by
     by_contra d
     exact (h d).below _ e.choose_spec
-  rw [Sketch,dif_pos e,q,place_on]
+  rw [Sketch,dite_eq_left e,q,place_on]
 
 theorem extended_assembly [Finite X] {H : Sg X} (h : Antichain s)
     (b : I → Aut X) (hb : ∀ i, place (s i) (b i) ∈ H) :
@@ -102,11 +106,11 @@ theorem extended_assembly [Finite X] {H : Sg X} (h : Antichain s)
     by_cases w : ∃ i, s i <+: v
     · obtain ⟨i,z,rfl⟩ := w
       rw [fit i ((ht i).mpr ((List.prefix_append _ z).length_le.trans hv)),sketch_on h]
-    · rw [Sketch,dif_neg w,off _ (fun i _ he => w ⟨i,he⟩)]
+    · rw [Sketch,dite_eq_right w,off _ (fun i _ he => w ⟨i,he⟩)]
   obtain ⟨a,ha,he⟩ := realize _ e
   refine ⟨a,ha,fun i _ v => (he _).trans (sketch_on h _ _ v),?_⟩
   intro v hv
-  rw [he,Sketch,dif_neg (by rintro ⟨i,hi⟩;exact hv i (Set.mem_univ _) hi)]
+  rw [he,Sketch,dite_eq_right (by rintro ⟨i,hi⟩;exact hv i (Set.mem_univ _) hi)]
 
 theorem Fits.unique {b : I → Aut X} {a a' : Aut X} {t : Set I}
     (u : Fits s t b a) (v : Fits s t b a') : a = a' := by
@@ -115,7 +119,7 @@ theorem Fits.unique {b : I → Aut X} {a a' : Aut X} {t : Set I}
   by_cases q : ∃ i ∈ t, s i <+: w
   · obtain ⟨i,hi,z,rfl⟩ := q
     rw [u.1 i hi,v.1 i hi]
-  · push_neg at q
+  · push Not at q
     rw [u.2 _ q,v.2 _ q]
 
 theorem Fits.mul {b b' : I → Aut X} {a a' : Aut X} {t : Set I}
@@ -127,14 +131,14 @@ theorem Fits.inv {b : I → Aut X} {a : Aut X} {t : Set I}
     (u : Fits s t b a) : Fits s t (fun i => (b i)⁻¹) a⁻¹ := by
   constructor
   · intro i hi w
-    rw [act_inv,Equiv.Perm.inv_eq_iff_eq,u.1 _ hi,act_inv,Equiv.Perm.apply_inv_self]
+    rw [act_inv,Equiv.Perm.inv_eq_iff_eq,u.1 _ hi,act_inv,perm_act_inv]
   · intro w hw
     rw [act_inv,Equiv.Perm.inv_eq_iff_eq,u.2 _ hw]
 
 theorem Fits.in_group [Finite I] {b : I → Aut X} {a : Aut X}
     {H : Sg X} (u : Fits s Set.univ b a) (h : Antichain s)
     (hb : ∀ i, place (s i) (b i) ∈ H) : a ∈ H := by
-  letI := Fintype.ofFinite I
+  let := Fintype.ofFinite I
   obtain ⟨x,hx,hx'⟩ := assembly h Finset.univ b (fun i _ => hb i)
   rw [Finset.coe_univ] at hx'
   rw [u.unique hx']

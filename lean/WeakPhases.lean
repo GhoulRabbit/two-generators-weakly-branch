@@ -1,7 +1,7 @@
 import BqLong
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Nat.ModEq
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
@@ -10,6 +10,13 @@ import Mathlib.Tactic.Ring
 noncomputable section
 open scoped Classical
 namespace PatternCharacters
+
+private theorem perm_act_inv {Y : Type*} (a : Equiv.Perm Y) (x : Y) :
+    a (a⁻¹ x) = x := a.apply_symm_apply x
+
+private theorem perm_inv_act {Y : Type*} (a : Equiv.Perm Y) (x : Y) :
+    a⁻¹ (a x) = x := a.symm_apply_apply x
+
 namespace RegularTree
 namespace Branch
 namespace Weak
@@ -31,7 +38,6 @@ def jump (c : Label r D) (s : Fin r) (j : Fin M) := tail c s j - j.val
 theorem divmod_unique {a b c d L : ℕ} (u : a < L) (v : b < L)
     (h : a + L*c = b + L*d) : a=b ∧ c=d := by
   have e := congrArg (· % L) h
-  dsimp at e
   rw [Nat.add_mul_mod_self_left,Nat.add_mul_mod_self_left,
     Nat.mod_eq_of_lt u,Nat.mod_eq_of_lt v] at e
   subst b
@@ -128,7 +134,7 @@ def shift (c : Label r D) (P Δ : ℕ) (s : Fin r) (j : Fin M) :=
 
 theorem where_shift (c : Label r D) (P Δ : ℕ) (s : Fin r) (j : Fin M) :
     whereAt c P Δ (start j) + shift c P Δ s j = whereAt c P Δ (item j s) := by
-  simp only [whereAt,offset,start,item,shift,jump,if_true,Option.some_ne_none,if_false]
+  simp only [whereAt,offset,start,item,shift,jump,ite_true,Option.some_ne_none,ite_false]
   have h := tail_low c s j
   rw [Nat.mul_sub]
   have := Nat.mul_le_mul_left P (show j.val ≤ tail c s j by omega)
@@ -437,10 +443,10 @@ theorem Stops.transport (a : Stops g h v) (j : ℕ) : Stops g h (act (g^j) v) :=
   refine ⟨by rw [along];exact a.1,?_⟩
   intro u p e
   have t := preserves_prefix (g^j)⁻¹ p
-  rw [act_inv,Equiv.Perm.inv_apply_self] at t
+  rw [act_inv,perm_inv_act] at t
   rw [length_preserved] at e
   have k := a.2 _ t (by rw [← act_inv,length_preserved]; exact e)
-  rw [← along g _ j,Equiv.Perm.apply_inv_self] at k
+  rw [← along g _ j,perm_act_inv] at k
   exact k
 
 def lap (g : Aut X) (u : List X) : Set (List X) :=
@@ -554,7 +560,8 @@ theorem one_block [Finite X] (v u : List X) (S : Finset ℕ)
     have d : S.card ≤ (Finset.range (period g v / period g u)).card := by
       refine Finset.card_le_card_of_injOn (fun i => i / period g u) ?_ ?_
       · intro i hi
-        rw [Finset.mem_range,Nat.div_lt_iff_lt_mul k,mul_comm,Nat.mul_div_cancel' p]
+        apply Finset.mem_range.mpr
+        rw [Nat.div_lt_iff_lt_mul k,mul_comm,Nat.mul_div_cancel' p]
         exact (e _ hi).1
       · intro a ha z hz eq
         rcases lt_trichotomy a z with l|l|l
@@ -679,7 +686,7 @@ theorem unblocked (c : Fin (2*h)) (long : limit h ≤ period g v) (S : Finset �
     have l := Nat.mul_le_mul b a
     rw [Nat.mul_div_cancel' d] at l
     omega
-  push_neg at T
+  push Not at T
   obtain ⟨k,_,s⟩ := T
   exact ⟨f k,Nat.mod_lt _ (period_pos g v),s,by rw [actf];exact e k⟩
 

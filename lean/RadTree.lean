@@ -8,6 +8,12 @@ namespace RegularTree
 variable {X : Type}
 
 
+private theorem tree_apply_inv {Y : Type*} (a : Equiv.Perm Y) (x : Y) :
+    a (a⁻¹ x) = x := a.apply_symm_apply x
+
+private theorem tree_inv_apply {Y : Type*} (a : Equiv.Perm Y) (x : Y) :
+    a⁻¹ (a x) = x := a.symm_apply_apply x
+
 /-- Automorphisms of the word tree, acting on the left. Every vertex
     maps its children bijectively onto the children of its image. -/
 def actors (X : Type) : Subgroup (Equiv.Perm (List X)) where
@@ -27,7 +33,7 @@ def actors (X : Type) : Subgroup (Equiv.Perm (List X)) where
     intro v
     obtain ⟨p,hp⟩ := ea (a⁻¹ v)
     refine ⟨p⁻¹,fun x => ?_⟩
-    rw [Equiv.Perm.inv_eq_iff_eq,hp,Equiv.Perm.apply_inv_self,Equiv.Perm.apply_inv_self]
+    rw [Equiv.Perm.inv_eq_iff_eq,hp,tree_apply_inv,tree_apply_inv]
 
 abbrev Aut (X : Type) := ↥(actors X)
 def act (a : Aut X) : Equiv.Perm (List X) := a.val
@@ -87,13 +93,13 @@ def subPerm (a : Aut X) (x : X) : Equiv.Perm (List X) where
   invFun v := (act a⁻¹ (headAction a x::v)).tail
   left_inv v := by
     dsimp only
-    rw [← cons_action,act_inv,Equiv.Perm.inv_apply_self]
+    rw [← cons_action,act_inv,tree_inv_apply]
     rfl
   right_inv v := by
     dsimp only
     have h := cons_action a⁻¹ (headAction a x) v
-    rw [map_inv,Equiv.Perm.inv_apply_self] at h
-    rw [← h,act_inv,Equiv.Perm.apply_inv_self]
+    rw [map_inv,tree_inv_apply] at h
+    rw [← h,act_inv,tree_apply_inv]
     rfl
 
 def sectionAt (a : Aut X) (x : X) : Aut X := by

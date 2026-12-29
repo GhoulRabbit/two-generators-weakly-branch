@@ -1,7 +1,14 @@
 import BqLong
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 namespace PatternCharacters
+
+private theorem perm_act_inv {Y : Type*} (a : Equiv.Perm Y) (x : Y) :
+    a (a⁻¹ x) = x := a.apply_symm_apply x
+
+private theorem perm_inv_act {Y : Type*} (a : Equiv.Perm Y) (x : Y) :
+    a⁻¹ (a x) = x := a.symm_apply_apply x
+
 namespace RegularTree
 namespace Branch
 
@@ -47,7 +54,7 @@ theorem turn_section {b : Aut X} (h : b ∈ level X n) (a : Aut X)
     (v : Row X n) :
     readSection (tilt a b) (act a v.val) =
       tilt (readSection a v.val) (readSection b v.val) := by
-  rw [tilt,read_mul,read_inv,act_inv,Equiv.Perm.inv_apply_self,read_mul,h _ v.property.le]
+  rw [tilt,read_mul,read_inv,act_inv,perm_inv_act,read_mul,h _ v.property.le]
   rfl
 
 theorem turn_snapshot {b : Aut X} (h : b ∈ level X n) (a : Aut X) (v : Row X n)
@@ -57,7 +64,7 @@ theorem turn_snapshot {b : Aut X} (h : b ∈ level X n) (a : Aut X) (v : Row X n
   apply e
   have p := turn_section h a (atRow a⁻¹ v)
   change readSection _ (act a (act a⁻¹ v.val)) = tilt _ (readSection b (act a⁻¹ v.val)) at p
-  rw [z,tilt_one,act_inv,Equiv.Perm.apply_inv_self] at p
+  rw [z,tilt_one,act_inv,perm_act_inv] at p
   exact p
 
 theorem section_inv {a : Aut X} (ha : a ∈ level X n) (v : Row X n) :
@@ -77,7 +84,6 @@ variable [Finite X]
 theorem at_full {a b : Aut X} (ha : a ∈ level X n) (hb : b ∈ level X n)
     (e : ∀ v : Row X n, readSection a v.val = readSection b v.val) : a = b := by
   have f := congrArg (fun g : Row X n → Aut X => layer g) (funext e)
-  dsimp only at f
   rwa [layer_eq ha,layer_eq hb] at f
 
 theorem at_single {a : Aut X} (ha : a ∈ level X n) (v : Row X n) (b : Aut X)
@@ -88,8 +94,8 @@ theorem at_single {a : Aut X} (ha : a ∈ level X n) (v : Row X n) (b : Aut X)
   intro u
   rw [row_place]
   by_cases z : u = v
-  · rw [if_pos z,z,e]
-  · rw [if_neg z,f _ z]
+  · rw [ite_eq_left z,z,e]
+  · rw [ite_eq_right z,f _ z]
 
 end
 

@@ -1,7 +1,7 @@
 import BqPacking
 import BqOpen
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 namespace PatternCharacters
 namespace RegularTree
 namespace Branch
@@ -59,7 +59,7 @@ variable {G K N : Sg X} {c n l : ℕ}
 
 theorem size_lower (T : System G K c) (R : Kernel G N)
     {u : Row X l} {b : Aut X} (hb : b ∈ K) (moved : act b u.val ≠ u.val)
-    (cut : N ≤ level X (n+l)) : 2^(Nat.card X ^ n) ≤ N.relindex G := by
+    (cut : N ≤ level X (n+l)) : 2^(Nat.card X ^ n) ≤ N.relIndex G := by
   let f := fun (x : Row X n → Bool) (v : Row X n) => if x v then b else (1 : Aut X)
   have ok (x : Row X n → Bool) : layer (f x) ∈ G := by
     apply T.sub
@@ -79,14 +79,14 @@ theorem size_lower (T : System G K c) (R : Kernel G N)
     have r := List.append_cancel_left g
     dsimp only [f] at r
     cases e₁ : x v <;> cases e₂ : y v <;> simp [e₁,e₂,moved,Ne.symm moved] at r ⊢
-  haveI := R.views (show G ≤ G from le_rfl)
+  have := R.views (show G ≤ G from le_rfl)
   have ch := Nat.card_le_card_of_injective z inj
   rw [Nat.card_fun,row_card] at ch
   simpa only [Nat.card_eq_fintype_card (α := Bool),Fintype.card_bool,view_card] using ch
 
 theorem size_upper (T : System G K c) (R : Kernel G N) (d : 2 ≤ Nat.card X)
     {k t : ℕ} (h : Detected N k) (dt : G ⊓ level X t ≤ hull ⁅K,K⁆) :
-    N.relindex G ≤ letters X ^ (Nat.card X ^ (k+1+t)) :=
+    N.relIndex G ≤ letters X ^ (Nat.card X ^ (k+1+t)) :=
   (index_below (sandwich T R h dt)).trans (cut_bound d _)
 
 omit [Finite X] in

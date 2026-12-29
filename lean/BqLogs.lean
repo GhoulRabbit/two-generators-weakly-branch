@@ -12,7 +12,7 @@ variable {X : Type}
 
 def bits (q : ℕ) := Real.log (q:ℝ)
 
-def mass (N H : Sg X) := bits (N.relindex H)
+def mass (N H : Sg X) := bits (N.relIndex H)
 
 theorem bits_nonneg {q : ℕ} (h : q ≠ 0) : 0 ≤ bits q :=
   Real.log_nonneg (by exact_mod_cast (by omega : 1 ≤ q))
@@ -30,7 +30,7 @@ theorem bits_times {a b : ℕ} (ha : a ≠ 0) (hb : b ≠ 0) :
 
 theorem mass_le [Finite X] {G H J N : Sg X} (R : Kernel G N)
     (h : H ≤ J) (j : J ≤ G) : mass N H ≤ mass N J :=
-  bits_mono (R.fin (h.trans j)) (Subgroup.relindex_le_of_le_right h (R.fin j))
+  bits_mono (R.fin (h.trans j)) (Subgroup.relIndex_le_of_le_right h (R.fin j))
 
 theorem mass_ge [Finite X] {G H N : Sg X} (R : Kernel G N) (h : H ≤ G) :
     0 ≤ mass N H := bits_nonneg (R.fin h)

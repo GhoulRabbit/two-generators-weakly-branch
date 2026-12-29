@@ -1,6 +1,6 @@
 import BqMarker
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 namespace PatternCharacters
 namespace RegularTree
 namespace Branch
@@ -32,7 +32,7 @@ theorem path_next (z : List X) (j : ℕ) : path z (j+1) = path z j ++ z := by
 
 def query (b a : Aut X) := ⁅b,tilt a b⁆
 
-@[simp] theorem query_id (b : Aut X) : query b 1 = 1 := by simp [query,commutatorElement_def]
+@[simp] theorem query_id (b : Aut X) : query b 1 = 1 := by simp [query]
 
 theorem query_inside (v : List X) (b a : Aut X) :
     query (place v b) (place v a) = place v (query b a) := by
@@ -41,7 +41,7 @@ theorem query_inside (v : List X) (b a : Aut X) :
 theorem query_idle {a b : Aut X} (q : Commute b a) : query b a = 1 := by
   have e : tilt a b = b := by rw [tilt,← q.eq,mul_inv_cancel_right]
   rw [query,e]
-  simp [commutatorElement_def]
+  simp
 
 theorem query_deeper {b : Aut X} (x : Aut X) (h : act b z.val ≠ z.val) :
     query (place z.val x) b = 1 := by
@@ -100,7 +100,6 @@ theorem row_query (w : Row X n) (b a : Aut X) :
     patch_query]
   congr 1
   funext v
-  dsimp only
   split <;> simp
 
 end Branch

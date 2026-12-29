@@ -2,6 +2,10 @@ import BqPeriod
 noncomputable section
 open scoped Classical BigOperators
 namespace PatternCharacters
+
+private theorem perm_act_inv {Y : Type*} (a : Equiv.Perm Y) (x : Y) :
+    a (a⁻¹ x) = x := a.apply_symm_apply x
+
 namespace RegularTree
 namespace Branch
 
@@ -49,7 +53,7 @@ theorem skip_child (a : Aut X) (v : Row X n) (u w : Row X l)
     have e : act (a^r) (v.val ++ z.val) = v.val ++ u.val := by
       rw [below_act,hr]
       change v.val ++ act f (act f⁻¹ u.val) = _
-      rw [act_inv,Equiv.Perm.apply_inv_self]
+      rw [act_inv,perm_act_inv]
     exact ⟨z,fun q => hm (q ▸ e),r,e⟩
   · exact ⟨w,h,0,by simp⟩
 
@@ -60,17 +64,17 @@ theorem shrink (T : System G K c) {u : Row X l} {b : Aut X} (hb : b ∈ K)
     {s : Finset (Row X n)} (hs : Spans a s) :
     ∃ g ∈ K, ∃ t : Finset (Row X (n+l)), Spans g t ∧
       t.card ≤ s.card * (Nat.card X ^ l - 1) := by
-  letI := Fintype.ofFinite (Row X l)
+  let := Fintype.ofFinite (Row X l)
   obtain ⟨r,hr,rc,ri⟩ := trim hs
   choose z hz he using (fun v : Row X n => return_choice u moved a v.val)
   let f := fun v => if v ∈ r then z v else (1 : Aut X)
   have hf (v) : f v ∈ K := by
     by_cases e : v ∈ r
-    · rw [show f v = z v from if_pos e]
+    · rw [show f v = z v from ite_eq_left e]
       rcases hz v with e|e <;> rw [e]
       · exact K.one_mem
       · exact hb
-    · rw [show f v = 1 from if_neg e]
+    · rw [show f v = 1 from ite_eq_right e]
       exact K.one_mem
   let g := a * layer f
   have hg : g ∈ K := K.mul_mem ha (T.patch_in Antichain.row hf)
@@ -81,9 +85,9 @@ theorem shrink (T : System G K c) {u : Row X l} {b : Aut X} (hb : b ∈ K)
   have move (v : Row X n) (hv : v ∈ r) :
       act (g^period a v.val) (v.val ++ u.val) ≠ v.val ++ u.val := by
     have e (i : ℕ) (hi : 0 < i) (li : i < period a v.val) :
-        f (atRow (a^i) v) = 1 := if_neg (ri _ hv _ hi li)
+        f (atRow (a^i) v) = 1 := ite_eq_right (ri _ hv _ hi li)
     dsimp only [g]
-    rw [twist_loop a f e,show f v = z v from if_pos hv]
+    rw [twist_loop a f e,show f v = z v from ite_eq_left hv]
     exact he v
   let p := r ×ˢ (Finset.univ.erase u)
   let t := p.image (fun q => join q.1 q.2)
@@ -101,7 +105,7 @@ theorem shrink (T : System G K c) {u : Row X l} {b : Aut X} (hb : b ∈ K)
     change act (g^(j+i)) (v.val ++ z.val) = x.val ++ y.val
     rw [pow_add,act_mul,hi,below_act,eq]
     change x.val ++ act q (act q⁻¹ y.val) = _
-    rw [act_inv,Equiv.Perm.apply_inv_self]
+    rw [act_inv,perm_act_inv]
   · have e : p.card = r.card * (Nat.card X ^ l - 1) := by
       dsimp only [p]
       rw [Finset.card_product,Finset.card_erase_of_mem (Finset.mem_univ _),
@@ -115,7 +119,7 @@ theorem cover_blocks (T : System G K c) {u : Row X l} {b : Aut X} (hb : b ∈ K)
   induction j with
   | zero =>
     rw [Nat.mul_zero,Nat.add_zero,pow_zero,mul_one]
-    letI := Fintype.ofFinite (Row X a)
+    let := Fintype.ofFinite (Row X a)
     refine ⟨1,K.one_mem,Finset.univ,fun v => ⟨v,Finset.mem_univ _,0,by simp⟩,?_⟩
     rw [Finset.card_univ,← Nat.card_eq_fintype_card,row_card]
   | succ j ih =>

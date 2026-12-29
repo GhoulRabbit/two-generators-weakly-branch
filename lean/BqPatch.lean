@@ -25,7 +25,7 @@ theorem Fits.fixes {b : I → Aut X} {a : Aut X} {t : Set I}
   by_cases q : ∃ i ∈ t, s i <+: v
   · obtain ⟨i,hi,e⟩ := q
     rw [← e.eq_of_length_le (hv.trans (len i hi)),(u.within hi).1]
-  · push_neg at q
+  · push Not at q
     exact u.2 _ q
 
 theorem full_fits {n : ℕ} {a : Aut X} (ha : a ∈ level X n) :
@@ -83,8 +83,8 @@ theorem patch_single (h : Antichain s) (i : I) (a : Aut X) :
   · intro j _ v
     dsimp only
     by_cases e : j = i
-    · rw [if_pos e,e,place_on]
-    · rw [if_neg e,place_off a ((h e).symm.below _),act_one]
+    · rw [ite_eq_left e,e,place_on]
+    · rw [ite_eq_right e,place_off a ((h e).symm.below _),act_one]
   · intro v hv
     exact place_off a (hv i (Set.mem_univ _))
 

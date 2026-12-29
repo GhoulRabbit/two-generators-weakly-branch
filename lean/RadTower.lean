@@ -31,8 +31,8 @@ theorem below {m n : ℕ} (h : m ≤ n) : T.L n ≤ T.L m :=
   (antitone_nat_of_succ_le T.step) h
 
 instance roomFinite : Finite T.Rooms := by
-  haveI := T.normal 0
-  haveI := T.finite 0
+  have := T.normal 0
+  have := T.finite 0
   let p := QuotientGroup.mk' (T.L 0)
   let m := fun i : T.Rooms => i.val.map p
   have hi (i : T.Rooms) : (m i).comap p = i.val := by
@@ -51,7 +51,7 @@ def put (x : X) (k : G) : G :=
 theorem put_spec (x : X) {k : G} (hk : k ∈ T.L 0) :
     T.root (T.put x k) = 1 ∧ T.sec (T.put x k) x = k ∧
       ∀ y, y ≠ x → T.sec (T.put x k) y = 1 := by
-  rw [put,dif_pos hk]
+  rw [put,dite_eq_left hk]
   exact (T.localize x k hk).choose_spec
 
 theorem put_mem (x : X) {n : ℕ} {k : G} (hk : k ∈ T.L n) :

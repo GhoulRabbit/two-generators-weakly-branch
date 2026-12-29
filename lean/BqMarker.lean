@@ -1,7 +1,11 @@
 import BqTilt
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 namespace PatternCharacters
+
+private theorem perm_act_inv {Y : Type*} (a : Equiv.Perm Y) (x : Y) :
+    a (a⁻¹ x) = x := a.apply_symm_apply x
+
 namespace RegularTree
 namespace Branch
 
@@ -97,7 +101,7 @@ theorem shifted_zero (f : Fin r → K) (h : Long r g z) {i j : Fin r} (e : j < i
       rintro ⟨j',ej⟩
       have x : act a (slot g z j').val = (slot g z p).val := by
         rw [ej]
-        exact Equiv.Perm.apply_inv_self (act a) _
+        exact perm_act_inv (act a) _
       exact ne (congrArg (slot g z) (one_pair h e x).1)
     change ⁅_,readSection (tilt a _) _⁆ = 1
     rw [d]

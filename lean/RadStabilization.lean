@@ -24,11 +24,11 @@ theorem stabilize [Finite X] (H : T.Rooms) :
         ∀ x, ∃ ξ : G → Torus, T.AtLevel (T.child H x) n ξ ∧
           ∀ k ∈ T.L 0, ξ k = (χ-ψ) (T.put x k) := by
   classical
-  haveI := T.normal 0
-  haveI := T.finite 0
+  have := T.normal 0
+  have := T.finite 0
   choose P fin code ext using
     fun x => finite_extension_codes (T.L 0) (T.child H x).val (T.child H x).property
-  letI (x : X) : Finite (P x) := fin x
+  let (x : X) : Finite (P x) := fin x
   let tuple : T.Inputs H → (∀ x, P x) := fun i x =>
     code x ⟨fun k => i.val.2 (T.put x k),T.child_invar H x i.property.1⟩
   obtain ⟨N,bound⟩ := finite_choices tuple (fun i => i.val.1)
@@ -74,13 +74,13 @@ theorem character_bound [Fintype X] :
     ∃ E : ℕ, 0 < E ∧ ∀ n (H : T.Rooms) χ, T.AtLevel H n χ →
       ∀ g ∈ H.val, E • χ g = 0 := by
   obtain ⟨N,generate⟩ := T.generation
-  haveI := T.normal N
-  haveI := T.finite N
+  have := T.normal N
+  have := T.finite N
   let E := (T.L N).index
   refine ⟨E,Nat.pos_of_ne_zero (Subgroup.FiniteIndex.index_ne_zero (H := T.L N)),?_⟩
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro H χ hc g hg
     by_cases h : n ≤ N
     · rw [← hc.1.pow hg E]

@@ -3,6 +3,10 @@ import BqCycles
 noncomputable section
 open scoped Classical BigOperators
 namespace PatternCharacters
+
+private theorem perm_act_inv {Y : Type*} (a : Equiv.Perm Y) (x : Y) :
+    a (a⁻¹ x) = x := a.apply_symm_apply x
+
 namespace RegularTree
 namespace Branch
 
@@ -23,7 +27,7 @@ theorem push_fixed (g z : Aut X) (q : Agreement (m+t) (g*z) (z*g))
   have f : act g (v.val ++ u) = act g v.val ++ w := by
     rw [below_act]
     dsimp only [u]
-    rw [act_inv,Equiv.Perm.apply_inv_self]
+    rw [act_inv,perm_act_inv]
   rw [act_mul,act_mul,h _ hu,f] at e
   exact e.symm
 
@@ -80,12 +84,12 @@ variable [Finite X]
 theorem loss {P Q : Sg X} (hP : P ≤ level X m) (lo : P ⊓ level X (m+t) ≤ Q)
     (qp : Q ≤ P) {s : Finset (Row X m)} {g : Aut X} (hs : Spans g s)
     (h : ∀ x ∈ P, drift g x ∈ Q) :
-    Q.relindex P ≤ (level X t).index ^ s.card := by
+    Q.relIndex P ≤ (level X t).index ^ s.card := by
   let L := level X (m+t)
-  haveI : Finite (View L Q) := Nat.finite_of_card_ne_zero (cut_fin _ _)
+  have : Finite (View L Q) := Nat.finite_of_card_ne_zero (cut_fin _ _)
   let f := fun x : View L P => (view L (H := Q) ⟨_,h _ (sample_in x)⟩,
     fun v : ↥s => (QuotientGroup.mk (readSection (sample x) v.val.val) : Aut X ⧸ level X t))
-  have b : L.relindex P ≤ Nat.card (View L Q × (↥s → Aut X ⧸ level X t)) := by
+  have b : L.relIndex P ≤ Nat.card (View L Q × (↥s → Aut X ⧸ level X t)) := by
     apply code_bound f
     intro x y e
     exact record_injective hs (hP (sample_in x)) (hP (sample_in y))
@@ -95,8 +99,8 @@ theorem loss {P Q : Sg X} (hP : P ≤ level X m) (lo : P ⊓ level X (m+t) ≤ Q
     Fintype.card_coe,view_card] at b
   have u : L ⊓ Q = L ⊓ P :=
     le_antisymm (inf_le_inf_left _ qp) (le_inf inf_le_left (by rw [inf_comm];exact lo))
-  have e := Subgroup.relindex_inf_mul_relindex L Q P
-  rw [inf_of_le_left qp,u,Subgroup.inf_relindex_right] at e
+  have e := Subgroup.relIndex_inf_mul_relIndex L Q P
+  rw [inf_of_le_left qp,u,Subgroup.inf_relIndex_right] at e
   rw [← e] at b
   exact Nat.le_of_mul_le_mul_left b (Nat.pos_of_ne_zero (cut_fin _ _))
 
@@ -104,7 +108,7 @@ theorem arm_loss {G K N : Sg X} {c : ℕ} (T : System G K c)
     (R : Kernel G N) (v : Row X n) (h : N ≤ level X n)
     (hi : N ≤ level X (n+m)) (lo : G ⊓ level X (n+(m+t)) ≤ N)
     {s : Finset (Row X m)} {g : Aut X} (hg : g ∈ K) (hs : Spans g s) :
-    (privateKernel K N v.val).relindex (project K N v h) ≤ (level X t).index ^ s.card := by
+    (privateKernel K N v.val).relIndex (project K N v h) ≤ (level X t).index ^ s.card := by
   apply loss (project_level v h hi) _ (private_le v h) hs
   · exact fun x hx => project_diff T R v h hx hg
   · exact le_trans (inf_le_inf_right _ (project_le v h)) (private_low T v lo)

@@ -79,7 +79,7 @@ theorem attain {R a : ℝ} (r : 1 ≤ R) (p : 0 ≤ a) (q : a ≤ 1) :
     min_eq_right (show R*a ≤ a+R-1 by linarith),
     max_eq_left (show a+R*(1-a)-R*(1-a) ≤ a by linarith),
     min_eq_right (show R*a ≤ a+(1-a+R*a)-1 by linarith)]
-  repeat' first | constructor | linarith
+  refine ⟨?_, ?_, ?_, ?_, ⟨?_, ?_⟩, ?_, ⟨?_, ?_⟩, ?_⟩ <;> linarith
 
 end SamplingArcs
 #print axioms SamplingArcs.endpoints

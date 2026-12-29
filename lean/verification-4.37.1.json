@@ -1,0 +1,4937 @@
+{
+  "auditImports": [
+    "ExactSupport.lean",
+    "LiftFiltration.lean",
+    "OrbitRecovery.lean",
+    "QuotientTransfer.lean",
+    "TwinProducts.lean",
+    "ClusterConnected.lean",
+    "PackedTags.lean",
+    "TaggedRead.lean",
+    "SamplingArcs.lean",
+    "WeakRegular.lean"
+  ],
+  "axiomChanges": {
+    "BranchPhase.signed_digit": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.Agreement.bracket": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.Agreement.inv": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.Agreement.mul": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.Agreement.symm": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.Agreement.trans": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.Fits.inv": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.Fits.mul": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.Key.mark_ne": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.Stable.close": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.Supports.trivial": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.Weak.Works.fixed": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.Weak.Works.inv": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.Weak.Works.mul": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.Weak.block_dup": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.Weak.block_unique": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.Weak.by_list": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.Weak.cancel_tilt": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.Weak.carry_span": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.Weak.divmod_unique": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.Weak.fuel": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.Weak.high_inj": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.Weak.hold_tilt": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.Weak.in_lap": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.Weak.low_inj": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.Weak.low_lt": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.Weak.low_ne_high": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.Weak.move_into": {
+      "new": [
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.Weak.near_bound": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.Weak.nest_agree": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.Weak.nest_tilt": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.Weak.normal_over": {
+      "new": [
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.Weak.per_bound": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.Weak.stairs_close": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.Weak.stairs_double": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.Weak.stairs_ge": {
+      "new": [
+        "propext"
+      ],
+      "old": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.Weak.stairs_mono": {
+      "new": [
+        "propext"
+      ],
+      "old": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.Weak.tail_unique": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.Weak.walk": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.action_step": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.addr_inj": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.agree_pow": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.agreement_iff": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.at_mul": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.at_one": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.covered": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.depth_control": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.drift_eq": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.eq_level": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.ext_level": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.ext_tree": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.height_plan": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.height_upper": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.high_support": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.one_tilt": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.parts": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.prefix_pass": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.query_id": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.query_idle": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.same": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.same_orbit": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.stable_self": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.tilt_chain": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.tilt_comm": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.tilt_one": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.tilt_st": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.Branch.turn_mem": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.act_inv": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.act_mul": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.act_nil": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.act_one": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PatternCharacters.RegularTree.length_preserved": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "axioms": {
+    "BranchPhase.exclude": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BranchPhase.no_overlap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BranchPhase.pair_read": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BranchPhase.remove_unit": [
+      "Quot.sound",
+      "propext"
+    ],
+    "BranchPhase.separate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BranchPhase.signed_digit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ClusterHits.connected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ClusterHits.hit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ClusterHits.inclusion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ClusterHits.repeated_exit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ClusterHits.sampled_hit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ClusterHits.test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ExactSupport.disjoint_commute": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ExactSupport.first": [
+      "propext"
+    ],
+    "ExactSupport.injective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ExactSupport.keep": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ExactSupport.normal": [
+      "propext"
+    ],
+    "ExactSupport.recovered": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiftFiltration.common_scale": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiftFiltration.lift_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiftFiltration.refine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiftFiltration.relative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OpenBranch.conj_single": [
+      "Quot.sound",
+      "propext"
+    ],
+    "OpenBranch.read_word": [
+      "Quot.sound",
+      "propext"
+    ],
+    "OpenBranch.same_action": [
+      "Quot.sound",
+      "propext"
+    ],
+    "OpenBranch.silent_tail": [
+      "propext"
+    ],
+    "OpenBranch.triangular_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PackedTags.address": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PackedTags.distinct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PackedTags.first_digit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PackedTags.inner": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PackedTags.low": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PackedTags.low_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PackedTags.outer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.AddOn.inv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.AddOn.invar": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.AddOn.one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.AddOn.pow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.AddOn.sub": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.Kills.mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.Kills.sub": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Agreement.bracket": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Agreement.inv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Agreement.mul": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Agreement.place_at": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Agreement.symm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Agreement.trans": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Antichain.inj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Antichain.local_fin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Antichain.row": [],
+    "PatternCharacters.RegularTree.Branch.Bracket.weaken": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Fits.fixes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Fits.in_group": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Fits.inv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Fits.mul": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Fits.unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Fits.within": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Kernel.closed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Kernel.comm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Kernel.detected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Kernel.fin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Kernel.views": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Key.mark_ne": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Stable.close": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Stable.derived": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Supports.sec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Supports.trivial": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.System.arm_in": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.System.closed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.System.derived_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.System.localize": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.System.mover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.System.patch_in": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.System.place_derived": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.System.read": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.System.torsion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Band.estimate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Branching.localizes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Branching.moves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Estimate.enlarge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Layout.antichain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Layout.base_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Layout.base_len": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Layout.before": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Layout.belongs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Layout.clean_at": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Layout.cross_base": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Layout.cross_stage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Layout.decode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Layout.find_cell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Layout.first": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Layout.later": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Layout.marked": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Layout.only_cell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Layout.payload_sec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Layout.previous": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Layout.read_derived": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Layout.recover_origin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Layout.same_stage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Layout.separate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Layout.shifted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Layout.shifted_power": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Layout.site_len": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Layout.test_clean": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Layout.transmit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Layout.write_filled": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Layout.writes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Obtains.site": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Obtains.univ": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Schedule.recovery": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Schedule.representatives": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Selection.anchor_len": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Selection.available": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Selection.covers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Selection.extend_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Selection.origin_cyc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Selection.origin_len": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Selection.reserve": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Selection.selected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Selection.sparse_anchor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Stops.compare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Stops.identify": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Stops.transport": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Works.fixed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Works.inv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Works.mul": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Works.sectionAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.Works.turn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.absent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.act_mod": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.action_mul": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.action_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.active": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.acts_here": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.agree_image": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.all_filtrations": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.all_images": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.allowed_card": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.allowed_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.along": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.apart_move": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.apart_part": [
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.apart_rev": [],
+    "PatternCharacters.RegularTree.Branch.Weak.apart_time": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.assembled_near": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.auxiliary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.base_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.big_power": [
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.binary_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.block_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.block_dup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.block_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.bookends": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.bound_forbidden": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.bounded_depth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.build_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.by_list": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.cancel_tilt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.capacity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.capacity_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.carry_span": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.catches": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.catches_move": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.catches_normal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.charge_nn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.check_gens": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.child_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.choose_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.chop": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.code_select": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.colors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.common_fin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.compare_slack": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.cone_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.cone_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.continuation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.control": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.cost_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.coverage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.cross_lt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.crossing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.cyclic_image": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.deep_side": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.deeper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.divides_full": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.divmod_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.drift_next": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.factor_patch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.factor_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.few_lost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.find_phase": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.finite_index_tuple": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.fits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.forbidden_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.freeze": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.fuel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.full_card": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.full_joint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.gamma_caught": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.gamma_image": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.gen_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.generators": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.greedy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.growth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.half_floor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.high_inj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.hit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.hold_tilt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.image_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.in_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.in_lap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.inside_cone": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.inv_inside": [
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.isolate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.joint_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.joint_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.keep_phase": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.lap_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.large_log": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.lead_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.leads": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.left_cosets": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.level_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.level_growth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.level_limits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.level_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.limit_gt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.list_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.local_comm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.loss_leaf": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.loss_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.low_add_delta": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.low_inj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.low_lt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.low_ne_high": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.lower_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.lower_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.lower_map": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.lower_stable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.lower_sub": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.lower_table": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.map_less": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.mark_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.mass_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.monotone_agree": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.move_into": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.move_local": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.move_prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.mover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.multiple": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.near_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.nest_agree": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.nest_cons": [],
+    "PatternCharacters.RegularTree.Branch.Weak.nest_derived": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.nest_map": [
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.nest_missing": [
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.nest_nil": [],
+    "PatternCharacters.RegularTree.Branch.Weak.nest_one": [
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.nest_patch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.nest_snoc": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.nest_tilt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.nested_in": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.next_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.nonzero_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.normal_generation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.normal_over": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.normalize": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.offset_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.offset_inj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.one_block": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.one_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.only_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.open_closure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.optimal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.orbit_inj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.patch_bracket": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.patch_off_live": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.patch_turn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.per_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.phase_lt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.placed_deep": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.plain_place": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.prefix_agree": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.pressure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.project_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.project_patch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.prolong": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.proper_growth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.read_digit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.read_label": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.read_shallow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.read_shift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.read_table": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.refine_cycles": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.regular": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.regular_branch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.relative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.rep_len": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.resolves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.rewriteWord": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.rigid_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.rigid_map": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.rigid_turn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.roll_back": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.same_view": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.self_kernel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.sep": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.settle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.short_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.short_stop": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.shorter": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.single_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.size_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.size_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.size_restricted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.size_uniform": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.slack_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.slots_two": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.small_cycles": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.small_list": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.small_log": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.span_sep": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.sparse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.split_leaves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.split_level": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.spread_in": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.spread_period": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.spread_power": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.stairs_close": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.stairs_double": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.stairs_far": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.stairs_ge": [
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.stairs_min": [],
+    "PatternCharacters.RegularTree.Branch.Weak.stairs_mono": [
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.stale": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.step_walk": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.stopped": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.suffix_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.sweep_in": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.tail_low": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.tail_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.thick_above": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.thick_fin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.thick_low": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.thick_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.thick_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.thick_sub": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.transport_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.trivial_bracket": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.true_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.two_generators": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.unblocked": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.upper_table": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.view_image": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.walk": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.walk_fixed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.walk_right": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.where_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.where_shift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.whole_view": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.widened_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.width_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.word_inv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.word_loop": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.word_mul": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.Weak.word_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.action_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.addr_bound": [],
+    "PatternCharacters.RegularTree.Branch.addr_inj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.addr_small": [],
+    "PatternCharacters.RegularTree.Branch.agree_pow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.agreement_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.all_levels": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.apart.below": [
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.apart.extend": [
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.apart.symm": [],
+    "PatternCharacters.RegularTree.Branch.apart_row": [],
+    "PatternCharacters.RegularTree.Branch.arbitrary_period": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.arm_equal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.arm_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.arm_loss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.arm_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.arm_stable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.assembly": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.at_full": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.at_mul": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.at_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.at_single": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.base_unit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.below_act": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.bits_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.bits_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.bits_pow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.bits_times": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.block_big": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.cap_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.cap_upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.capacity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.carry": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.code_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.coeff_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.comm_level": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.comm_span": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.commuting_gen": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.compress": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.conductor_invariant": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.conductor_turn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.convert_rate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.count_full": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.cover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.cover_blocks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.covered": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.cut_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.cut_fin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.cut_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.cycle_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.cycle_small": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.cylinder_error": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.decode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.decode_span": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.density": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.depth_control": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.depth_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.depth_query": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.der_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.derived_closed_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.derived_inside": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.derived_span": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.diag_action": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.diag_agree": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.digit_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.disjoint_commute": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.doubles": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.down_join": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.down_onto": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.drift_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.eq_level": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.exp_mod": [
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.ext_level": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.ext_tree": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.extended_assembly": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.extension": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.factor_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.factor_range": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.fin_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.finite_of_over": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.finite_sub": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.fixed_by_span": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.fixed_from_samples": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.from_quotients": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.full_fits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.height_plan": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.height_upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.high_card": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.high_support": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.hit_query": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.home": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.hull_hull": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.hull_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.hull_place": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.index_below": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.index_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.index_cut": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.index_growth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.install_conducts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.install_in": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.install_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.installed_local": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.into_hull": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.join_inj": [
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.large_level": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.last_inj": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.layer_at": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.layer_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.layer_in": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.layer_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.layer_on": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.leaf_card": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.leaf_inj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.letters_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.level_add": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.level_iff_row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.level_in": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.log_ratio_limit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.long_distinct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.loss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.low_contains": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.lower_code": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.lower_growth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.make_digits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.marker_hit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.marker_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.marker_off": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.marker_read": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.marker_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.mass_ge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.mass_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.move_small": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.moved_all": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.moved_commutator": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.moved_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.one_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.one_tilt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.open_kernel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.orbit_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.parent_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.parent_join": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.parts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.patch_at": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.patch_finite": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.patch_fit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.patch_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.patch_on": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.patch_query": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.patch_single": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.patched": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.path_add": [
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.path_len": [
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.path_next": [
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.period_dvd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.period_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.period_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.place_append": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.place_commutator": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.place_conj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.place_injective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.place_inv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.place_level": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.place_mul": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.place_nil": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.place_off": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.place_on": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.place_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.place_pow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.place_sec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.place_st": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.place_turn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.prefix_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.prefix_pass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.preserves_prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.private_card": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.private_inequality": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.private_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.private_low": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.private_packing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.project_comm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.project_diff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.project_fin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.project_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.project_level": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.project_lo": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.push_fixed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.putAt_apply": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.query_deeper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.query_id": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.query_idle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.query_inside": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.query_shallow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.question_five": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.rate_choice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.rate_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.real_base": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.realize": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.record_injective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.relative_error": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.restricted_code": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.retrieve": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.retrieve_all": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.return_choice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.returns": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.revives": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.route_first": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.route_len": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.route_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.routes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.row_card": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.row_place": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.row_query": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.same": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.same_orbit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.same_orbit_power": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.sample_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.sample_in": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.sample_view": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.sandwich": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.sec_append": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.section_comm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.section_inv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.shifted_hit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.shifted_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.shrink": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.signal_in": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.single_signal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.size_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.size_upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.sketch_on": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.skip_child": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.slope_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.slots": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.small_list": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.split": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.spread": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.squeeze_counts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.stable_depth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.stable_self": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.subset_apart": [],
+    "PatternCharacters.RegularTree.Branch.take_logs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.tick_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.tick_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.tick_inject": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.tick_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.tick_pos": [
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.tick_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.tick_twice": [
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.tilt_chain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.tilt_comm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.tilt_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.tilt_st": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.toggle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.transport": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.trim": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.turn_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.turn_place": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.turn_section": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.turn_snapshot": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.twist_loop": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.twist_move": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.uniform_dimension": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.upper_code": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.upper_growth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.view_card": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.Branch.view_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.act_inv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.act_mul": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.act_nil": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.act_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.boxCancel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.box_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.box_root": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.box_sec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.cons": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.cons_action": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.edge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.finite_level_words": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.finite_type_power": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.first": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.length_preserved": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.level_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.level_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.read_inv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.read_mul": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.read_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.section_mul": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.section_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.RegularTree.unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.Tower.arrow_base": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.Tower.arrow_depth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.Tower.arrow_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.Tower.arrow_mul": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.Tower.arrow_other": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.Tower.assembled": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.Tower.base_const": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.Tower.below": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.Tower.bridge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.Tower.character_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.Tower.child_invar": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.Tower.generation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.Tower.loop_comp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.Tower.loop_fixed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.Tower.lower_outer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.Tower.put_conj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.Tower.put_in": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.Tower.put_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.Tower.put_mul": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.Tower.put_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.Tower.rep_map": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.Tower.rep_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.Tower.sec_inv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.Tower.stabilize": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.Tower.transfer_add": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.Tower.transfer_depth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.Tower.transfer_put": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.Tower.uniform_powers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.averaged": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.cocycle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.corr_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.defect": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.factor_mem": [
+      "propext"
+    ],
+    "PatternCharacters.finite_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.finite_choices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.finite_codes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.finite_extension_codes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.finite_killed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.patch_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.patch_on": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternCharacters.residue_mem": [
+      "propext"
+    ],
+    "PatternCharacters.short_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "QuotientTransfer.complementary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "QuotientTransfer.index_loss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "QuotientTransfer.product_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SamplingArcs.attain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SamplingArcs.endpoints": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SamplingArcs.extremes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SamplingArcs.high_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SamplingArcs.holes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SamplingArcs.low_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TrackCounts.all_prefixes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TrackCounts.bounded_sampling": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TrackCounts.lift_error": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TrackCounts.ratio_change": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TrackCounts.refine_between": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TrackCounts.round": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TrackCounts.stable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TrackCounts.transfer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwinProducts.interchange": [],
+    "TwinProducts.matched": [
+      "Quot.sound",
+      "propext"
+    ],
+    "TwinProducts.normal_generator": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwinProducts.span_commutes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwinProducts.two_blocks": [
+      "propext"
+    ]
+  },
+  "compilerOptions": [
+    "-j",
+    "1"
+  ],
+  "formalizationTag": "lean-v4.37.1",
+  "format": 1,
+  "lean": "6be762c4573d467cf3159beda61a8e74cc269a36",
+  "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "method": "Direct compilation and named axiom queries. The original version-specific wrapper was not run.",
+  "modules": [
+    {
+      "exit": 0,
+      "localImports": [],
+      "path": "ClusterHits.lean",
+      "sha256": "5218f92dc770518a9f0b2642c5ff63641ec83d69e81d6c103cd8d09ecc3b1fa1",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [],
+      "path": "ExactSupport.lean",
+      "sha256": "cf20ca6f96182c01c3bfd27c5f7000ed6640af4bcd30cb8414af7044179f0944",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [],
+      "path": "LiftFiltration.lean",
+      "sha256": "07e3859e9a8c2bba11516e826f43e4a7af6850108ba33914dcd3a1347361db76",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [],
+      "path": "OrbitRecovery.lean",
+      "sha256": "287c23f9896ce71567a990b535799065df79ce9c68958512a10b478333b62008",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [],
+      "path": "PhaseSeparation.lean",
+      "sha256": "306514261573b91b2602b3022431848451e2131866f39ce13e484e84f4223a36",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [],
+      "path": "QuotientTransfer.lean",
+      "sha256": "809a4563544ea1292ff37b73346d154a0a7f9b0542199ac17a2585a6c7e2019a",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [],
+      "path": "RadDefect.lean",
+      "sha256": "33b37b1f52e8d5b4d57b37f358321c7dc558783ecd21ec6f03e45ba75b2f0851",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [],
+      "path": "TrackCounts.lean",
+      "sha256": "a93edfb170065857826007a6a9cde99fa08f213a609354d4d18a5ac4c8404ab0",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [],
+      "path": "TwinProducts.lean",
+      "sha256": "237345bda8c601c316f791131195bcc60da80cce1527daba60248bec2a31fb5c",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "ClusterHits.lean"
+      ],
+      "path": "ClusterConnected.lean",
+      "sha256": "457b6332f2f237167bcf77555d2d3b027d960ae99107aee6700fcb1900f912f4",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "PhaseSeparation.lean"
+      ],
+      "path": "PackedTags.lean",
+      "sha256": "2c5ba1616b0a096f6fe4300e32c088454fc9bc6250d8c689bd6a9ecc74e715bd",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "PhaseSeparation.lean"
+      ],
+      "path": "TaggedRead.lean",
+      "sha256": "891a46414635fbe43bc406a6ec85cbfcf22ec240574452f7250846710ba6b7a7",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "RadDefect.lean"
+      ],
+      "path": "RadSubgroup.lean",
+      "sha256": "2ed58d8b9631050e8aa0337adf444b0422acc8b4f4b992e1df47214c19eaac00",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "TrackCounts.lean"
+      ],
+      "path": "SamplingArcs.lean",
+      "sha256": "12adf5a1414f48e26fe9d25250d9bc3cd81469730a5a593d6106fc8bf4ac76c0",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "RadSubgroup.lean"
+      ],
+      "path": "RadTower.lean",
+      "sha256": "f572353ed2dc5b99275cc957f5a7734e8b6e0208a2cab19029b4fe79fcdca5c2",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "RadTower.lean"
+      ],
+      "path": "RadArrows.lean",
+      "sha256": "499a99bd570bf66aeb17698a2b11a06194bbc02c06f3bbf0283467e54d03a992",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "RadArrows.lean"
+      ],
+      "path": "RadOrbit.lean",
+      "sha256": "034c153185bad01c5b215ee9c7582bfe6db6b2ffa8c294002488ce1caf85db69",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "RadOrbit.lean"
+      ],
+      "path": "RadStabilization.lean",
+      "sha256": "141a1013a85bbd0d3a14b22e5f170c2e6b5a192e4ee596e552cc12d3c298e8ea",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "RadStabilization.lean"
+      ],
+      "path": "RadPower.lean",
+      "sha256": "e3334ba810a7d0f2aec1286230fedc19b9e5cf4ab4acd67f92ab95b3019f91a5",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "RadPower.lean"
+      ],
+      "path": "RadTree.lean",
+      "sha256": "009b3f5c92822b6d41b60422183cbbd68a0feab5e05a1dd6e753da883f4e2a52",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "RadTree.lean"
+      ],
+      "path": "RadSupport.lean",
+      "sha256": "3326c39c69766ce9d1a065e76de62224685c0c816435b1f8c6454453f8d69250",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "RadSupport.lean"
+      ],
+      "path": "RadPattern.lean",
+      "sha256": "61f7422dd5255837b666f1743e8f0acf365f5df7147189f38e0efcbb0f03f1c0",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "RadPattern.lean"
+      ],
+      "path": "BqWord.lean",
+      "sha256": "b48276cb37f7a130389a0d6298a129ba0894e110f2b18da0da81f2e551214850",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "BqWord.lean"
+      ],
+      "path": "BqCopy.lean",
+      "sha256": "4297db89cc58650800835b5765bb4eee35dd51f5120b3497ae87c7e0df306ddf",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "BqCopy.lean"
+      ],
+      "path": "BqSystem.lean",
+      "sha256": "cddde6ee29f6f66bf419cc8a220be5f49062749030fb80c909eab645300865f3",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "BqSystem.lean"
+      ],
+      "path": "BqGlue.lean",
+      "sha256": "0cc4df327b9528d5692c46fb62f7ac9f9b37a816b69bb4ab061411437c4e3267",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "BqSystem.lean"
+      ],
+      "path": "BqOpen.lean",
+      "sha256": "4254dd7acfdd0c63249c0e3c6fa28f34fe638599de76edba3c1e16b2829ab24e",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "BqGlue.lean"
+      ],
+      "path": "BqPatch.lean",
+      "sha256": "38a21fd9ac8fa28d4dd6b9df7157f74bace1fbe02c6a4ffdd58d27ff3d2ede59",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "BqPatch.lean"
+      ],
+      "path": "BqKernel.lean",
+      "sha256": "c39198db64847b49d780e2efaa225fb7b2ebfba6d4189a4c7c035196162c4c1c",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "BqKernel.lean"
+      ],
+      "path": "BqPeriod.lean",
+      "sha256": "11cea79b8cb906d3cbb7e5c000446e4fbbaea0189aafb0467000c5b9910402c7",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "BqKernel.lean"
+      ],
+      "path": "BqView.lean",
+      "sha256": "36f68e8cda0da81579f4240fd49172bacc25b4fc180adf1c4c0301669ded1f6e",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "BqPeriod.lean"
+      ],
+      "path": "BqCycles.lean",
+      "sha256": "ebec1c711357a4b429a2b388da09fa2f6a3d43a1d7c76bb5515f651cef634ec4",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "BqPeriod.lean"
+      ],
+      "path": "BqOrbits.lean",
+      "sha256": "0fea9e52bfd108e9c8173c58df2e948e61098c82c9c321fbecf7ea622073e35b",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "BqView.lean"
+      ],
+      "path": "BqProjection.lean",
+      "sha256": "e9e1011bce0643c962042b7506d0a5ae832b29ce1ac0420e3c49ef2faacc47b5",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "BqCycles.lean"
+      ],
+      "path": "BqLong.lean",
+      "sha256": "6a3a54da7dc10e1e8ba94273d8e897a8f433c200f22098ba42c1686b3bf6fdff",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "BqCycles.lean",
+        "BqProjection.lean"
+      ],
+      "path": "BqRecord.lean",
+      "sha256": "1f8af9782e42f3d4c7b88ebfc07baf1b3a5a16faf8b96af61ae0c934f5195481",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "BqLong.lean"
+      ],
+      "path": "BqTilt.lean",
+      "sha256": "c30097149174e10a974ab1c8e85165315918c5e6b87add15bb6c950c1ba9e08d",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "BqLong.lean"
+      ],
+      "path": "WeakPhases.lean",
+      "sha256": "d3d183acac5c1303bafe8ef9f4632f61aeece7a79d21c450418a0c4651ea06f4",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "BqRecord.lean"
+      ],
+      "path": "BqPacking.lean",
+      "sha256": "3413d3127e42a45455b431f62745c0551dd606501db98a1717dfbb84275acfcb",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "BqTilt.lean"
+      ],
+      "path": "BqMarker.lean",
+      "sha256": "bb1a4d6f5feca8ef5f5c4940020c6bad380de5bad459cfbcaba81e617ae4b7f6",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "BqTilt.lean",
+        "WeakPhases.lean"
+      ],
+      "path": "WeakReadout.lean",
+      "sha256": "9f9f8eb8fb7d56343e418ca44a594083357d3bedbdc9f6a7d077c98612f94e71",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "BqOpen.lean",
+        "BqPacking.lean"
+      ],
+      "path": "BqScale.lean",
+      "sha256": "54ed8a679b4cd44ed085ecb8c3f92bf6a01065be1ebb69691bed5c1659210923",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "BqMarker.lean"
+      ],
+      "path": "BqDepth.lean",
+      "sha256": "525b992cd779f0786cf7c2e8c8b23c08644b65cbfb82c5d273ee8b440bca2cc4",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WeakReadout.lean"
+      ],
+      "path": "WeakTables.lean",
+      "sha256": "e176a775a1f2e0acd8d0dca50df8b9ab6b45c202698922e8f2e506ace8a71aef",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "BqScale.lean"
+      ],
+      "path": "BqCapacity.lean",
+      "sha256": "0476e9fe3eb41e16a4ad910d208ae349917e1a9e1e429080bd869d17bf21f7c4",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "BqDepth.lean"
+      ],
+      "path": "BqDecoder.lean",
+      "sha256": "c878864611e718b1f000c190f8fde144fd98f4aab82bd44956c499abbae0537c",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "BqScale.lean",
+        "WeakPhases.lean",
+        "WeakReadout.lean",
+        "WeakTables.lean"
+      ],
+      "path": "WeakConstruction.lean",
+      "sha256": "1ba8acba7b09fad33780136fcb34775657f4ed0d2cb567e33c3cc38215dfbb8b",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "BqDecoder.lean",
+        "BqOpen.lean"
+      ],
+      "path": "BqNormal.lean",
+      "sha256": "2e8e6210f3625bc13c82bf31f71d9a724ad4f6ed6b53358f6e06b61af73eda7b",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "BqCapacity.lean",
+        "BqNormal.lean",
+        "BqOrbits.lean"
+      ],
+      "path": "BqSpread.lean",
+      "sha256": "8b0af27b4d66cc0e0b51a785f9a44ab1f2b80ad7d23f84347d6e2edc1fdc1e4f",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "BqSpread.lean"
+      ],
+      "path": "BqCompress.lean",
+      "sha256": "76dacad814b54c5b14908d732fb2513e952379c63553cd4e946415d57cc2ad86",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "BqCompress.lean"
+      ],
+      "path": "BqDigits.lean",
+      "sha256": "933f31a6cb7672490802a20a24177101e952949895b3aa3cdc0510207e17d323",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "BqDigits.lean"
+      ],
+      "path": "BqCodes.lean",
+      "sha256": "8f259cfd6204a591f3076cabc23b633b1aadaddb1f063dc072e5bb1384819277",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "BqCodes.lean"
+      ],
+      "path": "BqCylinders.lean",
+      "sha256": "737d2ad0012d110fbbb2a541b06c793f255e82b322ec0ed5e8249cb7aec0ae1f",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "BqCylinders.lean"
+      ],
+      "path": "BqLogs.lean",
+      "sha256": "858aaaa68b0b5799e6b975e87172a80321ec00d85e8d2f401dd304559706635c",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "BqLogs.lean"
+      ],
+      "path": "BqRate.lean",
+      "sha256": "f60c4ddcd287356f9de8d12773257ba5549b0f69d2bc893d58bd642763d6792a",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "BqRate.lean"
+      ],
+      "path": "BqRelative.lean",
+      "sha256": "f047e07579072cd7381f6620b8c299c13de3350cdb0d0f1f0864a7a8964fa28f",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "BqRate.lean",
+        "WeakConstruction.lean"
+      ],
+      "path": "WeakSections.lean",
+      "sha256": "15e49e4c4ea8f6faea883defe64933b9f8056595b645755752461111209d0acb",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "BqRelative.lean"
+      ],
+      "path": "BqPower.lean",
+      "sha256": "7d648a6cac324e4d74814bc36da0323eb048366c5a2d41ed4e9e83590df5534c",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WeakConstruction.lean",
+        "WeakSections.lean"
+      ],
+      "path": "WeakDensity.lean",
+      "sha256": "92a9c76c84a6cd08a566175f6a7c1a4af6c492417b18b6c02e2bb5b125695fc0",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "BqPower.lean"
+      ],
+      "path": "BqAllKernels.lean",
+      "sha256": "8a668b9aa88d356a8875e0ef43853ea5e9ece14a43d0fed1915e3b8f1de5603a",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WeakConstruction.lean",
+        "WeakDensity.lean"
+      ],
+      "path": "WeakSchedule.lean",
+      "sha256": "f2a6df5cd52555b5dc5c5ea1f2b37d011abec9014e714f2c3eb30f64c2de420d",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "BqAllKernels.lean"
+      ],
+      "path": "BqLimits.lean",
+      "sha256": "c54800dff06e9f9b7a356868ae56f0c1bae6ae33d86a733b9030041ae84ea19d",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "BqLimits.lean",
+        "WeakDensity.lean",
+        "WeakSchedule.lean"
+      ],
+      "path": "WeakUniform.lean",
+      "sha256": "6578b6bc720272540b26aec3cd3af764d5ea67ea4378baf316e005c57bccd404",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WeakUniform.lean"
+      ],
+      "path": "WeakDimension.lean",
+      "sha256": "710046fdb72535a6c085c6f823c3ddb2e4fc8d63380c736915235a167f57fec8",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WeakDimension.lean"
+      ],
+      "path": "WeakOptimal.lean",
+      "sha256": "7b3a9630903dcec772d1bd2f8db61765172aad89aef5477376a0fead3286cbb9",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "WeakDimension.lean",
+        "WeakOptimal.lean"
+      ],
+      "path": "WeakRegular.lean",
+      "sha256": "48cf246197ad381a76568162c1747cd99e19863f0e4462913a460c8e26595540",
+      "warnings": 0
+    }
+  ],
+  "packages": {
+    "Cli": "34f029c3662d55f9d83b8231c636030769aaa555",
+    "LeanSearchClient": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+    "Qq": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+    "aesop": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+    "batteries": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+    "importGraph": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+    "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "plausible": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+    "proofwidgets": "b73b2425e20b658d63cd5ae2ed30be6348834470"
+  },
+  "paperVersion": "4.0",
+  "previousCommit": "c822e80bde9069d82335837124c11a2e2b097a10",
+  "priorAxiomCount": 722,
+  "scope": "Compilation of the listed Lean sources. See README.md for the scope of the proofs.",
+  "sourceFiles": 66,
+  "warningCount": 0
+}

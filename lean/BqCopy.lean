@@ -1,6 +1,6 @@
 import BqWord
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 namespace PatternCharacters
 namespace RegularTree
 namespace Branch
@@ -25,7 +25,7 @@ theorem place_append (v w : List X) (a : Aut X) :
   | nil => rfl
   | cons x v ih =>
     rw [List.cons_append,place,cons,box_root,Equiv.Perm.one_apply,box_sec]
-    rw [inside,if_pos rfl,ih,List.cons_append]
+    rw [inside,ite_eq_left rfl,ih,List.cons_append]
 
 theorem place_off {v w : List X} (a : Aut X) (e : ¬ v <+: w) :
     act (place v a) w = w := by
@@ -41,8 +41,8 @@ theorem place_off {v w : List X} (a : Aut X) (e : ¬ v <+: w) :
         have h : ¬ v <+: w := by
           rintro ⟨z,rfl⟩
           exact e ⟨z,rfl⟩
-        rw [inside,if_pos rfl,ih h]
-      · rw [inside,if_neg h,act_one]
+        rw [inside,ite_eq_left rfl,ih h]
+      · rw [inside,ite_eq_right h,act_one]
 
 theorem place_st (v : List X) (a : Aut X) :
     place v a ∈ level X v.length := by
@@ -101,8 +101,8 @@ theorem place_conj (a : Aut X) (v : List X) (b : Aut X) :
   rw [act_mul,act_mul]
   by_cases e : v <+: w
   · obtain ⟨t,rfl⟩ := e
-    rw [place_on,below_act,below_act a v t,place_on,act_mul,act_inv,
-        Equiv.Perm.inv_apply_self,act_mul]
+    rw [place_on,below_act,below_act a v t,place_on,act_mul,act_inv]
+    simp only [Equiv.Perm.inv_def, Equiv.symm_apply_apply, act_mul]
   · rw [place_off _ e,place_off _ (mt (prefix_iff _ _ _).mp e)]
 
 /-- Two words are on distinct branches. -/

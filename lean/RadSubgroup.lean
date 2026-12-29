@@ -76,16 +76,16 @@ theorem finite_extension_codes (K H : Subgroup G) [K.Normal] [K.FiniteIndex] (h 
   let ξ := fun a : G => if ha : a ∈ H then v ⟨a,ha⟩ else 0
   refine ⟨ξ,?_,?_⟩
   · intro a ha b hb
-    simp only [ξ, dif_pos ha,dif_pos hb,dif_pos (H.mul_mem ha hb)]
+    simp only [ξ, dite_eq_left ha,dite_eq_left hb,dite_eq_left (H.mul_mem ha hb)]
     exact add ⟨a,ha⟩ ⟨b,hb⟩
   · intro a ha
-    simp only [ξ,dif_pos (h ha)]
+    simp only [ξ,dite_eq_left (h ha)]
     exact ext ⟨a,h ha⟩ ((hk _).mpr ha)
 
 theorem finite_bound {I : Type*} [Finite I] (p : I → ℕ) :
     ∃ n, ∀ i, p i ≤ n := by
   classical
-  letI := Fintype.ofFinite I
+  let := Fintype.ofFinite I
   exact ⟨Finset.univ.sup p,fun i => Finset.le_sup (f := p) (Finset.mem_univ i)⟩
 
 theorem finite_choices {I P : Type*} [Finite P] (code : I → P) (depth : I → ℕ) :

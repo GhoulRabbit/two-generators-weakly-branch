@@ -2,7 +2,9 @@
 
 Zirun Nie · Qiuzhen College, Tsinghua University · Version 4.0 · 2026-12-16 · [Version 3.0, 2026-12-16](https://github.com/GhoulRabbit/two-generators-weakly-branch/tree/8fbb2c30ba5734a63fe1831354fff93dac42379d) · [Version 2, 2026-12-13](https://github.com/GhoulRabbit/two-generators-weakly-branch/tree/b27412ae8a41937da0e43a843b07df256d3ad6ee) · [Version 1, 2026-12-13](https://github.com/GhoulRabbit/two-generators-weakly-branch/tree/6290c281d6646666b33cf09694ec848756c6c222)
 
-[Paper page](https://ghoulrabbit.github.io/two-generators-weakly-branch/) · [Full text (PDF)](paper.pdf) · [TeX source](paper.tex) · [Lean proofs](lean/) · [Verification record](lean/verification.txt)
+[Paper page](https://ghoulrabbit.github.io/two-generators-weakly-branch/) · [Full text (PDF)](paper.pdf) · [TeX source](paper.tex) · [Lean proofs](lean/) · [Verification record](lean/verification-4.37.1.json)
+
+**Lean 4.37.1.** [`lean-v4.37.1`](https://github.com/GhoulRabbit/two-generators-weakly-branch/tree/lean-v4.37.1) fixes the proof files and toolchain for this check. See [build instructions](lean/README.md) and the [Lean 4.19.0 snapshot](https://github.com/GhoulRabbit/two-generators-weakly-branch/tree/c822e80bde9069d82335837124c11a2e2b097a10). The manuscript remains at version 4.0. Its statements and the scope of the formalization are unchanged. Historical checksums and version-specific scripts apply to the original snapshot.
 
 ## Finitely generated spectra of weakly regular branch groups
 
@@ -55,7 +57,7 @@ Lean proves the original two-generator assertion and verifies selected arguments
 
 The formalization proves the uniform bounds for all finite images of levels, convergence of the logarithmic ratios for both groups, the one-generator obstruction and the regular branch corollary for all normal filtrations. It includes the construction of the two automorphisms, the estimates and the passage to an open normal branching subgroup in the regular case. The separate metric interpretation uses Barnea and Shalev. Section 7 gives the integer parameters used in the formal proof.
 
-Lean 4.19.0 rebuilt all 66 modules in an empty object directory. The verification record reports the axiom dependencies of 722 declarations. [Main file](lean/WeakDimension.lean) · [Scope and reproduction](lean/README.md)
+Lean 4.37.1 checked all 66 modules. The verification record reports the axiom dependencies of 722 declarations. [Main file](lean/WeakDimension.lean) · [Scope and reproduction](lean/README.md)
 
 The independent finite checks use Python 3 and the standard library. Run `python verify.py` at the root to test commutator recovery on unequal cycles and all 91 normal subgroups of D₈ × D₈. [Finite checks](verify.py) · [Results](verification.txt). The new checks use [orbit_examples.py](orbit_examples.py) for triangular lifts and [verify_blocks.py](verify_blocks.py) for shifts and finite digit tails. [Orbit results](orbit_examples.txt) · [Block results](block_examples.txt) · [Growth and sampling](verify_growth.py) · [Results](growth_examples.txt).
 

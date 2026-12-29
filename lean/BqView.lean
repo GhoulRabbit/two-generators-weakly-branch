@@ -26,35 +26,35 @@ theorem sample_eq {u v : View N H} (e : (sample u)⁻¹ * sample v ∈ N) : u = 
 theorem sample_view (x : H) (N : Sg X) : (sample (view N x))⁻¹ * x.val ∈ N :=
   (view_eq (N := N) (x := (view N x).out) (y := x)).mp (Quotient.out_eq _)
 
-theorem view_card (N H : Sg X) : Nat.card (View N H) = N.relindex H := rfl
+theorem view_card (N H : Sg X) : Nat.card (View N H) = N.relIndex H := rfl
 
 theorem code_bound {A : Type} [Finite A] (f : View N H → A)
     (h : ∀ x y, f x = f y → (sample x)⁻¹ * sample y ∈ N) :
-    N.relindex H ≤ Nat.card A :=
+    N.relIndex H ≤ Nat.card A :=
   Nat.card_le_card_of_injective f fun _ _ e => sample_eq (h _ _ e)
 
 theorem index_bound (s t : Sg X) [hs : s.FiniteIndex] :
-    s.relindex t ≤ s.index := by
-  rw [← Subgroup.relindex_top_right]
-  exact Subgroup.relindex_le_of_le_right le_top (by rw [Subgroup.relindex_top_right];exact hs.index_ne_zero)
+    s.relIndex t ≤ s.index := by
+  rw [← Subgroup.relIndex_top_right]
+  exact Subgroup.relIndex_le_of_le_right le_top (by rw [Subgroup.relIndex_top_right];exact hs.index_ne_zero)
 
-theorem finite_sub {N H G : Sg X} (h : H ≤ G) (e : N.relindex G ≠ 0) :
-    N.relindex H ≠ 0 := fun t => e (Subgroup.relindex_eq_zero_of_le_right h t)
+theorem finite_sub {N H G : Sg X} (h : H ≤ G) (e : N.relIndex G ≠ 0) :
+    N.relIndex H ≠ 0 := fun t => e (Subgroup.relIndex_eq_zero_of_le_right h t)
 
-theorem cut_fin [Finite X] (n : ℕ) (H : Sg X) : (level X n).relindex H ≠ 0 := by
+theorem cut_fin [Finite X] (n : ℕ) (H : Sg X) : (level X n).relIndex H ≠ 0 := by
   apply finite_sub (show H ≤ ⊤ from le_top)
-  rw [Subgroup.relindex_top_right]
+  rw [Subgroup.relIndex_top_right]
   exact Subgroup.index_ne_zero_of_finite
 
 theorem finite_of_over {n : ℕ} [Finite X] (h : H ⊓ level X n ≤ N) :
-    N.relindex H ≠ 0 := by
-  have f : (H ⊓ level X n).relindex H ≠ 0 := by
-    rw [Subgroup.inf_relindex_left]
+    N.relIndex H ≠ 0 := by
+  have f : (H ⊓ level X n).relIndex H ≠ 0 := by
+    rw [Subgroup.inf_relIndex_left]
     exact cut_fin _ _
-  exact fun e => f (Subgroup.relindex_eq_zero_of_le_left h e)
+  exact fun e => f (Subgroup.relIndex_eq_zero_of_le_left h e)
 
 theorem Kernel.fin [Finite X] (R : Kernel G N) (h : H ≤ G) :
-    N.relindex H ≠ 0 := by
+    N.relIndex H ≠ 0 := by
   obtain ⟨n,hn⟩ := R.deep
   exact finite_sub h (finite_of_over hn)
 
@@ -62,12 +62,12 @@ theorem Kernel.views [Finite X] (R : Kernel G N) (h : H ≤ G) :
     Finite (View N H) := Nat.finite_of_card_ne_zero (R.fin h)
 
 theorem index_below {n : ℕ} [Finite X] (h : H ⊓ level X n ≤ N) :
-    N.relindex H ≤ (level X n).index := by
-  have f : (H ⊓ level X n).relindex H ≠ 0 := by
-    rw [Subgroup.inf_relindex_left]
+    N.relIndex H ≤ (level X n).index := by
+  have f : (H ⊓ level X n).relIndex H ≠ 0 := by
+    rw [Subgroup.inf_relIndex_left]
     exact cut_fin _ _
-  refine (Subgroup.relindex_le_of_le_left h f).trans ?_
-  rw [Subgroup.inf_relindex_left]
+  refine (Subgroup.relIndex_le_of_le_left h f).trans ?_
+  rw [Subgroup.inf_relIndex_left]
   exact index_bound _ _
 
 def arm (K : Sg X) (w : List X) : Sg X := K.map (putAt w)
@@ -87,9 +87,9 @@ theorem arm_stable (T : System G K c) {a : Aut X} (h : a ∈ G)
 
 theorem arm_le [Finite X] (T : System G K c) (R : Kernel G N)
     {n : ℕ} (v w : Row X n) :
-    N.relindex (arm K v.val) ≤ N.relindex (arm K w.val) := by
+    N.relIndex (arm K v.val) ≤ N.relIndex (arm K w.val) := by
   obtain ⟨g,hg,h⟩ := T.transitive v w
-  haveI := R.views ((T.arm_in w.val).trans T.sub)
+  have := R.views ((T.arm_in w.val).trans T.sub)
   have ok (x : View N (arm K v.val)) : g*sample x*g⁻¹ ∈ arm K w.val :=
     h ▸ arm_stable T hg v.val (sample_in x)
   apply code_bound (fun x => view N (H := arm K w.val) ⟨_,ok x⟩)
@@ -99,13 +99,13 @@ theorem arm_le [Finite X] (T : System G K c) (R : Kernel G N)
   simpa [mul_assoc] using d
 
 theorem arm_equal [Finite X] (T : System G K c) (R : Kernel G N)
-    {n : ℕ} (v w : Row X n) : N.relindex (arm K v.val) = N.relindex (arm K w.val) :=
+    {n : ℕ} (v w : Row X n) : N.relIndex (arm K v.val) = N.relIndex (arm K w.val) :=
   Nat.le_antisymm (arm_le T R v w) (arm_le T R w v)
 
-theorem index_cut {H N M : Sg X} (e : N.relindex H ≠ 0) (q : M.relindex H ≠ 0) :
-    N.relindex H ≤ N.relindex (M ⊓ H) * M.relindex H := by
-  rw [Subgroup.relindex_inf_mul_relindex]
-  exact Subgroup.relindex_le_of_le_left inf_le_left (Subgroup.relindex_inf_ne_zero e q)
+theorem index_cut {H N M : Sg X} (e : N.relIndex H ≠ 0) (q : M.relIndex H ≠ 0) :
+    N.relIndex H ≤ N.relIndex (M ⊓ H) * M.relIndex H := by
+  rw [Subgroup.relIndex_inf_mul_relIndex]
+  exact Subgroup.relIndex_le_of_le_left inf_le_left (Subgroup.relIndex_inf_ne_zero e q)
 
 end Branch
 end RegularTree

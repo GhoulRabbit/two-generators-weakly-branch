@@ -6,6 +6,7 @@ import Mathlib.GroupTheory.Subgroup.Centralizer
 
 /-! Matching finite blocks and passing to a single normal generator. -/
 namespace TwinProducts
+open scoped commutatorElement
 variable {G : Type*} [Group G]
 
 theorem interchange {x y z w : G} (h : Commute y z) :

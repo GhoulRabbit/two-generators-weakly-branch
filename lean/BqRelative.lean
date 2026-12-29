@@ -1,6 +1,6 @@
 import BqRate
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 namespace PatternCharacters
 namespace RegularTree
 namespace Branch
@@ -70,7 +70,7 @@ theorem cylinder_error (T : System G K c) (R : Kernel G N) (hd : 2 ≤ Nat.card 
     (bits_nonneg f) (by positivity) (by positivity) (by positivity) low high rd
   have t' := relative_error (c := c) (t := t) hd hl ha p0
     (lower_growth T R hd hb move lk h)
-  exact ⟨le_trans (sub_le_sub_left t' _) x,y.trans (add_le_add_left t' _)⟩
+  exact ⟨le_trans (sub_le_sub_left t' _) x,y.trans (add_le_add_right t' _)⟩
 
 end Branch
 end RegularTree

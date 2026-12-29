@@ -9,6 +9,12 @@ namespace RegularTree
 variable {X : Type}
 
 
+private theorem box_apply_inv {Y : Type*} (a : Equiv.Perm Y) (x : Y) :
+    a (a⁻¹ x) = x := a.apply_symm_apply x
+
+private theorem box_inv_apply {Y : Type*} (a : Equiv.Perm Y) (x : Y) :
+    a⁻¹ (a x) = x := a.symm_apply_apply x
+
 /- Place a group element on one branch with trivial action elsewhere. -/
 open scoped Classical in
 def inside (x : X) (a : Aut X) (y : X) := if y = x then a else 1
@@ -31,7 +37,7 @@ def boxPerm (x : X) (a : Aut X) : Equiv.Perm (List X) where
   toFun := boxFun x a
   invFun := boxFun x a⁻¹
   left_inv := boxCancel x a
-  right_inv := by simpa using boxCancel x a⁻¹
+  right_inv := by intro v; simpa using boxCancel x a⁻¹ v
 
 def box (x : X) (a : Aut X) : Aut X := by
   refine ⟨boxPerm x a,rfl,?_⟩
@@ -72,7 +78,7 @@ instance level_normal (n : ℕ) : (level X n).Normal := by
   constructor
   intro a ha g v hv
   rw [act_mul,act_mul,ha _ ((length_preserved g⁻¹ v).le.trans hv),
-    act_inv,Equiv.Perm.apply_inv_self]
+    act_inv,box_apply_inv]
 
 theorem level_step (n : ℕ) (a : Aut X) :
     a ∈ level X (n+1) ↔ headAction a = 1 ∧ ∀ x, sectionAt a x ∈ level X n := by
@@ -102,8 +108,8 @@ theorem finite_level_words [Finite X] (n : ℕ) :
     exact Subtype.ext ((List.length_eq_zero_iff.mp (Nat.eq_zero_of_le_zero v.property)).trans
       (List.length_eq_zero_iff.mp (Nat.eq_zero_of_le_zero w.property)).symm)
   | succ n ih =>
-    letI := Fintype.ofFinite X
-    letI := Fintype.ofFinite {v : List X // v.length ≤ n}
+    let := Fintype.ofFinite X
+    let := Fintype.ofFinite {v : List X // v.length ≤ n}
     let f : Option (X × {v : List X // v.length ≤ n}) → {v : List X // v.length ≤ n+1}
       | .none => ⟨[],Nat.zero_le _⟩
       | .some (x,v) => ⟨x::v.val,Nat.succ_le_succ v.property⟩
@@ -114,17 +120,17 @@ theorem finite_level_words [Finite X] (n : ℕ) :
     | cons x v => exact ⟨some (x,⟨v,Nat.le_of_succ_le_succ hw⟩),rfl⟩
 
 instance level_index [Finite X] (n : ℕ) : (level X n).FiniteIndex := by
-  letI := finite_level_words (X := X) n
+  let := finite_level_words (X := X) n
   let f := fun q : Aut X ⧸ level X n => fun v : {v : List X // v.length ≤ n} =>
     (⟨act q.out v,by rw [length_preserved];exact v.property⟩ : {w : List X // w.length ≤ n})
-  haveI : Finite (Aut X ⧸ level X n) := by
+  have : Finite (Aut X ⧸ level X n) := by
     refine Finite.of_injective f ?_
     intro q r e
     have eq : QuotientGroup.mk q.out = (QuotientGroup.mk r.out : Aut X ⧸ level X n) := by
       apply QuotientGroup.eq.mpr
       intro v hv
       have h : act q.out v = act r.out v := congrArg Subtype.val (congrFun e ⟨v,hv⟩)
-      rw [act_mul,act_inv,← h,Equiv.Perm.inv_apply_self]
+      rw [act_mul,act_inv,← h,box_inv_apply]
     exact q.out_eq.symm.trans (eq.trans r.out_eq)
   exact Subgroup.finiteIndex_of_finite_quotient
 

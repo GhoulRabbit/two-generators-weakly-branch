@@ -2,7 +2,7 @@ import WeakUniform
 
 /- Growth -/
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 namespace PatternCharacters
 namespace RegularTree
 namespace Branch
@@ -12,7 +12,7 @@ namespace Weak
 variable {X : Type} [Finite X] {K G H N : Sg X} {l k n t : ℕ}
 theorem image_lower (T : Branching G K) (R : Kernel G N)
     {u : Row X l} {b : Aut X} (hb : b ∈ K) (moved : act b u.val ≠ u.val)
-    (cut : N ≤ level X (n+l)) : 2^(Nat.card X ^ n) ≤ N.relindex G := by
+    (cut : N ≤ level X (n+l)) : 2^(Nat.card X ^ n) ≤ N.relIndex G := by
   let f := fun (x : Row X n → Bool) (v : Row X n) => if x v then b else (1 : Aut X)
   have ok (x : Row X n → Bool) : layer (f x) ∈ G := by
     apply T.leq
@@ -33,7 +33,7 @@ theorem image_lower (T : Branching G K) (R : Kernel G N)
     have r := List.append_cancel_left g
     dsimp only [f] at r
     cases e₁ : x v <;> cases e₂ : y v <;> simp [e₁,e₂,moved,Ne.symm moved] at r ⊢
-  haveI := R.views (show G ≤ G from le_rfl)
+  have := R.views (show G ≤ G from le_rfl)
   have ch := Nat.card_le_card_of_injective z inj
   rw [Nat.card_fun,row_card] at ch
   simpa only [Nat.card_eq_fintype_card (α := Bool),Fintype.card_bool,view_card] using ch
@@ -59,8 +59,7 @@ omit [Finite X] in
 theorem level_ok (G : Sg X) (m : ℕ) : Kernel G (levels G m) := by
   refine ⟨inf_le_left,?_,m,le_rfl⟩
   intro x hx a ha
-  exact ⟨stable_self _ hx ha.1,Subgroup.Normal.conj_mem (inferInstance :
-    (level X m).Normal) a ha.2 x⟩
+  exact ⟨stable_self _ hx ha.1,Subgroup.Normal.conj_mem (H := level X m) a ha.2 x⟩
 
 open Filter Topology
 
@@ -82,7 +81,7 @@ end
 
 /- Comparison -/
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 namespace PatternCharacters
 namespace RegularTree
 namespace Branch
@@ -93,9 +92,9 @@ variable {X : Type} [Finite X] {K G H N : Sg X} {l k t : ℕ} {C η α : ℝ}
 
 omit [Finite X] in
 theorem nonzero_mass (e : mass N G ≠ 0) : bits 2 ≤ mass N G := by
-  have h : 2 ≤ N.relindex G := by
+  have h : 2 ≤ N.relIndex G := by
     by_contra! p
-    have y : N.relindex G = 0 ∨ N.relindex G = 1 := by omega
+    have y : N.relIndex G = 0 ∨ N.relIndex G = 1 := by omega
     apply e
     rcases y with q|q <;> simp [mass,bits,q]
   exact bits_mono (by decide) h
@@ -147,7 +146,7 @@ end
 
 /- Dimensions -/
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 namespace PatternCharacters
 namespace RegularTree
 namespace Branch
@@ -194,7 +193,7 @@ theorem regular (T : System G K c) (hd : 2 ≤ Nat.card X)
       (∀ N : Sg X, Kernel G N → Bracket N G (span f) α (C*mass N G^(1-η))) ∧
       ∀ N : ℕ → Sg X, Filtration G N →
         Strong N G (span f) α ∧ Strong N G (hull ⁅span f,span f⁆) α := by
-  haveI : Nonempty X := (Nat.card_pos_iff.mp (show 0 < Nat.card X by omega)).1
+  have : Nonempty X := (Nat.card_pos_iff.mp (show 0 < Nat.card X by omega)).1
   obtain ⟨l,u,b,hb,hm⟩ := T.mover hd
   have nz : K ≠ ⊥ := by
     intro e

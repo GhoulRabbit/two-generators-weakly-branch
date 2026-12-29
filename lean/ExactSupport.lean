@@ -5,6 +5,7 @@ import Mathlib.Algebra.Group.Subgroup.Ker
 /-! Normal subgroups obtained by reading one invariant block at a time.
     The maps act on the full groups, not on a single finite quotient. -/
 namespace ExactSupport
+open scoped commutatorElement
 universe u v w
 variable {G : Type u} [Group G] {I : Type v} {P : I → Type w} [∀ i, Group (P i)]
 variable (π : ∀ i, G →* P i) (D : Subgroup G)

@@ -3,8 +3,12 @@ import WeakSections
 
 /- Mover -/
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 namespace PatternCharacters
+
+private theorem perm_act_inv {Y : Type*} (a : Equiv.Perm Y) (x : Y) :
+    a (a⁻¹ x) = x := a.apply_symm_apply x
+
 namespace RegularTree
 namespace Branch
 namespace Weak
@@ -39,17 +43,17 @@ theorem refine_cycles (T : Copies K) {u : Row X l} {b : Aut X} (hb : b ∈ K)
     {s : Finset (Row X n)} (hs : Spans a s) :
     ∃ g ∈ K, ∃ t : Finset (Row X (n+l)), Agreement n a g ∧ Spans g t ∧
       t.card ≤ s.card * (Nat.card X ^ l - 1) := by
-  letI := Fintype.ofFinite (Row X l)
+  let := Fintype.ofFinite (Row X l)
   obtain ⟨r,hr,rc,ri⟩ := trim hs
   choose z hz he using (fun v : Row X n => return_choice u moved a v.val)
   let f := fun v => if v ∈ r then z v else (1 : Aut X)
   have hf (v) : f v ∈ K := by
     by_cases e : v ∈ r
-    · rw [show f v = z v from if_pos e]
+    · rw [show f v = z v from ite_eq_left e]
       rcases hz v with e|e <;> rw [e]
       · exact K.one_mem
       · exact hb
-    · rw [show f v = 1 from if_neg e]
+    · rw [show f v = 1 from ite_eq_right e]
       exact K.one_mem
   let g := a * layer f
   have hg : g ∈ K := K.mul_mem ha (layer_in f (fun v => T v.val (hf v)))
@@ -60,9 +64,9 @@ theorem refine_cycles (T : Copies K) {u : Row X l} {b : Aut X} (hb : b ∈ K)
   have move (v : Row X n) (hv : v ∈ r) :
       act (g^period a v.val) (v.val ++ u.val) ≠ v.val ++ u.val := by
     have e (i : ℕ) (hi : 0 < i) (li : i < period a v.val) :
-        f (atRow (a^i) v) = 1 := if_neg (ri _ hv _ hi li)
+        f (atRow (a^i) v) = 1 := ite_eq_right (ri _ hv _ hi li)
     dsimp only [g]
-    rw [twist_loop a f e,show f v = z v from if_pos hv]
+    rw [twist_loop a f e,show f v = z v from ite_eq_left hv]
     exact he v
   let p := r ×ˢ (Finset.univ.erase u)
   let t := p.image (fun q => join q.1 q.2)
@@ -80,7 +84,7 @@ theorem refine_cycles (T : Copies K) {u : Row X l} {b : Aut X} (hb : b ∈ K)
     change act (g^(j+i)) (v.val ++ z.val) = x.val ++ y.val
     rw [pow_add,act_mul,hi,below_act,eq]
     change x.val ++ act q (act q⁻¹ y.val) = _
-    rw [act_inv,Equiv.Perm.apply_inv_self]
+    rw [act_inv,perm_act_inv]
   · have e : p.card = r.card * (Nat.card X ^ l - 1) := by
       dsimp only [p]
       rw [Finset.card_product,Finset.card_erase_of_mem (Finset.mem_univ _),
@@ -119,7 +123,7 @@ end
 
 /- Converge -/
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 namespace PatternCharacters
 namespace RegularTree
 namespace Branch
@@ -172,7 +176,7 @@ theorem carry_span {a b : Aut X} {s : Finset (Row X n)} (e : Agreement n a b)
 theorem prolong {a : Aut X} {s : Finset (Row X n)} (z : Spans a s)
     (t : ℕ) :
     ∃ p : Finset (Row X (n+t)), Spans a p ∧ p.card ≤ s.card * Nat.card X ^ t := by
-  letI := Fintype.ofFinite (Row X t)
+  let := Fintype.ofFinite (Row X t)
   let p := (s ×ˢ (Finset.univ : Finset (Row X t))).image (fun q => join q.1 q.2)
   refine ⟨p,?_,Finset.card_image_le.trans ?_⟩
   · intro v
@@ -185,7 +189,7 @@ theorem prolong {a : Aut X} {s : Finset (Row X n)} (z : Spans a s)
     change act (a^i) (w.val ++ u.val) = x.val ++ y.val
     rw [below_act,e]
     change x.val ++ act b (act b⁻¹ y.val) = _
-    rw [act_inv,Equiv.Perm.apply_inv_self]
+    rw [act_inv,perm_act_inv]
   · rw [Finset.card_product,Finset.card_univ,← Nat.card_eq_fintype_card,row_card]
 
 def Fast (a : Aut X) (l : ℕ) : Prop :=
@@ -219,7 +223,7 @@ end
 
 /- Suffix -/
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 namespace PatternCharacters
 namespace RegularTree
 namespace Branch
@@ -304,7 +308,7 @@ end
 
 /- Decay -/
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 namespace PatternCharacters
 namespace RegularTree
 namespace Branch
@@ -365,7 +369,7 @@ theorem few_lost (hd : 2 ≤ Nat.card X) (hl : 0 < l) (e : Step (Nat.card X) l c
     · rw [← digit_sum b u]
       apply Finset.sum_le_sum
       intro j hj
-      rw [dif_pos (Finset.mem_range.mp hj)]
+      rw [dite_eq_left (Finset.mem_range.mp hj)]
     · exact_mod_cast p
 
 end Weak
@@ -376,7 +380,7 @@ end
 
 /- Cover -/
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 namespace PatternCharacters
 namespace RegularTree
 namespace Branch
@@ -394,7 +398,7 @@ theorem split_leaves (k : Key X d) (b : Digits d) (u : q ≤ n) (T : ℕ) :
   have h := Set.ncard_union_le (LongLeaves k b a u T) (Lost k b a u T)
   have p : LongLeaves k b a u T ∪ Lost k b a u T = Set.range (leaf k b u) := by
     ext x
-    simp only [LongLeaves,Lost,Set.mem_union,Set.mem_diff,Set.mem_inter_iff]
+    simp only [LongLeaves,Lost,Set.mem_union,Set.mem_sdiff,Set.mem_inter_iff]
     tauto
   rw [p,e,e,e] at h
   exact h
@@ -438,7 +442,7 @@ end
 
 /- Pair -/
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 namespace PatternCharacters
 namespace RegularTree
 namespace Branch
@@ -473,7 +477,7 @@ theorem pair (hd : 2 ≤ Nat.card X) (hl : 0 < l) (e : Step (Nat.card X) l c)
     (keys : ∀ i, Nat.card X ^ B.n i ≤ B.D i ^ r)
     {α : ℝ} (ha : 0 ≤ α) (hb : α ≤ 1) :
     ∃ f : Fin 2 → Aut X, span f ≤ G ∧ ∀ i, Band G (span f) α r (q i) (B.last i) := by
-  letI := Fintype.ofFinite X
+  let := Fintype.ofFinite X
   let k : Key X (Nat.card X) :=
     ⟨Fintype.equivOfCardEq (by rw [Fintype.card_fin,Nat.card_eq_fintype_card]),by omega⟩
   obtain ⟨b,hb'⟩ := make_digits hd ha hb

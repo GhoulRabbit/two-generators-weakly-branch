@@ -2,6 +2,10 @@ import BqCopy
 noncomputable section
 open scoped Classical BigOperators
 namespace PatternCharacters
+
+private theorem perm_act_inv {Y : Type*} (a : Equiv.Perm Y) (x : Y) :
+    a (a⁻¹ x) = x := a.apply_symm_apply x
+
 namespace RegularTree
 namespace Branch
 
@@ -48,7 +52,7 @@ theorem Agreement.inv {n : ℕ} {a b : Aut X}
   apply ext_level
   intro w hw
   rw [act_inv,Equiv.Perm.inv_eq_iff_eq,eq_level u _ ((length_preserved b⁻¹ w).le.trans hw),
-    act_inv,Equiv.Perm.apply_inv_self]
+    act_inv,perm_act_inv]
 
 theorem Agreement.symm {n : ℕ} {a b : Aut X}
     (u : Agreement n a b) : Agreement n b a :=
@@ -148,9 +152,9 @@ def System.tower [Finite X] (T : System G K c) : Tower G X where
   peel n a := level_step (c+n) a.val
   localize x k hk := by
     refine ⟨⟨box x k.val,T.sub (T.branch x (T.deep ⟨k.property,hk⟩))⟩,box_root _ _,?_,?_⟩
-    · exact Subtype.ext ((box_sec x k.val x).trans (if_pos rfl))
+    · exact Subtype.ext ((box_sec x k.val x).trans (ite_eq_left rfl))
     · intro y e
-      exact Subtype.ext ((box_sec x k.val y).trans (if_neg e))
+      exact Subtype.ext ((box_sec x k.val y).trans (ite_eq_right e))
 
 /-- Reuse the finite-character obstruction theorem from the companion
     stabilizer proof. This works before imposing finite generation. -/

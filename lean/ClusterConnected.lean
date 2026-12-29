@@ -11,7 +11,7 @@ theorem repeated_exit {P : ℕ → Prop} (yes : ∃ᶠ n in atTop, P n)
   obtain ⟨b,hb,hpb⟩ := frequently_atTop.mp no a
   by_contra h
   apply hpb
-  refine Nat.le_induction (P:=fun j _ => P j) hpa ?_ b hb
+  refine Nat.le_induction (motive:=fun j _ => P j) hpa ?_ b hb
   intro n hn hp
   by_contra hn'
   exact h ⟨n, ha.trans hn, hp, hn'⟩
@@ -20,7 +20,7 @@ variable {Y : Type*} [MetricSpace Y] [CompactSpace Y]
 
 theorem connected {f : ℕ → Y} (vanish : Tendsto (fun n => dist (f (n+1)) (f n)) atTop (𝓝 0)) :
     IsConnected {y | MapClusterPt y atTop f} := by
-  have c : IsClosed {y | MapClusterPt y atTop f} := isClosed_setOf_clusterPt
+  have c : IsClosed {y | MapClusterPt y atTop f} := isClosed_setOfPred_clusterPt
   constructor
   · obtain ⟨x,_,s,hs,hx⟩ := isCompact_univ.tendsto_subseq (x:=f) (fun _ => Set.mem_univ _)
     exact ⟨x,MapClusterPt.of_comp hs.tendsto_atTop hx.mapClusterPt⟩

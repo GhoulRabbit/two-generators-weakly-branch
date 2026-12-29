@@ -1,6 +1,6 @@
 import BqView
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 namespace PatternCharacters
 namespace RegularTree
 namespace Branch
@@ -22,8 +22,8 @@ def project (K N : Sg X) {n : ℕ} (v : Row X n) (h : N ≤ level X n) : Sg X wh
     exact ⟨K.inv_mem hx,a⁻¹,N.inv_mem ha,by rw [read_inv,h (N.inv_mem ha) _ v.property.le]⟩
 
 theorem private_card (K N : Sg X) (v : List X) :
-    (privateKernel K N v).relindex K = N.relindex (arm K v) := by
-  rw [privateKernel,Subgroup.inf_relindex_left,Subgroup.relindex_comap,arm]
+    (privateKernel K N v).relIndex K = N.relIndex (arm K v) := by
+  rw [privateKernel,Subgroup.inf_relIndex_left,Subgroup.relIndex_comap,arm]
 
 theorem private_le (v : Row X n) (h : N ≤ level X n) :
     privateKernel K N v.val ≤ project K N v h := by
@@ -74,16 +74,16 @@ theorem project_diff (T : System G K c) (R : Kernel G N)
 variable [Finite X]
 
 theorem project_fin (T : System G K c) (R : Kernel G N)
-    (v : Row X n) (h : N ≤ level X n) : (project K N v h).relindex K ≠ 0 := by
+    (v : Row X n) (h : N ≤ level X n) : (project K N v h).relIndex K ≠ 0 := by
   intro e
-  have q := Subgroup.relindex_eq_zero_of_le_left (private_le v h) e
+  have q := Subgroup.relIndex_eq_zero_of_le_left (private_le v h) e
   rw [private_card] at q
   exact R.fin ((T.arm_in _).trans T.sub) q
 
 theorem project_lo {D : Sg X} (T : System G K c) (R : Kernel G N)
     (v : Row X n) (h : N ≤ level X n) (hd : D ≤ K) :
-    (privateKernel K N v.val).relindex (project K N v h) ≠ 0 ∧
-    (project K N v h).relindex D ≠ 0 := by
+    (privateKernel K N v.val).relIndex (project K N v h) ≠ 0 ∧
+    (project K N v h).relIndex D ≠ 0 := by
   refine ⟨finite_sub (project_le v h) ?_,finite_sub hd (project_fin T R v h)⟩
   rw [private_card]
   exact R.fin ((T.arm_in _).trans T.sub)

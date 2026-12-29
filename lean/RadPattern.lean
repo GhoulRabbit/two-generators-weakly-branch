@@ -71,13 +71,13 @@ theorem box_ok {P : Subgroup (Aut X)} {m : ℕ} (hm : level X (m+1) ≤ P)
     intro y
     rw [readSection,h]
     by_cases e : y = x
-    · simpa only [inside,if_pos e] using (show a.val ∈ level X m from ha)
-    · simpa only [inside,if_neg e] using (level X m).one_mem
+    · simpa only [inside,ite_eq_left e] using (show a.val ∈ level X m from ha)
+    · simpa only [inside,ite_eq_right e] using (level X m).one_mem
   | cons y v =>
     rw [readSection,h]
     by_cases e : y = x
-    · simpa only [inside,if_pos e] using a.property v
-    · simp only [inside,if_neg e,read_one]
+    · simpa only [inside,ite_eq_left e] using a.property v
+    · simp only [inside,ite_eq_right e,read_one]
       exact P.one_mem
 
 /-- The actual recursion beginning at any depth m with St(m+1) ≤ P. -/
@@ -96,9 +96,9 @@ def system [Finite X] (P : Subgroup (Aut X)) (m : ℕ) (hm : level X (m+1) ≤ P
   localize x k hk := by
     classical
     refine ⟨⟨box x k.val,box_ok hm x k hk⟩,box_root _ _,?_,?_⟩
-    · exact Subtype.ext ((box_sec x k.val x).trans (if_pos rfl))
+    · exact Subtype.ext ((box_sec x k.val x).trans (ite_eq_left rfl))
     · intro y e
-      exact Subtype.ext ((box_sec x k.val y).trans (if_neg e))
+      exact Subtype.ext ((box_sec x k.val y).trans (ite_eq_right e))
 
 theorem finite_type_power [Finite X] {P : Subgroup (Aut X)} {m : ℕ}
     (hm : level X (m+1) ≤ P) :

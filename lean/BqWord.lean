@@ -11,10 +11,10 @@ abbrev Row (X : Type) (h : ℕ) := {v : List X // v.length = h}
 
 theorem row_card [Finite X] (n : ℕ) :
     Nat.card (Row X n) = Nat.card X ^ n := by
-  letI := Fintype.ofFinite X
+  let := Fintype.ofFinite X
   change Nat.card (List.Vector X n) = _
   rw [Nat.card_congr (Equiv.vectorEquivFin X n)]
-  simp [Nat.card_eq_fintype_card, Fintype.card_fun]
+  simp [Nat.card_eq_fintype_card]
 
 instance rowFinite [Finite X] (n : ℕ) : Finite (Row X n) :=
   Finite.of_injective (Equiv.vectorEquivFin X n) (Equiv.vectorEquivFin X n).injective
@@ -71,7 +71,8 @@ theorem ext_tree {a b : Aut X} (e : ∀ v, act a v = act b v) : a = b :=
 theorem ext_level {n : ℕ} {a b : Aut X} (e : ∀ v : List X, v.length ≤ n → act a v = act b v) :
     a⁻¹ * b ∈ level X n := by
   intro v hv
-  rw [act_mul,← e v hv,act_inv,Equiv.Perm.inv_apply_self]
+  rw [act_mul,← e v hv,act_inv]
+  exact (act a).symm_apply_apply v
 
 theorem eq_level {n : ℕ} {a b : Aut X} (e : a⁻¹ * b ∈ level X n) :
     ∀ v : List X, v.length ≤ n → act a v = act b v := by

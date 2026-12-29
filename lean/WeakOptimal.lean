@@ -2,7 +2,7 @@ import WeakDimension
 
 /- Cyclic -/
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 namespace PatternCharacters
 namespace RegularTree
 namespace Branch
@@ -44,7 +44,7 @@ theorem cyclic_image (g : Aut X) (m : ℕ) :
   exact zpow_mod_orderOf a z
 
 theorem single_size (f : Fin 1 → Aut X) (h : span f ≤ G) (m : ℕ) :
-    (levels G m).relindex (span f) ≤ (Nat.card X).factorial^m := by
+    (levels G m).relIndex (span f) ≤ (Nat.card X).factorial^m := by
   let a := f 0
   have p : a ∈ span f := into_hull _ (Subgroup.subset_closure ⟨0,rfl⟩)
   let e : Fin ((Nat.card X).factorial^m) → View (levels G m) (span f) :=
@@ -84,7 +84,7 @@ end
 
 /- Minimum -/
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 namespace PatternCharacters
 namespace RegularTree
 namespace Branch

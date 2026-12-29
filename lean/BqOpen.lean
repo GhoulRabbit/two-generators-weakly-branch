@@ -1,6 +1,6 @@
 import BqSystem
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 namespace PatternCharacters
 namespace RegularTree
 namespace Branch
@@ -26,7 +26,7 @@ theorem small_list {H A : Type} [Group H] [CommGroup A] {r E : ℕ}
   | mem x hx =>
     obtain ⟨i,rfl⟩ := hx
     refine ⟨_,Eq.trans ?_ (wrap (fun j => if j = i then 1 else 0)).symm⟩
-    simp [apply_ite (fun n : ℕ => _ ^ n)]
+    simp
   | one =>
     exact ⟨_,(show p 1 = ∏ i, p (f i) ^ (0:ℕ) by simp).trans (wrap (fun _ => 0)).symm⟩
   | mul x y _ _ ih jh =>
@@ -87,7 +87,7 @@ theorem System.derived_open [Finite X] (T : System G K c) (f : Fin r → K)
     (gen : Generates f) : ∃ t, G ⊓ level X t ≤ hull ⁅K,K⁆ := by
   let D : Sg X := hull ⁅K,K⁆
   let M := D.subgroupOf K
-  haveI : M.Normal := by
+  have : M.Normal := by
     constructor
     intro a ha g
     exact (stable_self K).derived.close g.property ha
@@ -102,7 +102,7 @@ theorem System.derived_open [Finite X] (T : System G K c) (f : Fin r → K)
     change p u * p v = p v * p u
     rw [map_mul,map_mul,map_mul,map_inv,map_inv] at h
     exact eq_mul_of_mul_inv_eq (eq_of_mul_inv_eq_one h)
-  letI : CommGroup (K ⧸ M) := { (inferInstance : Group (K ⧸ M)) with mul_comm := co }
+  let : CommGroup (K ⧸ M) := { (inferInstance : Group (K ⧸ M)) with mul_comm := co }
   obtain ⟨E,hE,he⟩ := T.torsion
   have h (x : K) : p x ^ E = 1 := by
     rw [← map_pow]

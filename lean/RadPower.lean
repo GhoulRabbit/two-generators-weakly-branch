@@ -20,12 +20,12 @@ theorem uniform_powers [Finite X] :
     ∃ E : ℕ, 0 < E ∧ ∀ H : Subgroup G, T.L 0 ≤ H →
       ∀ g : H, T.NearDerived H (g ^ E) := by
   classical
-  letI := Fintype.ofFinite X
+  let := Fintype.ofFinite X
   obtain ⟨E,hE,b⟩ := T.character_bound
   refine ⟨E,hE,?_⟩
   intro H hH g n
   let J : T.Rooms := ⟨H,hH⟩
-  let p : H →* Abelianization H := Abelianization.of
+  let p : H →* Group.Abelianization H := Group.Abelianization.of
   let M := (T.L n).subgroupOf H
   let R := M.map p
   let q := (QuotientGroup.mk' R).comp p
@@ -37,7 +37,7 @@ theorem uniform_powers [Finite X] :
     let χ := fun x : G => if hx : x ∈ H then
       c (Additive.ofMul (q ⟨x,hx⟩)) else 0
     have he (a : H) : χ a = c (Additive.ofMul (q a)) := by
-      simp only [χ,dif_pos a.property]
+      simp only [χ,dite_eq_left a.property]
     have hc : T.AtLevel J n χ := by
       constructor
       · intro a ha d hd
@@ -57,7 +57,7 @@ theorem uniform_powers [Finite X] :
   have eq : q (g^E) = 1 := congrArg Additive.toMul hzero
   obtain ⟨v,hv,ev⟩ := (QuotientGroup.eq_one_iff (N := R) (p (g^E))).mp eq
   refine ⟨g^E*v⁻¹,?_,?_⟩
-  · rw [← Abelianization.ker_of,MonoidHom.mem_ker]
+  · rw [← Group.Abelianization.ker_of,MonoidHom.mem_ker]
     change p (g ^ E * v⁻¹) = 1
     rw [map_mul,map_inv,ev,mul_inv_cancel]
   · rw [show (g^E*v⁻¹)⁻¹*g^E = v by group]

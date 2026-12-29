@@ -2,7 +2,7 @@ import BqNormal
 import BqCapacity
 import BqOrbits
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 namespace PatternCharacters
 namespace RegularTree
 namespace Branch
@@ -79,7 +79,7 @@ theorem diag_agree (h : Antichain s) {a b : Aut X} (e : Agreement n a b) :
     change act (patch h (fun _ => a)) _ = act (patch h (fun _ => b)) _
     rw [patch_on,patch_on]
     exact congrArg (s i ++ ·) (eq_level e _ (by omega))
-  · push_neg at q
+  · push Not at q
     exact ((patched h (fun _ => a)).2 w (fun i _ => q i)).trans
       ((patched h (fun _ => b)).2 w (fun i _ => q i)).symm
 

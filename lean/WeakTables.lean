@@ -2,8 +2,12 @@ import WeakReadout
 
 /- Normal -/
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 namespace PatternCharacters
+
+private theorem perm_inv_act {Y : Type*} (a : Equiv.Perm Y) (x : Y) :
+    a⁻¹ (a x) = x := a.symm_apply_apply x
+
 namespace RegularTree
 namespace Branch
 namespace Weak
@@ -32,10 +36,10 @@ theorem lower_sub (H : Subgroup F) (r : ℕ) : lower H r ≤ H := by
 
 variable {H R : Subgroup F}
 
-theorem move_into {x y : F} (u : H ≤ R.normalizer) (a : x ∈ H) (b : y ∈ R) :
+theorem move_into {x y : F} (u : H ≤ (Subgroup.normalizer (R : Set F))) (a : x ∈ H) (b : y ∈ R) :
     x*y*x⁻¹ ∈ R := ((Subgroup.mem_normalizer_iff.mp (u a)) _).mp b
 
-def centralOver (u : H ≤ R.normalizer) (Z : Set F) : Subgroup F where
+def centralOver (u : H ≤ (Subgroup.normalizer (R : Set F))) (Z : Set F) : Subgroup F where
   carrier := {x | x ∈ H ∧ ∀ z ∈ Z, ⁅x,z⁆ ∈ R}
   one_mem' := ⟨H.one_mem,fun z _ => by rw [commutatorElement_one_left];exact R.one_mem⟩
   mul_mem' := by
@@ -60,7 +64,7 @@ theorem inv_inside {x y : F} (p : ⁅x,y⁆ ∈ R) : ⁅y,x⁆ ∈ R := by
   exact R.inv_mem p
 
 theorem check_gens {S : Set F} (e : Subgroup.closure S = H)
-    (u : H ≤ R.normalizer) {x : F} (hx : x ∈ H) (p : ∀ y ∈ S, ⁅x,y⁆ ∈ R) :
+    (u : H ≤ (Subgroup.normalizer (R : Set F))) {x : F} (hx : x ∈ H) (p : ∀ y ∈ S, ⁅x,y⁆ ∈ R) :
     x ∈ centralOver u H := by
   have sub : H ≤ centralOver u {x} := by
     apply e.ge.trans
@@ -71,7 +75,7 @@ theorem check_gens {S : Set F} (e : Subgroup.closure S = H)
     exact inv_inside (p y hy)
   exact ⟨hx,fun y hy => inv_inside ((sub hy).2 x rfl)⟩
 
-theorem normal_over (u : H ≤ R.normalizer) : H ≤ (centralOver u H).normalizer := by
+theorem normal_over (u : H ≤ (Subgroup.normalizer (R : Set F))) : H ≤ (Subgroup.normalizer (centralOver u H : Set F)) := by
   have step : ∀ a ∈ H, ∀ x ∈ centralOver u H, a*x*a⁻¹ ∈ centralOver u H := by
     rintro a ha x ⟨hx,f⟩
     refine ⟨move_into Subgroup.le_normalizer ha hx,fun y hy => ?_⟩
@@ -98,7 +102,7 @@ theorem nested_in {S : Set F} (e : Subgroup.closure S = H)
       (fun _ y => p _ (List.mem_cons_of_mem _ y))
 
 theorem normal_generation {S : Set F} (e : Subgroup.closure S = H)
-    (u : H ≤ R.normalizer) {r : ℕ}
+    (u : H ≤ (Subgroup.normalizer (R : Set F))) {r : ℕ}
     (p : ∀ x ∈ S, ∀ l : List F, l.length = r → (∀ y ∈ l, y ∈ S) → nest x id l ∈ R) :
     lower H r ≤ R := by
   induction r generalizing R with
@@ -129,7 +133,7 @@ end
 
 /- Window -/
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 namespace PatternCharacters
 namespace RegularTree
 namespace Branch
@@ -169,7 +173,7 @@ theorem catches_move {v : List X} {H : Sg X} {a b x : Aut X}
   simp only [tilt,map_mul,e]
 
 theorem catches_normal {v : List X} {H : Sg X} {a b : Aut X}
-    (ha : a ∈ H) (f : Works a v b) (m : ℕ) : b ∈ (caught v m H).normalizer := by
+    (ha : a ∈ H) (f : Works a v b) (m : ℕ) : b ∈ (Subgroup.normalizer (caught v m H : Set (Aut X))) := by
   apply Subgroup.mem_normalizer_iff.mpr
   intro x
   refine ⟨catches_move ha f,fun u => ?_⟩
@@ -193,7 +197,7 @@ theorem by_list (x : F) (l : List F) {S : Set F} (h : l.length = r)
   exact q
 
 theorem gamma_image {S : Set F} {R : Subgroup F}
-    (move : ∀ x ∈ S, x ∈ R.normalizer)
+    (move : ∀ x ∈ S, x ∈ (Subgroup.normalizer (R : Set F)))
     (p : ∀ x ∈ S, ∀ f : Fin r → F, (∀ s, f s ∈ S) → nest x f (List.finRange r) ∈ R) :
     lower (Subgroup.closure S) r ≤ R := by
   apply normal_generation rfl ((Subgroup.closure_le _).mpr move)
@@ -210,7 +214,7 @@ end
 
 /- Recover -/
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 namespace PatternCharacters
 namespace RegularTree
 namespace Branch
@@ -286,7 +290,7 @@ theorem rigid_map {G : Sg X} {a : Aut X} (ha : a ∈ G) (v : List X) :
   apply le_antisymm
   · intro x hx
     have e := rigid_turn (G.inv_mem ha) hx
-    rw [act_inv,Equiv.Perm.inv_apply_self] at e
+    rw [act_inv,perm_inv_act] at e
     refine ⟨_,e,?_⟩
     change tilt a (tilt a⁻¹ x) = x
     rw [tilt_chain,mul_inv_cancel,one_tilt]
@@ -313,7 +317,7 @@ end
 
 /- Greedy -/
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 namespace PatternCharacters
 namespace RegularTree
 namespace Branch
@@ -411,7 +415,7 @@ end
 
 /- Transmit -/
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 namespace PatternCharacters
 namespace RegularTree
 namespace Branch
@@ -446,9 +450,11 @@ theorem write_filled {A : ℕ → ℕ} (t : ∀ i, B.M i = (A i)^(r+1))
   let j := (tuples r _ _ (t i)).symm u
   have e : tuples r _ _ (t i) j = u := Equiv.apply_symm_apply _ _
   refine ⟨j,?_,?_⟩
-  · simp only [write,initial,start,e,u,Option.elim]
+  · simp only [write,initial,start]
+    exact congrArg (f i a) (congrFun e none)
   · intro s
-    simp only [write,nextCell,item,e,u,Option.elim,hv]
+    simp only [write,nextCell,item]
+    exact (congrArg (f i a) (congrFun e (some s))).trans (hv s)
 
 def OnCycle (i : ℕ) (v : List X) : Prop :=
   ∃ a : B.C i, ∃ j : ℕ, act (g^j) (B.org i a) = v

@@ -1,6 +1,6 @@
 import BqAllKernels
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 namespace PatternCharacters
 namespace RegularTree
 namespace Branch
@@ -56,7 +56,7 @@ theorem log_ratio_limit {y z : ℕ → ℝ} {α C η : ℝ} (hη : 0 < η)
 theorem from_quotients {C η α : ℝ} (hη : 0 < η)
     (e : ∀ N : Sg X, Kernel G N → Bracket N G H α (C * mass N G ^ (1-η)))
     (N : ℕ → Sg X) (kn : ∀ i, Kernel G (N i))
-    (size : Tendsto (fun i => (N i).relindex G) atTop atTop) :
+    (size : Tendsto (fun i => (N i).relIndex G) atTop atTop) :
     Strong N G H α ∧ Strong N G (hull ⁅H,H⁆) α := by
   have h : Tendsto (fun i => mass (N i) G) atTop atTop :=
     Real.tendsto_log_atTop.comp (tendsto_natCast_atTop_atTop.comp size)
@@ -70,10 +70,10 @@ variable [Finite X] [Nonempty X]
 
 theorem index_growth (T : System G K c) (d : 2 ≤ Nat.card X)
     {N : ℕ → Sg X} (f : Filtration G N) :
-    Tendsto (fun i => (N i).relindex G) atTop atTop := by
-  let p := fun i => (N i).relindex G
+    Tendsto (fun i => (N i).relIndex G) atTop atTop := by
+  let p := fun i => (N i).relIndex G
   have mono : Monotone p := fun i j e =>
-    Subgroup.relindex_le_of_le_left (f.decreasing e) ((f.normal j).fin le_rfl)
+    Subgroup.relIndex_le_of_le_left (f.decreasing e) ((f.normal j).fin le_rfl)
   have unbounded : ¬ BddAbove (Set.range p) := by
     intro b
     obtain ⟨i,hi⟩ := Nat.sSup_mem (Set.range_nonempty p) b
@@ -81,11 +81,11 @@ theorem index_growth (T : System G K c) (d : 2 ≤ Nat.card X)
       rcases le_total i j with e|e
       · have w : p i = p j :=
           Nat.le_antisymm (mono e) ((le_csSup b (Set.mem_range_self j)).trans hi.ge)
-        have z : (N j).relindex (N i) * p i = 1 * p i := by
+        have z : (N j).relIndex (N i) * p i = 1 * p i := by
           rw [one_mul]
-          exact (Subgroup.relindex_mul_relindex _ _ _ (f.decreasing e)
+          exact (Subgroup.relIndex_mul_relIndex _ _ _ (f.decreasing e)
             (f.normal i).sub).trans w.symm
-        exact Subgroup.relindex_eq_one.mp
+        exact Subgroup.relIndex_eq_one.mp
           (Nat.eq_of_mul_eq_mul_right (Nat.pos_of_ne_zero ((f.normal i).fin le_rfl)) z)
       · exact f.decreasing e
     obtain ⟨m,q⟩ := (f.normal i).detected T d

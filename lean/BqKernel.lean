@@ -1,6 +1,6 @@
 import BqPatch
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 namespace PatternCharacters
 namespace RegularTree
 namespace Branch
@@ -107,7 +107,7 @@ theorem System.mover (T : System G K c) (d : 2 ≤ Nat.card X) :
     rw [row_card] at t
     exact Nat.not_lt.mpr t (lt_of_lt_of_le Nat.lt_two_pow_self (Nat.pow_le_pow_left d n))
   unfold Function.Injective at no
-  push_neg at no
+  push Not at no
   obtain ⟨a,b,h,ne⟩ := no
   refine ⟨n,w,(f a)⁻¹*f b,T.deep ⟨G.mul_mem (G.inv_mem (hf a)) (hf b),
     QuotientGroup.eq.mp h⟩,?_⟩
